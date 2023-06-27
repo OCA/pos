@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2023-04-18 15:59+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -19,15 +20,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:pos_loyalty_redeem_payment.field_pos_payment__coupon_id
 msgid "Coupon"
 msgstr "Cupón"
-
-#. module: pos_loyalty_redeem_payment
-#. odoo-python
-#: code:addons/pos_loyalty_redeem_payment/models/pos_config.py:0
-#, python-format
-msgid "Coupon ({}) must be redeemed from 'Insert Code' of product screen."
-msgstr ""
-"El cupón ({}) debe ser canjeado desde 'Insertar Código' de la pantalla de "
-"productos."
 
 #. module: pos_loyalty_redeem_payment
 #: model:ir.model.fields.selection,name:pos_loyalty_redeem_payment.selection__loyalty_program__redeem_method__discount
@@ -78,16 +70,20 @@ msgstr "Método de pago"
 #. module: pos_loyalty_redeem_payment
 #: model:ir.model.fields,help:pos_loyalty_redeem_payment.field_loyalty_program__redeem_method
 msgid ""
-"Payment Method: The Voucher/Gift Card is used as a payment method in PoS orders.\n"
+"Payment Method: The Voucher/Gift Card is used as a payment method in PoS "
+"orders.\n"
 "Discount: The Voucher/Gift Card is used as a discount."
 msgstr ""
-"Método de pago: el vale o tarjeta regalo se usa como método de pago en pedidos TPV.\n"
+"Método de pago: el vale o tarjeta regalo se usa como método de pago en "
+"pedidos TPV.\n"
 "Descuento: el vale o tarjeta regalo se usa como descuento en pedidos TPV."
 
 #. module: pos_loyalty_redeem_payment
 #: model:ir.model.fields,help:pos_loyalty_redeem_payment.field_loyalty_program__pos_payment_method_ids
 msgid "Payment methods that can be used to redeem coupons of this program."
-msgstr "Métodos de pago que pueden ser utilizados para canjear cupones de este programa."
+msgstr ""
+"Métodos de pago que pueden ser utilizados para canjear cupones de este "
+"programa."
 
 #. module: pos_loyalty_redeem_payment
 #: model:ir.model,name:pos_loyalty_redeem_payment.model_pos_config
@@ -95,8 +91,20 @@ msgid "Point of Sale Configuration"
 msgstr "Configuración del TPV"
 
 #. module: pos_loyalty_redeem_payment
+#: model:ir.model,name:pos_loyalty_redeem_payment.model_pos_order
+#, fuzzy
+msgid "Point of Sale Orders"
+msgstr "Sesión TPV"
+
+#. module: pos_loyalty_redeem_payment
 #: model:ir.model,name:pos_loyalty_redeem_payment.model_pos_payment_method
 msgid "Point of Sale Payment Methods"
+msgstr "Métodos de pago en el punto de venta "
+
+#. module: pos_loyalty_redeem_payment
+#: model:ir.model,name:pos_loyalty_redeem_payment.model_pos_payment
+#, fuzzy
+msgid "Point of Sale Payments"
 msgstr "Métodos de pago en el punto de venta "
 
 #. module: pos_loyalty_redeem_payment
@@ -158,27 +166,6 @@ msgstr "Utilizado para programas de fidelización"
 
 #. module: pos_loyalty_redeem_payment
 #. odoo-javascript
-#: code:addons/pos_loyalty_redeem_payment/static/src/js/PaymentScreen.js:0
-#, python-format
-msgid "Voucher"
-msgstr "Vale"
-
-#. module: pos_loyalty_redeem_payment
-#. odoo-javascript
-#: code:addons/pos_loyalty_redeem_payment/static/src/js/PaymentScreen.js:0
-#, python-format
-msgid "Voucher or Gift Card"
-msgstr "Vale o tarjeta regalo"
-
-#. module: pos_loyalty_redeem_payment
-#. odoo-python
-#: code:addons/pos_loyalty_redeem_payment/models/pos_config.py:0
-#, python-format
-msgid "Vouchers"
-msgstr "Vales"
-
-#. module: pos_loyalty_redeem_payment
-#. odoo-javascript
 #: code:addons/pos_loyalty_redeem_payment/static/src/js/PaymentScreen.esm.js:0
 #, python-format
 msgid ""
@@ -186,3 +173,17 @@ msgid ""
 msgstr ""
 "Has intentado redimir %s, pero el máximo para esta tarjeta regalo en este "
 "pedido es %s"
+
+#~ msgid "Coupon ({}) must be redeemed from 'Insert Code' of product screen."
+#~ msgstr ""
+#~ "El cupón ({}) debe ser canjeado desde 'Insertar Código' de la pantalla de "
+#~ "productos."
+
+#~ msgid "Voucher"
+#~ msgstr "Vale"
+
+#~ msgid "Voucher or Gift Card"
+#~ msgstr "Vale o tarjeta regalo"
+
+#~ msgid "Vouchers"
+#~ msgstr "Vales"
