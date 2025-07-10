@@ -20,9 +20,8 @@ msgstr ""
 "X-Generator: Weblate 3.10\n"
 
 #. module: pos_customer_required
-#. openerp-web
-#: code:addons/pos_customer_required/static/src/js/PaymentScreen.js:0
-#, python-format
+#. odoo-javascript
+#: code:addons/pos_customer_required/static/src/js/payment_screen.esm.js:0
 msgid "An anonymous order cannot be confirmed"
 msgstr "Una comanda anònima no pot ser confirmada"
 
@@ -69,11 +68,10 @@ msgid "Optional"
 msgstr "Opcional"
 
 #. module: pos_customer_required
-#. openerp-web
-#: code:addons/pos_customer_required/static/src/js/PaymentScreen.js:0
-#, python-format
-msgid "Please select a customer for this order."
-msgstr "Si us plau seleccioneu un client per a aquesta comanda."
+#. odoo-javascript
+#: code:addons/pos_customer_required/static/src/js/payment_screen.esm.js:0
+msgid "Please select a customer for this order!"
+msgstr "Si us plau seleccioneu un client per a aquesta comanda!"
 
 #. module: pos_customer_required
 #: model:ir.model,name:pos_customer_required.model_pos_config
@@ -106,12 +104,16 @@ msgid ""
 "Require customer for orders in this point of sale:\n"
 "* 'Optional' (customer is optional);\n"
 "* 'Required before paying';\n"
-"* 'Required before starting the order';"
+"* 'Required before starting the order';\n"
+"Customer is mandatory in all cases when the 'Identifier Customer' "
+"option is enabled in the payment method."
 msgstr ""
 "Requerir client per a comandes en aquest punt de venda:\n"
 "* 'Opcional' (el client és opcional);\n"
 "* 'Requerit abans de pagar';\n"
-"* 'Requerit abans d'entrar la comanda';"
+"* 'Requerit abans d'entrar la comanda';\n"
+"El client és obligatori en tots els casos quan l'opció 'Identificar client' "
+"està activada en el mètode de pagament."
 
 #. module: pos_customer_required
 #: model:ir.model.fields.selection,name:pos_customer_required.selection__pos_config__require_customer__payment
