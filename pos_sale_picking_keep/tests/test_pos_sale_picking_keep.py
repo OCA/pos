@@ -9,6 +9,11 @@ from odoo.addons.point_of_sale.tests.test_frontend import TestPointOfSaleHttpCom
 @odoo.tests.tagged("post_install", "-at_install")
 class TestPosSalePickingKeep(TestPointOfSaleHttpCommon):
     @classmethod
+    def get_default_groups(cls):
+        groups = super().get_default_groups()
+        return groups | cls.quick_ref("sales_team.group_sale_salesman")
+
+    @classmethod
     def setUpClass(cls):
         super().setUpClass()
         cls.env.company.point_of_sale_update_stock_quantities = "closing"
@@ -28,7 +33,7 @@ class TestPosSalePickingKeep(TestPointOfSaleHttpCommon):
 
     def test_sale_order_pos_order_done(self):
         self.env["stock.quant"]._update_available_quantity(
-            self.product, self.warehouse.lot_stock_id, 1
+            self.product, self.warehouse.lot_stock_id, 2
         )
         order_form = Form(self.env["sale.order"])
         order_form.partner_id = self.customer
@@ -40,7 +45,7 @@ class TestPosSalePickingKeep(TestPointOfSaleHttpCommon):
         self.assertEqual(sol.qty_delivered, 0)
         self.main_pos_config.open_ui()
         self.start_tour(
-            "/pos/ui?config_id=%d" % self.main_pos_config.id,
+            f"/pos/ui?config_id={self.main_pos_config.id}",
             "PosSalePickingKeep1",
             login="accountman",
         )
@@ -52,14 +57,18 @@ class TestPosSalePickingKeep(TestPointOfSaleHttpCommon):
         so_picking = sale_order.picking_ids
         self.assertEqual(so_picking.state, "assigned")
         self.assertEqual(sol.qty_delivered, 0)
+        # The kept picking must include the quantity added after settling
+        sol.product_uom_qty = 2
+        self.assertEqual(sale_order.picking_ids, so_picking)
+        self.assertEqual(so_picking.move_ids.product_uom_qty, 2)
         sale_order.picking_ids.button_validate()
         self.assertEqual(so_picking.state, "done")
-        self.assertEqual(sol.qty_delivered, 1)
+        self.assertEqual(sol.qty_delivered, 2)
 
     def test_pos_order_flow(self):
         self.main_pos_config.open_ui()
         self.start_tour(
-            "/pos/ui?config_id=%d" % self.main_pos_config.id,
+            f"/pos/ui?config_id={self.main_pos_config.id}",
             "PosSalePickingKeep2",
             login="accountman",
         )
