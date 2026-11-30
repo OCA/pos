@@ -1,6 +1,6 @@
 [project]
 name = "odoo-addons-oca-pos"
-version = "17.0.20261025.0"
+version = "17.0.20261130.0"
 dependencies = [
     "odoo-addon-pos_cash_control_extension>=17.0dev,<17.1dev",
     "odoo-addon-pos_cash_move_reason>=17.0dev,<17.1dev",
@@ -19,6 +19,7 @@ dependencies = [
     "odoo-addon-pos_order_copy>=17.0dev,<17.1dev",
     "odoo-addon-pos_order_line_customer_history>=17.0dev,<17.1dev",
     "odoo-addon-pos_order_line_show_product_info>=17.0dev,<17.1dev",
+    "odoo-addon-pos_order_mark_paid>=17.0dev,<17.1dev",
     "odoo-addon-pos_order_split_invoice>=17.0dev,<17.1dev",
     "odoo-addon-pos_order_to_sale_order>=17.0dev,<17.1dev",
     "odoo-addon-pos_partner_address_required>=17.0dev,<17.1dev",
