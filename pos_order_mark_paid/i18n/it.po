@@ -6,19 +6,21 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: it\n"
+"PO-Revision-Date: 2026-12-02 12:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: pos_order_mark_paid
 #: model:ir.model.fields,help:pos_order_mark_paid.field_pos_config__mark_paid_account_id
 #: model:ir.model.fields,help:pos_order_mark_paid.field_res_config_settings__pos_mark_paid_account_id
 msgid "Account that receives the written-off residual amounts."
-msgstr ""
+msgstr "Conto che riceve gli importi residui abbuonati."
 
 #. module: pos_order_mark_paid
 #: model:ir.model.fields,help:pos_order_mark_paid.field_pos_config__mark_paid_enabled
@@ -28,18 +30,20 @@ msgid ""
 "Allow cashiers to settle a cash order paid slightly short and write off the "
 "residual"
 msgstr ""
+"Consente ai cassieri di saldare un ordine pagato in contanti leggermente in "
+"difetto e abbuonare il residuo"
 
 #. module: pos_order_mark_paid
 #: model:ir.model,name:pos_order_mark_paid.model_res_config_settings
 msgid "Config Settings"
-msgstr ""
+msgstr "Impostazioni di configurazione"
 
 #. module: pos_order_mark_paid
 #. odoo-javascript
 #: code:addons/pos_order_mark_paid/static/src/overrides/models.esm.js:0
 #, python-format
 msgid "Finish or remove the pending payments first."
-msgstr ""
+msgstr "Completare o rimuovere prima i pagamenti in sospeso."
 
 #. module: pos_order_mark_paid
 #: model:ir.model.fields,help:pos_order_mark_paid.field_pos_config__mark_paid_label
@@ -48,6 +52,8 @@ msgid ""
 "Label of the write-off line on the receipt and on the invoice, e.g. 'Extra "
 "discount'."
 msgstr ""
+"Etichetta della riga di abbuono sullo scontrino e sulla fattura, ad es. "
+"'Sconto extra'."
 
 #. module: pos_order_mark_paid
 #. odoo-javascript
@@ -57,12 +63,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:pos_order_mark_paid.field_res_config_settings__pos_mark_paid_enabled
 #, python-format
 msgid "Mark as Paid"
-msgstr ""
+msgstr "Segna come pagato"
 
 #. module: pos_order_mark_paid
 #: model:ir.model.fields,field_description:pos_order_mark_paid.field_res_config_settings__mark_paid_currency_id
 msgid "Mark as Paid Currency"
-msgstr ""
+msgstr "Valuta di Segna come pagato"
 
 #. module: pos_order_mark_paid
 #. odoo-javascript
@@ -71,14 +77,14 @@ msgstr ""
 #: code:addons/pos_order_mark_paid/static/src/overrides/models.esm.js:0
 #, python-format
 msgid "Mark as Paid is not available with a Customer Account payment."
-msgstr ""
+msgstr "Segna come pagato non è disponibile con un pagamento su conto cliente."
 
 #. module: pos_order_mark_paid
 #. odoo-python
 #: code:addons/pos_order_mark_paid/models/pos_order.py:0
 #, python-format
 msgid "Mark as Paid is not enabled in the Point of Sale %(pos)s."
-msgstr ""
+msgstr "Segna come pagato non è abilitato nel punto vendita %(pos)s."
 
 #. module: pos_order_mark_paid
 #. odoo-javascript
@@ -87,7 +93,7 @@ msgstr ""
 #: code:addons/pos_order_mark_paid/static/src/overrides/models.esm.js:0
 #, python-format
 msgid "Mark as Paid is only available for orders with a positive total."
-msgstr ""
+msgstr "Segna come pagato è disponibile solo per ordini con totale positivo."
 
 #. module: pos_order_mark_paid
 #. odoo-javascript
@@ -96,7 +102,7 @@ msgstr ""
 #: code:addons/pos_order_mark_paid/static/src/overrides/models.esm.js:0
 #, python-format
 msgid "Mark as Paid requires a cash payment."
-msgstr ""
+msgstr "Segna come pagato richiede un pagamento in contanti."
 
 #. module: pos_order_mark_paid
 #. odoo-python
@@ -105,18 +111,20 @@ msgstr ""
 msgid ""
 "Max Write-off (%%) must be between 0 and 100 in the Point of Sale %(pos)s."
 msgstr ""
+"L'abbuono massimo (%%) deve essere compreso tra 0 e 100 nel punto vendita %"
+"(pos)s."
 
 #. module: pos_order_mark_paid
 #: model:ir.model.fields,field_description:pos_order_mark_paid.field_pos_config__mark_paid_max_percent
 #: model:ir.model.fields,field_description:pos_order_mark_paid.field_res_config_settings__pos_mark_paid_max_percent
 msgid "Max Write-off (%)"
-msgstr ""
+msgstr "Abbuono massimo (%)"
 
 #. module: pos_order_mark_paid
 #: model:ir.model.fields,field_description:pos_order_mark_paid.field_pos_config__mark_paid_max_amount
 #: model:ir.model.fields,field_description:pos_order_mark_paid.field_res_config_settings__pos_mark_paid_max_amount
 msgid "Max Write-off Amount"
-msgstr ""
+msgstr "Importo massimo abbuono"
 
 #. module: pos_order_mark_paid
 #. odoo-python
@@ -124,12 +132,14 @@ msgstr ""
 #, python-format
 msgid "Max Write-off Amount cannot be negative in the Point of Sale %(pos)s."
 msgstr ""
+"L'importo massimo di abbuono non può essere negativo nel punto vendita %(pos)"
+"s."
 
 #. module: pos_order_mark_paid
 #: model:ir.model.fields,help:pos_order_mark_paid.field_pos_config__mark_paid_max_amount
 #: model:ir.model.fields,help:pos_order_mark_paid.field_res_config_settings__pos_mark_paid_max_amount
 msgid "Maximum write-off amount. 0 means no limit."
-msgstr ""
+msgstr "Importo massimo di abbuono. 0 significa nessun limite."
 
 #. module: pos_order_mark_paid
 #: model:ir.model.fields,help:pos_order_mark_paid.field_pos_config__mark_paid_max_percent
@@ -138,6 +148,8 @@ msgid ""
 "Maximum write-off, in percent of the order total including taxes. 0 means no"
 " limit."
 msgstr ""
+"Abbuono massimo, in percentuale sul totale dell'ordine imposte incluse. 0 "
+"significa nessun limite."
 
 #. module: pos_order_mark_paid
 #. odoo-javascript
@@ -146,33 +158,33 @@ msgstr ""
 #: code:addons/pos_order_mark_paid/static/src/overrides/models.esm.js:0
 #, python-format
 msgid "Nothing is left to pay."
-msgstr ""
+msgstr "Non rimane nulla da pagare."
 
 #. module: pos_order_mark_paid
 #: model:ir.model,name:pos_order_mark_paid.model_pos_config
 msgid "Point of Sale Configuration"
-msgstr ""
+msgstr "Configurazione punto vendita"
 
 #. module: pos_order_mark_paid
 #: model:ir.model,name:pos_order_mark_paid.model_report_point_of_sale_report_saledetails
 msgid "Point of Sale Details"
-msgstr ""
+msgstr "Dettagli punto vendita"
 
 #. module: pos_order_mark_paid
 #: model:ir.model,name:pos_order_mark_paid.model_pos_order
 msgid "Point of Sale Orders"
-msgstr ""
+msgstr "Ordini punto vendita"
 
 #. module: pos_order_mark_paid
 #: model:ir.model,name:pos_order_mark_paid.model_pos_session
 msgid "Point of Sale Session"
-msgstr ""
+msgstr "Sessione punto vendita"
 
 #. module: pos_order_mark_paid
 #: model:ir.model.fields,field_description:pos_order_mark_paid.field_pos_config__mark_paid_label
 #: model:ir.model.fields,field_description:pos_order_mark_paid.field_res_config_settings__pos_mark_paid_label
 msgid "Receipt Label"
-msgstr ""
+msgstr "Etichetta scontrino"
 
 #. module: pos_order_mark_paid
 #: model:ir.model.fields,help:pos_order_mark_paid.field_pos_order__write_off_amount
@@ -180,6 +192,7 @@ msgid ""
 "Residual amount not received from the customer and written off with Mark as "
 "Paid."
 msgstr ""
+"Importo residuo non ricevuto dal cliente e abbuonato con Segna come pagato."
 
 #. module: pos_order_mark_paid
 #. odoo-python
@@ -189,6 +202,8 @@ msgid ""
 "Set Max Write-off (%%) or Max Write-off Amount to use Mark as Paid in the "
 "Point of Sale %(pos)s."
 msgstr ""
+"Impostare l'abbuono massimo (%%) o l'importo massimo abbuono per utilizzare "
+"Segna come pagato nel punto vendita %(pos)s."
 
 #. module: pos_order_mark_paid
 #. odoo-python
@@ -196,6 +211,8 @@ msgstr ""
 #, python-format
 msgid "Set a Receipt Label to use Mark as Paid in the Point of Sale %(pos)s."
 msgstr ""
+"Impostare un'etichetta scontrino per utilizzare Segna come pagato nel punto "
+"vendita %(pos)s."
 
 #. module: pos_order_mark_paid
 #. odoo-python
@@ -204,6 +221,8 @@ msgstr ""
 msgid ""
 "Set a Write-off Account to use Mark as Paid in the Point of Sale %(pos)s."
 msgstr ""
+"Impostare un conto di abbuono per utilizzare Segna come pagato nel punto "
+"vendita %(pos)s."
 
 #. module: pos_order_mark_paid
 #. odoo-python
@@ -213,6 +232,8 @@ msgid ""
 "The Write-off Account of the Point of Sale %(pos)s cannot be a receivable, "
 "payable or off-balance account."
 msgstr ""
+"Il conto di abbuono del punto vendita %(pos)s non può essere un conto di "
+"credito, di debito o fuori bilancio."
 
 #. module: pos_order_mark_paid
 #. odoo-javascript
@@ -221,6 +242,8 @@ msgstr ""
 msgid ""
 "The residual %(residual)s exceeds %(percent)s% of the order total (%(max)s)."
 msgstr ""
+"Il residuo %(residual)s supera il %(percent)s% del totale dell'ordine (%(max)"
+"s)."
 
 #. module: pos_order_mark_paid
 #. odoo-python
@@ -230,6 +253,8 @@ msgid ""
 "The residual %(residual)s exceeds %(percent)s%% of the order total "
 "(%(max)s)."
 msgstr ""
+"Il residuo %(residual)s supera il %(percent)s%% del totale dell'ordine (%"
+"(max)s)."
 
 #. module: pos_order_mark_paid
 #. odoo-javascript
@@ -238,7 +263,7 @@ msgstr ""
 #: code:addons/pos_order_mark_paid/static/src/overrides/models.esm.js:0
 #, python-format
 msgid "The residual %(residual)s exceeds the maximum write-off of %(max)s."
-msgstr ""
+msgstr "Il residuo %(residual)s supera l'abbuono massimo di %(max)s."
 
 #. module: pos_order_mark_paid
 #. odoo-python
@@ -247,20 +272,21 @@ msgstr ""
 msgid ""
 "The write-off amount %(write_off)s does not match the residual %(residual)s."
 msgstr ""
+"L'importo di abbuono %(write_off)s non corrisponde al residuo %(residual)s."
 
 #. module: pos_order_mark_paid
 #. odoo-python
 #: code:addons/pos_order_mark_paid/models/pos_order.py:0
 #, python-format
 msgid "The write-off amount of the order %(order)s cannot be negative."
-msgstr ""
+msgstr "L'importo di abbuono dell'ordine %(order)s non può essere negativo."
 
 #. module: pos_order_mark_paid
 #. odoo-javascript
 #: code:addons/pos_order_mark_paid/static/src/app/order_receipt/order_receipt.xml:0
 #, python-format
 msgid "To Pay"
-msgstr ""
+msgstr "Da pagare"
 
 #. module: pos_order_mark_paid
 #. odoo-javascript
@@ -270,21 +296,21 @@ msgstr ""
 #: code:addons/pos_order_mark_paid/static/src/app/payment_status/payment_status.xml:0
 #, python-format
 msgid "Write-off"
-msgstr ""
+msgstr "Abbuono"
 
 #. module: pos_order_mark_paid
 #: model:ir.model.fields,field_description:pos_order_mark_paid.field_pos_config__mark_paid_account_id
 #: model:ir.model.fields,field_description:pos_order_mark_paid.field_res_config_settings__pos_mark_paid_account_id
 msgid "Write-off Account"
-msgstr ""
+msgstr "Conto di abbuono"
 
 #. module: pos_order_mark_paid
 #: model:ir.model.fields,field_description:pos_order_mark_paid.field_pos_order__write_off_amount
 #: model_terms:ir.ui.view,arch_db:pos_order_mark_paid.pos_order_view_tree
 msgid "Write-off Amount"
-msgstr ""
+msgstr "Importo abbuono"
 
 #. module: pos_order_mark_paid
 #: model_terms:ir.ui.view,arch_db:pos_order_mark_paid.report_saledetails
 msgid "Write-off:"
-msgstr ""
+msgstr "Abbuono:"
