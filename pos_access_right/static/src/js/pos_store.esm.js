@@ -1,0 +1,22 @@
+/*
+ * Copyright (C) 2016-Today: La Louve (<http://www.lalouve.net/>)
+ * @author: Sylvain LE GAL (https://twitter.com/legalsylvain)
+ * License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
+ */
+
+import {PosStore} from "@point_of_sale/app/store/pos_store";
+import {patch} from "@web/core/utils/patch";
+
+patch(PosStore.prototype, {
+    /*
+     * In Odoo 16.0 the order deletion was gated in TicketScreen._onDeleteOrder.
+     * The deletion is now triggered from the UI through pos.onDeleteOrder, so
+     * we gate it here instead.
+     */
+    async onDeleteOrder(order) {
+        if (!this.user.raw.hasGroupDeleteOrder) {
+            return false;
+        }
+        return super.onDeleteOrder(order);
+    },
+});

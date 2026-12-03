@@ -16,7 +16,16 @@ class TestUserRestriction(TransactionCase):
             {
                 "login": "pos_user",
                 "name": "pos_user",
-                "groups_id": [(6, 0, [cls.env.ref("point_of_sale.group_pos_user").id])],
+                "groups_id": [
+                    (
+                        6,
+                        0,
+                        [
+                            cls.env.ref("base.group_user").id,
+                            cls.env.ref("point_of_sale.group_pos_user").id,
+                        ],
+                    )
+                ],
             }
         )
         cls.pos_config_main = cls.env.ref("point_of_sale.pos_config_main")
@@ -60,3 +69,41 @@ class TestUserRestriction(TransactionCase):
 
         self.group_payment = self.env.ref("pos_access_right.group_payment")
         self.assertEqual(self.group_payment, self.pos_config_main.group_payment_id)
+
+    def test_load_pos_data_flags(self):
+        """The extra-access-right flags are exposed to the PoS frontend."""
+        config = self.pos_config_main
+        config._compute_groups()
+        data = {
+            "pos.config": {
+                "data": [
+                    {
+                        "id": config.id,
+                        "group_pos_manager_id": config.group_pos_manager_id.id,
+                    }
+                ]
+            }
+        }
+        users_model = self.env["res.users"].with_user(self.pos_user)
+
+        result = users_model._load_pos_data(data)
+        flags = result["data"][0]
+        for key in (
+            "hasGroupPayment",
+            "hasGroupDiscount",
+            "hasGroupNegativeQty",
+            "hasGroupPriceControl",
+            "hasGroupMultiOrder",
+            "hasGroupDeleteOrder",
+            "hasGroupDeleteOrderLine",
+        ):
+            self.assertIn(key, flags)
+
+        # pos_user does not belong to the payment group yet.
+        self.assertFalse(flags["hasGroupPayment"])
+
+        self.env.ref("pos_access_right.group_payment").write(
+            {"users": [(4, self.pos_user.id)]}
+        )
+        result = users_model._load_pos_data(data)
+        self.assertTrue(result["data"][0]["hasGroupPayment"])
