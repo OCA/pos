@@ -1,6 +1,7 @@
 .cash-move-popup {
     top: 50% !important;
     max-width: 700px !important;
+    height: 90%;
 }
 
 .cash-move-reason-title {
@@ -20,8 +21,9 @@
 
 // ### Point of Sale - Close Pop Up ###
 
-.close-pos-popup {
-    max-height: 900px !important;
+.pos .close-pos-popup {
+    min-width: 90% !important;
+    min-height: 90% !important;
 }
 
 .payment-methods-overview {

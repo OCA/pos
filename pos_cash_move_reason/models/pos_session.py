@@ -2,8 +2,8 @@
 # @author: Sylvain LE GAL (https://twitter.com/legalsylvain)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from odoo import _, fields, models
-from odoo.exceptions import AccessError, UserError
+from odoo import _, api, fields, models
+from odoo.exceptions import AccessError
 
 
 class PosSession(models.Model):
@@ -31,10 +31,10 @@ class PosSession(models.Model):
             )
 
     def button_move_income(self):
-        return self._button_move_reason("income")
+        return self._button_move_reason("in")
 
     def button_move_expense(self):
-        return self._button_move_reason("expense")
+        return self._button_move_reason("out")
 
     def _button_move_reason(self, move_type):
         action = (
@@ -42,13 +42,18 @@ class PosSession(models.Model):
             .sudo()
             .read()[0]
         )
-        action["context"] = {
-            "default_move_type": move_type,
-        }
+        action["context"] = {"default_move_type": move_type}
         return action
 
-    # Add _get_pos_ui_ and _loader_params_ for each model
-    # For pos_move_reason
+    # ##################
+    # Loader Section
+    # ##################
+    def _pos_ui_models_to_load(self):
+        result = super()._pos_ui_models_to_load()
+        result.append("pos.move.reason")
+        result.append("account.journal")
+        return result
+
     def _get_pos_ui_pos_move_reason(self, params):
         return self.env["pos.move.reason"].search_read(**params["search_params"])
 
@@ -64,78 +69,64 @@ class PosSession(models.Model):
             },
         }
 
-    # For account journal
     def _get_pos_ui_account_journal(self, params):
         return self.env["account.journal"].search_read(**params["search_params"])
 
     def _loader_params_account_journal(self):
-        return {
-            "search_params": {
-                "fields": ["name"],
-            },
-        }
+        return {"search_params": {"fields": ["name"]}}
 
-    # Overrid for payment method to add journal_id,
-    # to filter payment methods with only journal selected on pos session
     def _loader_params_pos_payment_method(self):
         result = super()._loader_params_pos_payment_method()
         result["search_params"]["fields"].append("journal_id")
         return result
 
-    def _pos_ui_models_to_load(self):
-        result = super()._pos_ui_models_to_load()
-        result.append("pos.move.reason")
-        result.append("account.journal")
-        return result
-
-    # Rewrite it to handle several journals for pos_cash_move_reason
-    # Inspired by core code from Odoo SA
-    # add "move_reason" and "journal_id" in dict extras
+    # ########################
+    # Overload Section
+    # ########################
     def try_cash_in_out(self, _type, amount, reason, extras):
-        sign = 1 if _type == "in" else -1
-        sessions = self.filtered("cash_journal_id")
-        if not sessions:
-            raise UserError(_("There is no cash payment method for this PoS Session"))
-
-        # Handle move_reason
-        move_reason = self.env["pos.move.reason"].browse(extras["move_reason"])
+        move_reason = self.env["pos.move.reason"].browse(extras["move_reason_id"])
         journal = self.env["account.journal"].browse(extras["journal_id"])
-
-        # Handle account
         if _type == "in":
-            account_id = move_reason.income_account_id.id
+            counterpart_account = move_reason.income_account_id
+            move_name = _("Cash In")
         else:
-            account_id = move_reason.expense_account_id.id
+            counterpart_account = move_reason.expense_account_id
+            move_name = _("Cash Out")
 
-        self.env["account.bank.statement.line"].sudo().create(
-            [
-                {
-                    "pos_session_id": session.id,
-                    "journal_id": journal.id or session.cash_journal_id.id,
-                    "amount": sign * amount,
-                    "date": fields.Date.context_today(self),
-                    "payment_ref": "-".join(
-                        [move_reason.name, extras["translatedType"], reason]
-                    ),
-                    # Add this part
-                    "counterpart_account_id": account_id,
-                    "pos_move_reason_id": move_reason.id,
-                }
-                for session in sessions
-            ]
+        # Fix odoo core thta doesn't translate the body
+        body = _(
+            "%(move_name)s<br />"
+            "- Amount: %(amount)s <br />"
+            "- Journal: %(journal_name)s <br />"
+            "- Reason: %(description)s",
+            move_name=move_name,
+            amount=extras["formattedAmount"],
+            journal_name=journal.name,
+            description=move_reason.name + (reason and f" - {reason}" or ""),
         )
 
-        message_content = [
-            f"Cash {extras['translatedType']}",
-            f'- Amount: {extras["formattedAmount"]}',
-        ]
-        if reason:
-            message_content.append(f"- Reason: {reason}")
-        self.message_post(body="<br/>\n".join(message_content))
+        return super(
+            PosSession,
+            self.with_context(
+                context_try_cash_in_out={
+                    "counterpart_account_id": counterpart_account.id,
+                    "pos_move_reason_id": move_reason.id,
+                    "journal_id": journal.id,
+                    "body": body,
+                }
+            ),
+        ).try_cash_in_out(_type, amount, reason, extras)
 
-    # Rewrite it to handle several journals for pos_cash_move_reason
-    # Inspired by core code from Odoo SA
-    # This code change other_payment_methods and adjust default_cash_details
+    @api.returns("mail.message", lambda value: value.id)
+    def message_post(self, body="", *args, **kwargs):
+        extra_context = self.env.context.get("context_try_cash_in_out")
+        if extra_context:
+            body = extra_context.get("body")
+        return super().message_post(body=body, *args, **kwargs)
+
+    # ########################
+    # Overwrite Section
+    # ########################
     def get_closing_control_data(self):
 
         if not self.env.user.has_group("point_of_sale.group_pos_user"):

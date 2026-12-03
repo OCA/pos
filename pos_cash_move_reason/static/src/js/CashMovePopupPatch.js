@@ -98,7 +98,7 @@ odoo.define("pos_cash_move_reason.CashMovePopupPatch", function (require) {
 
             return {
                 ...payload,
-                move_reason: this.state.inputMoveReason,
+                move_reason_id: this.state.inputMoveReason,
                 journal_id: this.state.inputMoveReasonJournal,
             };
         },

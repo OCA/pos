@@ -20,7 +20,7 @@ odoo.define("pos_cash_move_reason.CashMoveButtonPatch", function (require) {
             async onClick() {
                 const {confirmed, payload} = await this.showPopup("CashMovePopup");
                 if (!confirmed) return;
-                const {type, amount, reason, move_reason, journal_id} = payload;
+                const {type, amount, reason, move_reason_id, journal_id} = payload;
                 const translatedType = TRANSLATED_CASH_MOVE_TYPE[type];
                 const formattedAmount = this.env.pos.format_currency(amount);
                 if (!amount) {
@@ -35,7 +35,7 @@ odoo.define("pos_cash_move_reason.CashMoveButtonPatch", function (require) {
                 const extras = {
                     formattedAmount,
                     translatedType,
-                    move_reason,
+                    move_reason_id,
                     journal_id,
                 };
                 await Promise.resolve(

@@ -10,18 +10,18 @@ class WizardPosMoveReason(models.TransientModel):
     _description = "PoS Move Reasons Wizard"
 
     def _default_move_type(self):
-        return self.env.context.get("default_move_type", "expense")
+        return self.env.context.get("default_move_type", "out")
 
     def _default_session_id(self):
         return self.env.context.get("active_id", False)
 
     _MOVE_TYPE_SELECTION = [
-        ("income", "Put Money In"),
-        ("expense", "Take Money Out"),
+        ("in", "Put Money In"),
+        ("out", "Take Money Out"),
     ]
 
     move_type = fields.Selection(
-        selection=_MOVE_TYPE_SELECTION, default=_default_move_type
+        selection=_MOVE_TYPE_SELECTION, default=_default_move_type, required=True
     )
 
     move_reason_id = fields.Many2one(
@@ -47,13 +47,13 @@ class WizardPosMoveReason(models.TransientModel):
         comodel_name="account.journal", related="move_reason_id.journal_ids"
     )
 
-    name = fields.Char(string="Reason", required=True)
+    name = fields.Char(string="Reason")
 
     amount = fields.Float(required=True)
 
     @api.onchange("move_type")
     def onchange_move_type(self):
-        if self.move_type == "income":
+        if self.move_type == "in":
             return {"domain": {"move_reason_id": [("income_account_id", "!=", False)]}}
         else:
             return {"domain": {"move_reason_id": [("expense_account_id", "!=", False)]}}
@@ -62,7 +62,6 @@ class WizardPosMoveReason(models.TransientModel):
     def onchange_reason(self):
         if len(self.journal_ids) == 1:
             self.journal_id = fields.first(self.journal_ids).id
-        self.name = self.move_reason_id.name
 
     @api.constrains("amount")
     def _check_amount(self):
@@ -71,23 +70,12 @@ class WizardPosMoveReason(models.TransientModel):
 
     def apply(self):
         self.ensure_one()
-        AccountBankStatementLine = self.env["account.bank.statement.line"]
-        AccountBankStatementLine.create(self._prepare_statement_line())
-
-    def _prepare_statement_line(self):
-        self.ensure_one()
-        if self.move_type == "income":
-            amount = self.amount
-            account_id = self.move_reason_id.income_account_id.id
-        else:
-            amount = -self.amount
-            account_id = self.move_reason_id.expense_account_id.id
-        return {
-            "date": fields.Date.context_today(self),
-            "pos_session_id": self.session_id.id,
+        extras = {
+            "translatedType": {"in": _("in"), "out": _("out")}.get(self.move_type),
+            "formattedAmount": self.session_id.currency_id.format(self.amount),
+            "move_reason_id": self.move_reason_id.id,
             "journal_id": self.journal_id.id,
-            "amount": amount,
-            "payment_ref": f"{self.session_id.name} - {self.name}",
-            "pos_move_reason_id": self.move_reason_id.id,
-            "counterpart_account_id": account_id,
         }
+        self.session_id.try_cash_in_out(
+            self.move_type, self.amount, self.name or "", extras
+        )

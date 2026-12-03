@@ -65,7 +65,7 @@ class TestPosCashMoveReason(TransactionCase):
         # Take money to put in Bank
         wizard = (
             self.WizardReason.with_user(self.user_admin)
-            .with_context(active_id=self.session.id, default_move_type="expense")
+            .with_context(active_id=self.session.id, default_move_type="out")
             .create(
                 {
                     "move_reason_id": self.move_reason_bank_deposit.id,
@@ -99,7 +99,7 @@ class TestPosCashMoveReason(TransactionCase):
         # Enter Invalid money
         with self.assertRaises(UserError):
             self.WizardReason.with_user(self.user_admin).with_context(
-                active_id=self.session.id, default_move_type="expense"
+                active_id=self.session.id, default_move_type="out"
             ).create(
                 {
                     "move_reason_id": self.move_reason_bank_deposit.id,
@@ -112,4 +112,4 @@ class TestPosCashMoveReason(TransactionCase):
 
     def test_004_button_put_money(self):
         wiz = self.session.button_move_income()
-        self.assertEqual(wiz["context"]["default_move_type"], "income")
+        self.assertEqual(wiz["context"]["default_move_type"], "in")

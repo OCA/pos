@@ -16,6 +16,24 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: pos_cash_move_reason
+#. odoo-python
+#: code:addons/pos_cash_move_reason/models/pos_session.py:0
+#, python-format
+msgid ""
+"%(move_name)s<br />- Amount: %(amount)s <br />- Journal: %(journal_name)s "
+"<br />- Reason: %(description)s"
+msgstr ""
+"%(move_name)s<br />- Montant: %(amount)s <br />- Journal: %(journal_name)s "
+"<br />- Motif: %(description)s"
+
+#. module: pos_cash_move_reason
+#. odoo-javascript
+#: code:addons/pos_cash_move_reason/static/src/xml/ClosePosPopup.xml:0
+#, python-format
+msgid "+ Payments in"
+msgstr "+ Paiements reçu"
+
+#. module: pos_cash_move_reason
 #: model_terms:ir.ui.view,arch_db:pos_cash_move_reason.view_pos_session_form
 msgid ""
 "<span class=\"o_stat_text\">Put</span>\n"
@@ -67,11 +85,25 @@ msgid "Cancel"
 msgstr "Annuler"
 
 #. module: pos_cash_move_reason
+#. odoo-python
+#: code:addons/pos_cash_move_reason/models/pos_session.py:0
+#, python-format
+msgid "Cash In"
+msgstr "Entrée d'argent"
+
+#. module: pos_cash_move_reason
+#. odoo-python
+#: code:addons/pos_cash_move_reason/models/pos_session.py:0
+#, python-format
+msgid "Cash Out"
+msgstr "Sortie d'argent"
+
+#. module: pos_cash_move_reason
 #. odoo-javascript
 #: code:addons/pos_cash_move_reason/static/src/js/CashMoveButtonPatch.esm.js:0
 #, python-format
 msgid "Cash in/out of %s is ignored."
-msgstr ""
+msgstr "Mouvement d'entrée / sortie d'argent %s ignoré."
 
 #. module: pos_cash_move_reason
 #. odoo-javascript
@@ -91,6 +123,20 @@ msgstr "Choisir le motif"
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason__company_id
 msgid "Company"
 msgstr "Société"
+
+#. module: pos_cash_move_reason
+#. odoo-javascript
+#: code:addons/pos_cash_move_reason/static/src/xml/PosCashMoveReason.xml:0
+#, python-format
+msgid "Confirm and Go to Close Session"
+msgstr "Confirmer et aller à la clôture de caisse"
+
+#. module: pos_cash_move_reason
+#. odoo-javascript
+#: code:addons/pos_cash_move_reason/static/src/xml/ClosePosPopup.xml:0
+#, python-format
+msgid "Counted"
+msgstr "Compté"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason__create_uid
@@ -116,6 +162,13 @@ msgstr ""
 "Veuillez indiquer le motif pour lequel vous retirez de l'argent de la caisse"
 
 #. module: pos_cash_move_reason
+#. odoo-javascript
+#: code:addons/pos_cash_move_reason/static/src/xml/ClosePosPopup.xml:0
+#, python-format
+msgid "Difference"
+msgstr "Différence"
+
+#. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_session__display_move_reason_expense
 msgid "Display Move Reason Expense"
 msgstr "Afficher le motif de sortie d'argent"
@@ -130,6 +183,13 @@ msgstr "Afficher le motif d'entrée d'argent"
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_wizard_pos_move_reason__display_name
 msgid "Display Name"
 msgstr "Nom affiché"
+
+#. module: pos_cash_move_reason
+#. odoo-javascript
+#: code:addons/pos_cash_move_reason/static/src/xml/ClosePosPopup.xml:0
+#, python-format
+msgid "Expected"
+msgstr "Attendu"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason__expense_account_id
@@ -158,16 +218,6 @@ msgstr "Compte de revenus"
 #, python-format
 msgid "Invalid Amount"
 msgstr "Montant invalide"
-
-#. module: pos_cash_move_reason
-#: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason__is_expense_reason
-msgid "Is Expense Reason"
-msgstr "Est un motif de sortie"
-
-#. module: pos_cash_move_reason
-#: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason__is_income_reason
-msgid "Is Income Reason"
-msgstr "Est un motif d'entrée"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_wizard_pos_move_reason__journal_id
@@ -216,6 +266,55 @@ msgid "Name"
 msgstr "Nom"
 
 #. module: pos_cash_move_reason
+#. odoo-javascript
+#: code:addons/pos_cash_move_reason/static/src/js/CashMovePopupPatch.js:0
+#, python-format
+msgid "Network Error"
+msgstr ""
+
+#. module: pos_cash_move_reason
+#: model_terms:ir.ui.view,arch_db:pos_cash_move_reason.view_pos_move_reason_form
+msgid ""
+"Only journals selected also on PoS session will be available on your PoS "
+"session."
+msgstr ""
+
+#. module: pos_cash_move_reason
+#. odoo-javascript
+#: code:addons/pos_cash_move_reason/static/src/xml/ClosePosPopup.xml:0
+#, python-format
+msgid "Open the money details popup"
+msgstr ""
+
+#. module: pos_cash_move_reason
+#. odoo-javascript
+#: code:addons/pos_cash_move_reason/static/src/xml/ClosePosPopup.xml:0
+#, python-format
+msgid "Opening"
+msgstr ""
+
+#. module: pos_cash_move_reason
+#. odoo-javascript
+#: code:addons/pos_cash_move_reason/static/src/xml/ClosePosPopup.xml:0
+#, python-format
+msgid "Payment Method"
+msgstr ""
+
+#. module: pos_cash_move_reason
+#. odoo-javascript
+#: code:addons/pos_cash_move_reason/static/src/xml/ClosePosPopup.xml:0
+#, python-format
+msgid "Payments in"
+msgstr ""
+
+#. module: pos_cash_move_reason
+#. odoo-javascript
+#: code:addons/pos_cash_move_reason/static/src/js/CashMovePopupPatch.js:0
+#, python-format
+msgid "Please check your internet connection and try again."
+msgstr ""
+
+#. module: pos_cash_move_reason
 #: model:ir.model,name:pos_cash_move_reason.model_pos_move_reason
 msgid "PoS - Move In / Out Reason"
 msgstr "PdV - Motif de mouvement d'rgent"
@@ -231,7 +330,12 @@ msgid "Point of Sale Session"
 msgstr "Session du point de vente"
 
 #. module: pos_cash_move_reason
-#: model:ir.model.fields.selection,name:pos_cash_move_reason.selection__wizard_pos_move_reason__move_type__income
+#: model:ir.model.fields,field_description:pos_cash_move_reason.field_account_bank_statement_line__pos_move_reason_id
+msgid "Pos Move Reason"
+msgstr ""
+
+#. module: pos_cash_move_reason
+#: model:ir.model.fields.selection,name:pos_cash_move_reason.selection__wizard_pos_move_reason__move_type__in
 msgid "Put Money In"
 msgstr "Mettre de l'argent"
 
@@ -256,39 +360,66 @@ msgstr "Choisir un motif pour pouvoir confirmer."
 
 #. module: pos_cash_move_reason
 #. odoo-javascript
-#: code:addons/pos_cash_move_reason/static/src/js/CashMoveButtonPatch.esm.js:0
+#: code:addons/pos_cash_move_reason/static/src/js/CashMoveButtonMoveReason.esm.js:0
 #, python-format
 msgid "Successfully made a cash %s of %s."
 msgstr "Mouvement de %s pour %s réalisé avec succès "
 
 #. module: pos_cash_move_reason
-#: model:ir.model.fields.selection,name:pos_cash_move_reason.selection__wizard_pos_move_reason__move_type__expense
+#: model:ir.model.fields.selection,name:pos_cash_move_reason.selection__wizard_pos_move_reason__move_type__out
 msgid "Take Money Out"
 msgstr "Retirer de l'argent"
+
+#. module: pos_cash_move_reason
+#. odoo-javascript
+#: code:addons/pos_cash_move_reason/static/src/js/CashMovePopupPatch.js:0
+#, python-format
+msgid "Unknown Error"
+msgstr ""
+
+#. module: pos_cash_move_reason
+#. odoo-python
+#: code:addons/pos_cash_move_reason/models/pos_move_reason.py:0
+#, python-format
+msgid ""
+"You can't set as an expense account the account %(account_code)s - "
+"%(account_name)s as it is the default account of the journal "
+"%(journal_name)s."
+msgstr ""
+
+#. module: pos_cash_move_reason
+#. odoo-python
+#: code:addons/pos_cash_move_reason/models/pos_move_reason.py:0
+#, python-format
+msgid ""
+"You can't set as an income account the account %(account_code)s - "
+"%(account_name)s as it is the default account of the journal "
+"%(journal_name)s."
+msgstr ""
 
 #. module: pos_cash_move_reason
 #. odoo-python
 #: code:addons/pos_cash_move_reason/models/pos_session.py:0
 #, python-format
-msgid "There is no cash payment method for this PoS Session"
-msgstr "Il n'y a pas de méthode de paiement de cash pour cette session."
-
-#. module: pos_cash_move_reason
-#: model:res.groups,name:pos_cash_move_reason.group_pos_old_actions
-msgid "Use Old PoS 'Put or Take Money' Actions"
+msgid ""
+"You don't have the access rights to get the point of sale closing control "
+"data."
 msgstr ""
-"Utiliser la fonctionnalité obsolète du PdV Mettre ou Prendre de l'argent"
 
 #. module: pos_cash_move_reason
 #. odoo-javascript
-#: code:addons/pos_cash_move_reason/static/src/js/CashMoveButtonPatch.esm.js:0
+#. odoo-python
+#: code:addons/pos_cash_move_reason/static/src/js/CashMoveButtonMoveReason.esm.js:0
+#: code:addons/pos_cash_move_reason/wizard/wizard_pos_move_reason.py:0
 #, python-format
 msgid "in"
 msgstr "entrée"
 
 #. module: pos_cash_move_reason
 #. odoo-javascript
-#: code:addons/pos_cash_move_reason/static/src/js/CashMoveButtonPatch.esm.js:0
+#. odoo-python
+#: code:addons/pos_cash_move_reason/static/src/js/CashMoveButtonMoveReason.esm.js:0
+#: code:addons/pos_cash_move_reason/wizard/wizard_pos_move_reason.py:0
 #, python-format
 msgid "out"
 msgstr "sortie"
