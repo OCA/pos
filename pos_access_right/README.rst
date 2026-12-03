@@ -32,19 +32,21 @@ Point of Sale - Extra Access Right
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
-This module extends Odoo Point Of Sale features, restricting possibility
-to cashier to make some actions in the Point of Sale. This module will
-add the following groups to Odoo:
+This module restricts which actions cashiers can perform in the Point of
+Sale. A user who does not belong to a group cannot perform the
+corresponding action. It adds the following groups to Odoo:
 
-- **PoS - Negative Quantity**: The cashier can sell negative quantity in
-  Point Of Sale (ie, can return products);
-- **PoS - Discount**: The cashier can set Discount in Point Of Sale;
-- **PoS - Change Unit Price**: The cashier can change the unit price of
-  a product in Point Of Sale;
-- **PoS - Many Orders**: The cashier can many orders at the same time;
-- **PoS - Delete Order**: The cashier can not delete a full order;
-- **PoS - Delete Order Line**: The cashier can not delete a line in an
-  order;
+-  **PoS - Negative Quantity**: The cashier can sell negative quantity
+   in Point Of Sale (ie, can return products);
+-  **PoS - Discount**: The cashier can set Discount in Point Of Sale;
+-  **PoS - Change Unit Price**: The cashier can change the unit price of
+   a product in Point Of Sale;
+-  **PoS - Many Orders**: The cashier can handle many orders at the same
+   time;
+-  **PoS - Delete Order**: The cashier can delete a full order;
+-  **PoS - Delete Order Line**: The cashier can delete a line in an
+   order;
+-  **PoS - Payment**: The cashier can charge orders in Point Of Sale;
 
 **Table of contents**
 
@@ -54,7 +56,16 @@ add the following groups to Odoo:
 Configuration
 =============
 
-Once installed, you have to give correct access right to your cashiers.
+After installing the module, no user belongs to the seven groups. Assign
+them to the cashiers according to the actions each one must be allowed
+to perform.
+
+A cashier outside the ``PoS - Payment`` group cannot charge orders.
+
+When demo data is installed, the Point of Sale ``User`` group
+(``point_of_sale.group_pos_user``) implies the seven groups, so every
+POS user has them by default. Remove that implication, or use a database
+without demo data, to test the restrictions.
 
 Usage
 =====
@@ -86,12 +97,10 @@ Authors
 Contributors
 ------------
 
-- Sylvain LE GAL
-  <`https://twitter.com/legalsylvain\\> <https://twitter.com/legalsylvain\>>`__
-- Ammmar Officewala
-  <`https://twitter.com/AmmarOfficewala\\> <https://twitter.com/AmmarOfficewala\>>`__
-- Helly kapatel <helly.kapatel@initos.com>
-- Ivan Vilata-i-Balaguer <ivan@batista10.cat>
+-  Sylvain LE GAL <https://twitter.com/legalsylvain>
+-  Ammmar Officewala <https://twitter.com/AmmarOfficewala>
+-  Helly kapatel <helly.kapatel@initos.com>
+-  Ivan Vilata-i-Balaguer <ivan@batista10.cat>
 
 Maintainers
 -----------
