@@ -4,6 +4,8 @@ option of the plan whose installment is not below the minimum of the plan. The
 cashier picks one and can type the NSU, the authorization code and the brand of
 the card receipt. Without a plan, nothing changes.
 
+![Installments window of the Point of Sale](../static/description/installment_popup.png)
+
 **Interest charged by the card issuer.** The payment keeps its amount and the
 order is not changed. The number of installments, the plan and the interest are
 registered on the payment, with the card data (in the standard fields of the
@@ -17,6 +19,10 @@ and the payment line covers the base plus the interest. When the cashier changes
 the amount of the payment line, the interest follows; when the line is removed,
 the surcharge line goes away. With several payment lines, one surcharge line
 sums the interest of all of them.
+
+![Order with the surcharge line of the store interest](../static/description/order_surcharge_line.png)
+
+![Payment screen with the payment line that includes the interest](../static/description/payment_screen_interest.png)
 
 The rules of the options are written in Python (`_get_options` of the plan) and
 ported to JavaScript for the Point of Sale. The tests of both sides pin the same
@@ -38,6 +44,8 @@ has options for its amount now (the option chosen before is selected if it is
 offered again). Choosing an option goes on with the validation using the new
 value; discarding the window stops it. A marked line with no option for its
 amount stays a single payment, without asking.
+
+![Notice of the line whose installments were reset](../static/description/installments_reset_notice.png)
 
 **Orders that do not match the plan.** An order made at the counter is a sale
 that already happened. When it reaches the server with installments that the

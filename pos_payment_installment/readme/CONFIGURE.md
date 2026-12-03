@@ -13,3 +13,5 @@
    offered, in the Point of Sale and on the server.
 4. Give the cashiers the rights they already have: the plans are loaded with the
    rest of the Point of Sale data.
+
+![Installment plan with PoS payment methods](../static/description/installment_plan_pos_methods.png)

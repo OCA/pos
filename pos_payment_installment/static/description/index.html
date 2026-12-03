@@ -420,6 +420,7 @@ in the Point of Sale and on the server.</li>
 <li>Give the cashiers the rights they already have: the plans are loaded
 with the rest of the Point of Sale data.</li>
 </ol>
+<p><img alt="Installment plan with PoS payment methods" src="https://raw.githubusercontent.com/OCA/pos/18.0/pos_payment_installment/static/description/installment_plan_pos_methods.png" /></p>
 </div>
 <div class="section" id="usage">
 <h2><a class="toc-backref" href="#toc-entry-2">Usage</a></h2>
@@ -429,6 +430,7 @@ payment and each option of the plan whose installment is not below the
 minimum of the plan. The cashier picks one and can type the NSU, the
 authorization code and the brand of the card receipt. Without a plan,
 nothing changes.</p>
+<p><img alt="Installments window of the Point of Sale" src="https://raw.githubusercontent.com/OCA/pos/18.0/pos_payment_installment/static/description/installment_popup.png" /></p>
 <p><strong>Interest charged by the card issuer.</strong> The payment keeps its amount
 and the order is not changed. The number of installments, the plan and
 the interest are registered on the payment, with the card data (in the
@@ -442,6 +444,8 @@ interest. When the cashier changes the amount of the payment line, the
 interest follows; when the line is removed, the surcharge line goes
 away. With several payment lines, one surcharge line sums the interest
 of all of them.</p>
+<p><img alt="Order with the surcharge line of the store interest" src="https://raw.githubusercontent.com/OCA/pos/18.0/pos_payment_installment/static/description/order_surcharge_line.png" /></p>
+<p><img alt="Payment screen with the payment line that includes the interest" src="https://raw.githubusercontent.com/OCA/pos/18.0/pos_payment_installment/static/description/payment_screen_interest.png" /></p>
 <p>The rules of the options are written in Python (<tt class="docutils literal">_get_options</tt> of the
 plan) and ported to JavaScript for the Point of Sale. The tests of both
 sides pin the same values, so a rule changed on one side only fails the
@@ -462,6 +466,7 @@ now (the option chosen before is selected if it is offered again).
 Choosing an option goes on with the validation using the new value;
 discarding the window stops it. A marked line with no option for its
 amount stays a single payment, without asking.</p>
+<p><img alt="Notice of the line whose installments were reset" src="https://raw.githubusercontent.com/OCA/pos/18.0/pos_payment_installment/static/description/installments_reset_notice.png" /></p>
 <p><strong>Orders that do not match the plan.</strong> An order made at the counter is a
 sale that already happened. When it reaches the server with installments
 that the plan does not offer as it is now (the plan was changed after
