@@ -6,11 +6,11 @@
             <form>
                 <separator
                     string="Fill in this form if you put money in the cash register"
-                    attrs="{'invisible': [('move_type', '=', 'expense')]}"
+                    attrs="{'invisible': [('move_type', '=', 'out')]}"
                 />
                 <separator
                     string="Describe why you take money from the cash register"
-                    attrs="{'invisible': [('move_type', '=', 'income')]}"
+                    attrs="{'invisible': [('move_type', '=', 'in')]}"
                 />
                 <group>
                     <field name="move_type" invisible="1" />
@@ -18,11 +18,11 @@
                     <field name="move_reason_id" />
                     <field
                         name="journal_id"
-                        attrs="{'invisible': [('move_reason_id', '=', False)]}"
+                        attrs="{'readonly': [('move_reason_id', '=', False)]}"
                     />
                     <field name="journal_ids" invisible="1" />
-                    <field name="name" />
                     <field name="amount" />
+                    <field name="name" />
                 </group>
                 <footer>
                     <button
