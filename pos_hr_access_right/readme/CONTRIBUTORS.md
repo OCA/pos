@@ -1,2 +1,3 @@
 - [Binhex](https://www.binhex.cloud):
   - Adasat Torres de León \<a.torres@binhex.cloud\>
+  - Ariel Torres Gálvez \<atgalvez08@gmail.com\>

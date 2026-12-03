@@ -19,22 +19,22 @@ class TestPosHRAccessRight(HttpCase):
             cls.env,
             name="Test User",
             login="test_user",
-            groups="""base.group_user,pos_access_right.group_negative_qty,
-            pos_access_right.group_discount""",
+            groups="base.group_user,pos_access_right.group_negative_qty,"
+            "pos_access_right.group_discount",
         )
         cls.user2 = new_test_user(
             cls.env,
             name="Test User 2",
             login="test_user_2",
-            groups="""base.group_user,pos_access_right.group_change_unit_price,
-            pos_access_right.group_multi_order""",
+            groups="base.group_user,pos_access_right.group_change_unit_price,"
+            "pos_access_right.group_multi_order",
         )
         cls.user3 = new_test_user(
             cls.env,
             name="Test User 3",
             login="test_user_3",
-            groups="""base.group_user,pos_access_right.group_delete_order,
-            pos_access_right.group_payment""",
+            groups="base.group_user,pos_access_right.group_delete_order,"
+            "pos_access_right.group_payment",
         )
         cls.emp = cls.env["hr.employee"].create(
             {
@@ -66,7 +66,7 @@ class TestPosHRAccessRight(HttpCase):
         cls.main_pos_config.write(
             {
                 "module_pos_hr": True,
-                "employee_ids": [
+                "basic_employee_ids": [
                     Command.set([cls.emp.id, cls.emp2.id, cls.emp3.id, cls.emp4.id])
                 ],
             }
@@ -75,45 +75,65 @@ class TestPosHRAccessRight(HttpCase):
             {"user_id": cls.admin.id, "config_id": cls.main_pos_config.id}
         )
 
-    def test_get_pos_ui_hr_employee(self):
-        values = self.pos_session_id._get_pos_ui_hr_employee(
-            self.pos_session_id._loader_params_hr_employee()
+    def _load_employee_data(self):
+        config = self.main_pos_config
+        data = {
+            "pos.config": {
+                "data": [
+                    {
+                        "id": config.id,
+                        "group_pos_manager_id": config.group_pos_manager_id.id,
+                        "advanced_employee_ids": config.advanced_employee_ids.ids,
+                    }
+                ]
+            }
+        }
+        result = self.env["hr.employee"]._load_pos_data(data)
+        return {employee["id"]: employee for employee in result["data"]}
+
+    def test_load_pos_data_flags(self):
+        """The cashier (employee) access-right flags are exposed to the PoS."""
+        by_id = self._load_employee_data()
+
+        # emp -> user with negative_qty + discount
+        emp = by_id[self.emp.id]
+        self.assertTrue(emp["hasGroupNegativeQty"])
+        self.assertTrue(emp["hasGroupDiscount"])
+        self.assertFalse(emp["hasGroupPayment"])
+        self.assertFalse(emp["hasGroupPriceControl"])
+        self.assertFalse(emp["hasGroupMultiOrder"])
+        self.assertFalse(emp["hasGroupDeleteOrder"])
+
+        # emp2 -> user with change_unit_price + multi_order
+        emp2 = by_id[self.emp2.id]
+        self.assertTrue(emp2["hasGroupPriceControl"])
+        self.assertTrue(emp2["hasGroupMultiOrder"])
+        self.assertFalse(emp2["hasGroupDiscount"])
+        self.assertFalse(emp2["hasGroupPayment"])
+
+        # emp3 -> user with delete_order + payment
+        emp3 = by_id[self.emp3.id]
+        self.assertTrue(emp3["hasGroupDeleteOrder"])
+        self.assertTrue(emp3["hasGroupPayment"])
+        self.assertFalse(emp3["hasGroupNegativeQty"])
+        self.assertFalse(emp3["hasGroupMultiOrder"])
+
+        # emp4 -> no linked user: falls back to the current user, so its
+        # flags must mirror that user's groups, as in 16.0.
+        emp4 = by_id[self.emp4.id]
+        config = self.main_pos_config
+        groups = self.env.user.groups_id
+        self.assertEqual(emp4["hasGroupPayment"], config.group_payment_id in groups)
+        self.assertEqual(emp4["hasGroupDiscount"], config.group_discount_id in groups)
+        self.assertEqual(
+            emp4["hasGroupNegativeQty"], config.group_negative_qty_id in groups
         )
-        self.assertTrue(values)
-        self.assertEqual(len(values), 5)
-
-        self.assertEqual(values[0]["hasGroupPayment"], True)
-        self.assertEqual(values[1]["hasGroupPayment"], False)
-        self.assertEqual(values[2]["hasGroupPayment"], False)
-        self.assertEqual(values[3]["hasGroupPayment"], True)
-        self.assertEqual(values[4]["hasGroupPayment"], True)
-
-        self.assertEqual(values[0]["hasGroupDiscount"], True)
-        self.assertEqual(values[1]["hasGroupDiscount"], True)
-        self.assertEqual(values[2]["hasGroupDiscount"], False)
-        self.assertEqual(values[3]["hasGroupDiscount"], False)
-        self.assertEqual(values[4]["hasGroupDiscount"], True)
-
-        self.assertEqual(values[0]["hasGroupNegativeQty"], True)
-        self.assertEqual(values[1]["hasGroupNegativeQty"], True)
-        self.assertEqual(values[2]["hasGroupNegativeQty"], False)
-        self.assertEqual(values[3]["hasGroupNegativeQty"], False)
-        self.assertEqual(values[4]["hasGroupNegativeQty"], True)
-
-        self.assertEqual(values[0]["hasGroupPriceControl"], True)
-        self.assertEqual(values[1]["hasGroupPriceControl"], False)
-        self.assertEqual(values[2]["hasGroupPriceControl"], True)
-        self.assertEqual(values[3]["hasGroupPriceControl"], False)
-        self.assertEqual(values[4]["hasGroupPriceControl"], True)
-
-        self.assertEqual(values[0]["hasGroupMultiOrder"], True)
-        self.assertEqual(values[1]["hasGroupMultiOrder"], False)
-        self.assertEqual(values[2]["hasGroupMultiOrder"], True)
-        self.assertEqual(values[3]["hasGroupMultiOrder"], False)
-        self.assertEqual(values[4]["hasGroupMultiOrder"], True)
-
-        self.assertEqual(values[0]["hasGroupDeleteOrder"], True)
-        self.assertEqual(values[1]["hasGroupDeleteOrder"], False)
-        self.assertEqual(values[2]["hasGroupDeleteOrder"], False)
-        self.assertEqual(values[3]["hasGroupDeleteOrder"], True)
-        self.assertEqual(values[4]["hasGroupDeleteOrder"], True)
+        self.assertEqual(
+            emp4["hasGroupPriceControl"], config.group_change_unit_price_id in groups
+        )
+        self.assertEqual(
+            emp4["hasGroupMultiOrder"], config.group_multi_order_id in groups
+        )
+        self.assertEqual(
+            emp4["hasGroupDeleteOrder"], config.group_delete_order_id in groups
+        )
