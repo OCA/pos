@@ -34,15 +34,17 @@ export class RMAPopup extends AbstractAwaitablePopup {
     async confirm() {
         const quantity = Math.round(parseInt(this.state.qty));
         if (quantity <= 0 || quantity > this.maxqty) {
-            return this.popup.add(ErrorPopup, {
+            this.popup.add(ErrorPopup, {
                 title: _t("User Error"),
                 body: _t("Quantity must be less than or equal of " + this.maxqty),
             });
+            return false;
         } else if (!this.state.note) {
-            return this.popup.add(ErrorPopup, {
+            this.popup.add(ErrorPopup, {
                 title: _t("User Error"),
                 body: _t("You must add a note to the RMA"),
             });
+            return false;
         }
         await this.pos.orm.call("rma", "create_rma_from_pos", [
             this.props.line.id,
@@ -58,5 +60,6 @@ export class RMAPopup extends AbstractAwaitablePopup {
             }
         );
         this.props.close();
+        return true;
     }
 }
