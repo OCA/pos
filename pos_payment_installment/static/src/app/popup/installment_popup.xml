@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="pos_payment_installment.InstallmentPopup">
+        <Dialog title="props.title">
+            <div class="o_installment_popup d-flex flex-column gap-3">
+                <div class="o_installment_options d-flex flex-column gap-2">
+                    <button
+                        t-foreach="props.options"
+                        t-as="option"
+                        t-key="option.installments"
+                        type="button"
+                        class="o_installment_option btn btn-lg text-start"
+                        t-att-class="state.installments === option.installments ? 'btn-primary' : 'btn-secondary'"
+                        t-att-data-installments="option.installments"
+                        t-on-click="() => this.select(option)"
+                    >
+                        <t t-out="optionLabel(option)" />
+                    </button>
+                </div>
+                <div class="o_installment_card d-flex flex-column gap-2">
+                    <input
+                        type="text"
+                        class="o_installment_nsu form-control form-control-lg"
+                        placeholder="Receipt reference (NSU)"
+                        t-model="state.nsu"
+                    />
+                    <input
+                        type="text"
+                        class="o_installment_authcode form-control form-control-lg"
+                        placeholder="Authorization code"
+                        t-model="state.authcode"
+                    />
+                    <input
+                        type="text"
+                        class="o_installment_brand form-control form-control-lg"
+                        placeholder="Card brand"
+                        t-model="state.brand"
+                    />
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button
+                    class="o_installment_confirm btn btn-primary btn-lg lh-lg o-default-button"
+                    t-on-click="confirm"
+                >Confirm</button>
+                <button
+                    class="btn btn-secondary btn-lg lh-lg o-default-button"
+                    t-on-click="props.close"
+                >Discard</button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

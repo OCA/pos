@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 KMEE
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <!-- The surcharge product is the one of Account Payment Installments; it
+         is not sold at the counter. -->
+    <record
+        id="account_payment_installment.product_installment_surcharge"
+        model="product.product"
+    >
+        <field name="available_in_pos" eval="False" />
+    </record>
+</odoo>
