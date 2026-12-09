@@ -25,37 +25,35 @@ patch(OrderPaymentValidation.prototype, {
         const orderState = getDefaultCreateSaleOrderState(this.pos.config);
 
         // Already converted in this browser session (double Validate).
-        if (order.uiState?.saleOrderConverted) {
-            if (this.canPrintReceipt) {
-                await this.pos.printReceipt({order});
+        if (!order.uiState?.saleOrderConverted) {
+            let result;
+            try {
+                result = await this.pos.data.call("sale.order", "create_order_from_pos", [
+                    order.serializeForORM({keepCommands: true}),
+                    orderState,
+                ]);
+            } catch (error) {
+                return this.handleValidationError(error);
             }
-            return true;
-        }
 
-        try {
-            // Ui.block is already held by shouldHideValidationBehindFeedbackScreen.
-            const result = await this.pos.data.call(
-                "sale.order",
-                "create_order_from_pos",
-                [order.serializeForORM({orm: true}), orderState]
-            );
-
-            order.date_order = serializeDateTime(luxon.DateTime.now());
-            order.state = "paid";
             order.uiState.saleOrderConverted = true;
             order.uiState.saleOrderId = result?.sale_order_id;
+            order.date_order = serializeDateTime(luxon.DateTime.now());
+            order.state = "paid";
+
+            // Drop any prior pending create/write entry without queuing a
+            // server delete (there is no pos.order on the server).
+            this.pos.removePendingOrder(order);
 
             // Keep the order in memory for the receipt, but drop IndexedDB so a
             // reload cannot revive it as a pending pos.order.
-            this.pos.forgetConvertedOrderFromIndexedDB(order);
-
-            // Match afterOrderValidation print behavior without syncing a POS order.
-            if (this.canPrintReceipt) {
-                await this.pos.printReceipt({order});
-            }
-            return true;
-        } catch (error) {
-            return this.handleValidationError(error);
+            await this.pos.forgetConvertedOrderFromIndexedDB(order);
         }
+
+        // Match afterOrderValidation print behavior without syncing a POS order.
+        if (this.canPrintReceipt) {
+            await this.pos.ticketPrinter.printOrderReceipt({order});
+        }
+        return true;
     },
 });

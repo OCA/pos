@@ -52,7 +52,7 @@ export async function createSaleOrderFromPos(pos, orm, ui, orderState, options =
     ui.block();
     try {
         await orm.call("sale.order", "create_order_from_pos", [
-            currentOrder.serializeForORM({orm: true}),
+            currentOrder.serializeForORM({keepCommands: true}),
             orderState,
         ]);
         if (removeOrder) {

@@ -5,7 +5,7 @@ import {patch} from "@web/core/utils/patch";
 
 patch(PosStore.prototype, {
     /**
-     * Finish core receipt navigation first, then drop the local draft.
+     * Finish core feedback navigation first, then drop the local draft.
      * Deleting before super.orderDone would break order.setScreenData().
      */
     orderDone(order) {
@@ -28,17 +28,43 @@ patch(PosStore.prototype, {
     },
 
     /**
+     * Local draft already turned into a sale.order: must not sync as pos.order.
+     */
+    _isConvertedUnsyncedPosOrder(order) {
+        return Boolean(order?.uiState?.saleOrderConverted && !order.isSynced);
+    },
+
+    /**
      * Never queue sale-order-converted drafts for POS sync.
+     *
+     * On remove=true, core also queues a server delete. Converted unsynced
+     * drafts have no server row, so clear them via removePendingOrder instead.
      */
     addPendingOrder(orderIds, remove = false) {
-        const filteredIds = (orderIds || []).filter((id) => {
+        const ids = orderIds || [];
+        if (remove) {
+            const toRemoveFromServer = [];
+            for (const id of ids) {
+                const order = this.models["pos.order"].get(id);
+                if (this._isConvertedUnsyncedPosOrder(order)) {
+                    this.removePendingOrder(order);
+                } else {
+                    toRemoveFromServer.push(id);
+                }
+            }
+            if (!toRemoveFromServer.length) {
+                return;
+            }
+            return super.addPendingOrder(toRemoveFromServer, true);
+        }
+        const filteredIds = ids.filter((id) => {
             const order = this.models["pos.order"].get(id);
-            return !(order?.uiState?.saleOrderConverted && !order.isSynced);
+            return !this._isConvertedUnsyncedPosOrder(order);
         });
-        if (!filteredIds.length && !remove) {
+        if (!filteredIds.length) {
             return;
         }
-        return super.addPendingOrder(filteredIds, remove);
+        return super.addPendingOrder(filteredIds, false);
     },
 
     /**
@@ -46,10 +72,7 @@ patch(PosStore.prototype, {
      * receipt screen. Prevents a page reload from restoring a paid draft that
      * would sync as a real pos.order after the sale order already exists.
      */
-    forgetConvertedOrderFromIndexedDB(order) {
-        if (!order?.uuid || !this.data?.indexedDB?.delete) {
-            return;
-        }
+    async forgetConvertedOrderFromIndexedDB(order) {
         const toDelete = [["pos.order", order.uuid]];
         for (const line of order.lines || []) {
             if (line?.uuid) {
@@ -61,8 +84,12 @@ patch(PosStore.prototype, {
                 toDelete.push(["pos.payment", payment.uuid]);
             }
         }
-        for (const [model, uuid] of toDelete) {
-            this.data.indexedDB.delete(model, [uuid]);
-        }
+        await this.data.indexedDBMutex.exec(() =>
+            Promise.all(
+                toDelete.map(([model, uuid]) =>
+                    this.data.deleteRecordsInIndexedDB(model, [uuid])
+                )
+            )
+        );
     },
 });

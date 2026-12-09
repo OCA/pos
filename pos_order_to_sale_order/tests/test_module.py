@@ -25,7 +25,6 @@ class TestUi(TestPointOfSaleHttpCommon):
             {
                 "name": "Customer Account",
                 "type": "pay_later",
-                "split_transactions": True,
             }
         )
 
@@ -79,7 +78,7 @@ class TestUi(TestPointOfSaleHttpCommon):
         self.start_tour(
             f"/pos/ui/{self.main_pos_config.id}",
             "PosOrderToSaleOrderTour",
-            login="accountman",
+            login="pos_user",
         )
 
         after_orders = self.env["sale.order"].search(
@@ -102,7 +101,7 @@ class TestUi(TestPointOfSaleHttpCommon):
         self.start_tour(
             f"/pos/ui/{self.main_pos_config.id}",
             "PosOrderToSaleOrderOneShotTour",
-            login="accountman",
+            login="pos_user",
         )
 
         after_orders = self.env["sale.order"].search(
@@ -134,7 +133,7 @@ class TestUi(TestPointOfSaleHttpCommon):
         self.start_tour(
             f"/pos/ui/{self.main_pos_config.id}",
             "PosOrderToSaleOrderValidateTour",
-            login="accountman",
+            login="pos_user",
         )
 
         after_orders = self.env["sale.order"].search(
@@ -170,7 +169,7 @@ class TestUi(TestPointOfSaleHttpCommon):
                             0,
                             0,
                             {
-                                "product_id": self.whiteboard_pen.id,
+                                "product_id": self.whiteboard_pen.product_variant_id.id,
                                 "product_uom_qty": 2,
                             },
                         )
