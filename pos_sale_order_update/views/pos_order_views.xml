@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 BINHEX Systems Solutions S.L. (https://www.binhex.es)
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_pos_pos_form" model="ir.ui.view">
+        <field name="name">pos.order.form.inherit.pos_sale_order_update</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_sale_settle_mark_resolved"
+                    type="object"
+                    string="Mark Settlement As Resolved"
+                    groups="point_of_sale.group_pos_manager"
+                    attrs="{'invisible': [('sale_settle_state', '!=', 'incident')]}"
+                    confirm="The incident must have been solved with the standard tools. Mark it as resolved?"
+                />
+            </xpath>
+            <xpath
+                expr="//field[@name='lines']/tree/field[@name='refunded_qty']"
+                position="after"
+            >
+                <field name="sale_settle_line_id" optional="hide" />
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page
+                    string="Sale Settlement"
+                    name="sale_settle"
+                    attrs="{'invisible': [('sale_settle_sale_order_id', '=', False)]}"
+                >
+                    <group>
+                        <group>
+                            <field name="sale_settle_sale_order_id" />
+                            <field name="sale_settle_mode" />
+                            <field name="sale_settle_decision" />
+                            <field name="sale_settle_state" />
+                            <field
+                                name="sale_settle_incident_type"
+                                attrs="{'invisible': [('sale_settle_incident_type', '=', False)]}"
+                            />
+                        </group>
+                        <group>
+                            <field
+                                name="sale_settle_resolved_uid"
+                                attrs="{'invisible': [('sale_settle_state', '!=', 'resolved')]}"
+                            />
+                            <field
+                                name="sale_settle_resolved_date"
+                                attrs="{'invisible': [('sale_settle_state', '!=', 'resolved')]}"
+                            />
+                        </group>
+                    </group>
+                    <field name="sale_settle_message" nolabel="1" />
+                    <field name="sale_settle_confirmation_ids" nolabel="1">
+                        <tree>
+                            <field name="sale_line_id" />
+                            <field name="kind" />
+                            <field name="ordered_qty" />
+                            <field name="charged_before_qty" />
+                            <field name="charged_ticket_qty" />
+                            <field
+                                name="price_unit"
+                                attrs="{'invisible': [('kind', '!=', 'price')]}"
+                            />
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_pos_order_filter" model="ir.ui.view">
+        <field name="name">pos.order.search.inherit.pos_sale_order_update</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_filter" />
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='order_date']" position="after">
+                <separator />
+                <filter
+                    string="Settlement Incident"
+                    name="sale_settle_incident"
+                    domain="[('sale_settle_state', '=', 'incident')]"
+                />
+                <filter
+                    string="Settlement Applied"
+                    name="sale_settle_done"
+                    domain="[('sale_settle_state', '=', 'done')]"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="pos_order_action_sale_settle_incident" model="ir.actions.act_window">
+        <field name="name">Settlement Incidents</field>
+        <field name="res_model">pos.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('sale_settle_state', '=', 'incident')]</field>
+        <field name="context">{'create': False}</field>
+    </record>
+
+    <menuitem
+        id="pos_order_menu_sale_settle_incident"
+        name="Settlement Incidents"
+        parent="point_of_sale.menu_point_of_sale"
+        action="pos_order_action_sale_settle_incident"
+        groups="point_of_sale.group_pos_manager"
+        sequence="90"
+    />
+</odoo>
