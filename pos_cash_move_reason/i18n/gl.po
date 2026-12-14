@@ -9,49 +9,60 @@ msgstr ""
 "Project-Id-Version: Odoo Server 8.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-06-09 03:25+0000\n"
-"PO-Revision-Date: 2017-06-09 03:25+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2017\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: pos_cash_move_reason
 #: model_terms:ir.ui.view,arch_db:pos_cash_move_reason.view_pos_session_form
+#, fuzzy
 msgid ""
 "<span class=\"o_stat_text\">Put</span>\n"
 "                        <span class=\"o_stat_text\">Money In</span>"
 msgstr ""
+"<span class = \"o_stat_text\">Pór</span>\n"
+"..........................<span class = \"o_stat_text\">Diñeiro dentro</span>"
 
 #. module: pos_cash_move_reason
 #: model_terms:ir.ui.view,arch_db:pos_cash_move_reason.view_pos_session_form
+#, fuzzy
 msgid ""
 "<span class=\"o_stat_text\">Take</span>\n"
 "                        <span class=\"o_stat_text\">Money Out</span>"
 msgstr ""
+"<span class = \"o_stat_text\">Tomar</span>\n"
+"..........................<span class = \"o_stat_text\">Diñeiro fóra</span>"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason__journal_ids
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_wizard_pos_move_reason__journal_ids
+#, fuzzy
 msgid "Accounting Journals"
-msgstr ""
+msgstr "Diarios contables"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_wizard_pos_move_reason__amount
+#, fuzzy
 msgid "Amount"
-msgstr ""
+msgstr "Importe"
 
 #. module: pos_cash_move_reason
 #: model_terms:ir.ui.view,arch_db:pos_cash_move_reason.view_wizard_pos_move_reason_form
+#, fuzzy
 msgid "Apply"
-msgstr ""
+msgstr "Aplicar"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_wizard_pos_move_reason__statement_id
@@ -60,169 +71,199 @@ msgstr ""
 
 #. module: pos_cash_move_reason
 #: model_terms:ir.ui.view,arch_db:pos_cash_move_reason.view_wizard_pos_move_reason_form
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason__create_uid
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_wizard_pos_move_reason__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason__create_date
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_wizard_pos_move_reason__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_wizard_pos_move_reason__session_id
+#, fuzzy
 msgid "Current Session"
-msgstr ""
+msgstr "Sesión actual"
 
 #. module: pos_cash_move_reason
 #: model_terms:ir.ui.view,arch_db:pos_cash_move_reason.view_wizard_pos_move_reason_form
+#, fuzzy
 msgid "Describe why you take money from the cash register"
-msgstr ""
+msgstr "Describa por que colle diñeiro da caixa rexistradora"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_session__display_move_reason_expense
+#, fuzzy
 msgid "Display Move Reason Expense"
-msgstr ""
+msgstr "Mostrar o gasto de motivo de movemento"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_session__display_move_reason_income
+#, fuzzy
 msgid "Display Move Reason Income"
-msgstr ""
+msgstr "Mostrar o ingreso de motivo de movemento"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason__display_name
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_wizard_pos_move_reason__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason__expense_account_id
+#, fuzzy
 msgid "Expense Account"
-msgstr ""
+msgstr "Conta de gastos"
 
 #. module: pos_cash_move_reason
 #: model_terms:ir.ui.view,arch_db:pos_cash_move_reason.view_wizard_pos_move_reason_form
+#, fuzzy
 msgid "Fill in this form if you put money in the cash register"
-msgstr ""
+msgstr "Complete este formulario se ingresa diñeiro na caixa rexistradora"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason__id
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_wizard_pos_move_reason__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason__income_account_id
+#, fuzzy
 msgid "Income Account"
-msgstr ""
+msgstr "Conta de ingresos"
 
 #. module: pos_cash_move_reason
 #: code:addons/pos_cash_move_reason/wizard/wizard_pos_move_reason.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Invalid Amount"
-msgstr ""
+msgstr "Importe non válido"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason__is_expense_reason
+#, fuzzy
 msgid "Is Expense Reason"
-msgstr ""
+msgstr "É o motivo do gasto"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason__is_income_reason
+#, fuzzy
 msgid "Is Income Reason"
-msgstr ""
+msgstr "É o motivo do ingreso"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_wizard_pos_move_reason__journal_id
+#, fuzzy
 msgid "Journal"
-msgstr ""
+msgstr "Diario"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason____last_update
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_wizard_pos_move_reason____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason__write_uid
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_wizard_pos_move_reason__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason__write_date
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_wizard_pos_move_reason__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_wizard_pos_move_reason__move_reason_id
+#, fuzzy
 msgid "Move Reason"
-msgstr ""
+msgstr "Motivo de movemento"
 
 #. module: pos_cash_move_reason
 #: model:ir.actions.act_window,name:pos_cash_move_reason.action_pos_move_reason
 #: model:ir.actions.act_window,name:pos_cash_move_reason.action_wizard_pos_move_reason
 #: model:ir.ui.menu,name:pos_cash_move_reason.menu_pos_move_reason
+#, fuzzy
 msgid "Move Reasons"
-msgstr ""
+msgstr "Motivos de movemento"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_wizard_pos_move_reason__move_type
+#, fuzzy
 msgid "Move Type"
-msgstr ""
+msgstr "Tipo de movemento"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_pos_move_reason__name
 #: model_terms:ir.ui.view,arch_db:pos_cash_move_reason.view_pos_move_reason_form
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: pos_cash_move_reason
 #: model:ir.model,name:pos_cash_move_reason.model_pos_move_reason
+#, fuzzy
 msgid "PoS - Move In / Out Reason"
-msgstr ""
+msgstr "PdV - Motivo de entrada / saída"
 
 #. module: pos_cash_move_reason
 #: model:ir.model,name:pos_cash_move_reason.model_wizard_pos_move_reason
+#, fuzzy
 msgid "PoS Move Reasons Wizard"
-msgstr ""
+msgstr "Asistente de motivos de movemento de PdV"
 
 #. module: pos_cash_move_reason
 #: model:ir.model,name:pos_cash_move_reason.model_pos_session
+#, fuzzy
 msgid "Point of Sale Session"
-msgstr ""
+msgstr "Sesión do punto de venda"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields.selection,name:pos_cash_move_reason.selection__wizard_pos_move_reason__move_type__income
+#, fuzzy
 msgid "Put Money In"
-msgstr ""
+msgstr "Pór diñeiro en"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields,field_description:pos_cash_move_reason.field_wizard_pos_move_reason__name
+#, fuzzy
 msgid "Reason"
-msgstr ""
+msgstr "Motivo"
 
 #. module: pos_cash_move_reason
 #: model:ir.model.fields.selection,name:pos_cash_move_reason.selection__wizard_pos_move_reason__move_type__expense
+#, fuzzy
 msgid "Take Money Out"
-msgstr ""
+msgstr "Sacar diñeiro de"
 
 #. module: pos_cash_move_reason
 #: model:res.groups,name:pos_cash_move_reason.group_pos_old_actions
+#, fuzzy
 msgid "Use Old PoS 'Put or Take Money' Actions"
-msgstr ""
+msgstr "Usar as antigas accións de \"pór ou coller diñeiro\" de PdV"
 
 #~ msgid "Description"
 #~ msgstr "Descrición"
