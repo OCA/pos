@@ -6,57 +6,72 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: pos_picking_delayed
 #: model:ir.model.fields,help:pos_picking_delayed.field_pos_config__picking_creation_delayed
 #: model:ir.model.fields,help:pos_picking_delayed.field_res_config_settings__picking_creation_delayed
+#, fuzzy
 msgid ""
 "Check this box if you want to delay the creation of the picking created by "
 "the PoS orders. If checked, the pickings will be created later, by a cron "
 "task."
 msgstr ""
+"Marque esta caixa se desexa atrasar a creación do albará creado polos "
+"pedidos do punto de venda. Se está marcada, os albarás crearanse máis tarde "
+"mediante unha tarefa cron."
 
 #. module: pos_picking_delayed
 #: model:ir.model,name:pos_picking_delayed.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: pos_picking_delayed
 #: model_terms:ir.ui.view,arch_db:pos_picking_delayed.res_config_settings_view_form
+#, fuzzy
 msgid "Delay the creation of the picking created by the PoS orders"
-msgstr ""
+msgstr "Atrasar a creación do albará creado polos pedidos do punto de venda"
 
 #. module: pos_picking_delayed
 #: model:ir.model.fields,field_description:pos_picking_delayed.field_pos_order__has_picking_delayed
+#, fuzzy
 msgid "Has Picking Delayed"
-msgstr ""
+msgstr "Albará atrasado"
 
 #. module: pos_picking_delayed
 #: model:ir.model.fields,field_description:pos_picking_delayed.field_pos_config__picking_creation_delayed
 #: model:ir.model.fields,field_description:pos_picking_delayed.field_res_config_settings__picking_creation_delayed
+#, fuzzy
 msgid "Picking Creation Delayed"
-msgstr ""
+msgstr "Creación do albará atrasada"
 
 #. module: pos_picking_delayed
 #: model:ir.model,name:pos_picking_delayed.model_pos_config
+#, fuzzy
 msgid "Point of Sale Configuration"
-msgstr ""
+msgstr "Configuración do TPV"
 
 #. module: pos_picking_delayed
 #: model:ir.model,name:pos_picking_delayed.model_pos_order
+#, fuzzy
 msgid "Point of Sale Orders"
-msgstr ""
+msgstr "Pedidos do punto de venda"
 
 #. module: pos_picking_delayed
 #: model:ir.model.fields,help:pos_picking_delayed.field_pos_order__has_picking_delayed
+#, fuzzy
 msgid ""
 "This checkbox is checked if the generation of the picking has been delayed. "
 "The picking will be created by cron."
 msgstr ""
+"Esta caixa de verificación márcase cando se atrasou a xeración do albará. O "
+"albará crearase mediante cron."
