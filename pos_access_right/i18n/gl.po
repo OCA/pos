@@ -6,123 +6,158 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: pos_access_right
 #: model:ir.model.fields,field_description:pos_access_right.field_pos_config__group_discount_id
+#, fuzzy
 msgid "Point of Sale - Allow Discount"
-msgstr ""
+msgstr "Punto de venda - Permitir desconto"
 
 #. module: pos_access_right
 #: model:ir.model.fields,field_description:pos_access_right.field_pos_config__group_negative_qty_id
+#, fuzzy
 msgid "Point of Sale - Allow Negative Quantity"
-msgstr ""
+msgstr "Punto de venda - Permitir cantidade negativa"
 
 #. module: pos_access_right
 #: model:ir.model.fields,field_description:pos_access_right.field_pos_config__group_change_unit_price_id
+#, fuzzy
 msgid "Point of Sale - Allow Unit Price Change"
-msgstr ""
+msgstr "Punto de venda - Permitir cambio de prezo unitario"
 
 #. module: pos_access_right
 #: model:ir.model.fields,field_description:pos_access_right.field_pos_config__group_delete_order_id
 #: model:res.groups,name:pos_access_right.group_delete_order
+#, fuzzy
 msgid "Point of Sale - Delete Order"
-msgstr ""
+msgstr "Punto de venda - Eliminar pedido"
 
 #. module: pos_access_right
 #: model:ir.model.fields,field_description:pos_access_right.field_pos_config__group_delete_order_line_id
 #: model:res.groups,name:pos_access_right.group_delete_order_line
+#, fuzzy
 msgid "Point of Sale - Delete Order Line"
-msgstr ""
+msgstr "Punto de venda - Eliminar liña do pedido"
 
 #. module: pos_access_right
 #: model:res.groups,name:pos_access_right.group_discount
+#, fuzzy
 msgid "Point of Sale - Discount"
-msgstr ""
+msgstr "Punto de venda - Desconto"
 
 #. module: pos_access_right
 #: model:ir.model.fields,field_description:pos_access_right.field_pos_config__group_multi_order_id
 #: model:res.groups,name:pos_access_right.group_multi_order
+#, fuzzy
 msgid "Point of Sale - Many Orders"
-msgstr ""
+msgstr "Punto de venda - Moitos pedidos"
 
 #. module: pos_access_right
 #: model:res.groups,name:pos_access_right.group_negative_qty
+#, fuzzy
 msgid "Point of Sale - Negative Quantity"
-msgstr ""
+msgstr "Punto de venda - Cantidade negativa"
 
 #. module: pos_access_right
 #: model:ir.model.fields,field_description:pos_access_right.field_pos_config__group_payment_id
 #: model:res.groups,name:pos_access_right.group_payment
+#, fuzzy
 msgid "Point of Sale - Payment"
-msgstr ""
+msgstr "Punto de venda - Pagamento"
 
 #. module: pos_access_right
 #: model:res.groups,name:pos_access_right.group_change_unit_price
+#, fuzzy
 msgid "Point of Sale - Unit Price Change"
-msgstr ""
+msgstr "Punto de venda - Cambio de prezo unitario"
 
 #. module: pos_access_right
 #: model:ir.model,name:pos_access_right.model_pos_config
+#, fuzzy
 msgid "Point of Sale Configuration"
-msgstr ""
+msgstr "Configuración do TPV"
 
 #. module: pos_access_right
 #: model:ir.model,name:pos_access_right.model_pos_session
+#, fuzzy
 msgid "Point of Sale Session"
-msgstr ""
+msgstr "Sesión do punto de venda"
 
 #. module: pos_access_right
 #: model:ir.model.fields,help:pos_access_right.field_pos_config__group_discount_id
+#, fuzzy
 msgid ""
 "This field is there to pass the id of the 'PoS - Allow Discount' Group to "
 "the Point of Sale Frontend."
 msgstr ""
+"Este campo está aí para pasar o id do grupo 'PdV - Permitir desconto' ao "
+"frontend do punto de venda."
 
 #. module: pos_access_right
 #: model:ir.model.fields,help:pos_access_right.field_pos_config__group_negative_qty_id
+#, fuzzy
 msgid ""
 "This field is there to pass the id of the 'PoS - Allow Negative Quantity' "
 "Group to the Point of Sale Frontend."
 msgstr ""
+"Este campo está aí para pasar o id do grupo 'PdV - Permitir cantidade "
+"negativa' ao frontend do punto de venda."
 
 #. module: pos_access_right
 #: model:ir.model.fields,help:pos_access_right.field_pos_config__group_change_unit_price_id
+#, fuzzy
 msgid ""
 "This field is there to pass the id of the 'PoS - Allow Unit Price Change' "
 "Group to the Point of Sale Frontend."
 msgstr ""
+"Este campo está aí para pasar o id do grupo 'PdV - Permitir cambio de prezo "
+"unitario' ao frontend do punto de venda."
 
 #. module: pos_access_right
 #: model:ir.model.fields,help:pos_access_right.field_pos_config__group_delete_order_line_id
+#, fuzzy
 msgid ""
 "This field is there to pass the id of the 'PoS - Delete Order Line' Group to"
 " the Point of Sale Frontend."
 msgstr ""
+"Este campo está aí para pasar o id do grupo 'PoS - Eliminar liña do pedido' "
+"ao frontend do punto de venda."
 
 #. module: pos_access_right
 #: model:ir.model.fields,help:pos_access_right.field_pos_config__group_delete_order_id
+#, fuzzy
 msgid ""
 "This field is there to pass the id of the 'PoS - Delete Order' Group to the "
 "Point of Sale Frontend."
 msgstr ""
+"Este campo está aí para pasar o id do grupo 'PdV - Eliminar pedido' ao "
+"frontend do punto de venda."
 
 #. module: pos_access_right
 #: model:ir.model.fields,help:pos_access_right.field_pos_config__group_multi_order_id
+#, fuzzy
 msgid ""
 "This field is there to pass the id of the 'PoS - Many Orders Group to the "
 "Point of Sale Frontend."
 msgstr ""
+"Este campo está aí para pasar o id do grupo 'PdV - Moitos pedidos' ao "
+"frontend do punto de venda."
 
 #. module: pos_access_right
 #: model:ir.model.fields,help:pos_access_right.field_pos_config__group_payment_id
+#, fuzzy
 msgid ""
 "This field is there to pass the id of the 'PoS - Payment' Group to the Point"
 " of Sale Frontend."
 msgstr ""
+"Este campo está aí para pasar o id do grupo 'PdV - Pagamento' ao frontend do "
+"punto de venda."
