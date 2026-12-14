@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 BINHEX Systems Solutions S.L. (https://www.binhex.es)
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_sale_order_update.SaleSettleDifferencesPopup" owl="1">
+        <Draggable>
+            <div class="popup o_pos_sale_order_update_differences">
+                <header class="title drag-handle">
+                    Differences with the sale order <t t-esc="props.orderName" />
+                </header>
+                <main class="body">
+                    <div
+                        class="o_pos_sale_order_update_row o_pos_sale_order_update_head"
+                    >
+                        <div>Product</div>
+                        <div>Ordered</div>
+                        <div>Charged</div>
+                    </div>
+                    <div
+                        class="o_pos_sale_order_update_row"
+                        t-foreach="props.rows"
+                        t-as="row"
+                        t-key="row.id"
+                    >
+                        <div class="o_pos_sale_order_update_product">
+                            <t t-esc="row.name" />
+                        </div>
+                        <div>
+                            <span class="o_pos_sale_order_update_label">Ordered:</span>
+                            <t t-esc="row.ordered" />
+                        </div>
+                        <div>
+                            <span class="o_pos_sale_order_update_label">Charged:</span>
+                            <div t-if="row.before">
+                                Before: <t t-esc="row.before" />
+                            </div>
+                            <div t-if="!row.charges.length">
+                                <t t-esc="row.emptyText" />
+                            </div>
+                            <div
+                                t-foreach="row.charges"
+                                t-as="charge"
+                                t-key="charge_index"
+                                t-att-class="{'o_pos_sale_order_update_increase': charge.increase}"
+                            >
+                                <t t-esc="charge.text" />
+                            </div>
+                        </div>
+                    </div>
+                    <label
+                        t-if="props.needsAcceptance"
+                        class="o_pos_sale_order_update_accept"
+                    >
+                        <input type="checkbox" t-model="state.accepted" />
+                        <span>
+                            The customer accepts the prices above the agreed ones
+                        </span>
+                    </label>
+                    <p
+                        t-if="!props.canCancel and props.cancelBlockedReason"
+                        class="text-muted mt-2 mb-0"
+                    >
+                        <t t-esc="props.cancelBlockedReason" />
+                    </p>
+                </main>
+                <footer class="footer">
+                    <div
+                        class="button highlight o_pos_sale_order_update_update"
+                        t-att-class="{'disabled': !canUpdate}"
+                        t-on-click="() => this.choose('update')"
+                    >
+                        Update the sale order
+                    </div>
+                    <div
+                        t-if="props.canCancel"
+                        class="button o_pos_sale_order_update_cancel_order"
+                        t-on-click="() => this.choose('cancel')"
+                    >
+                        Sell in the Point of Sale and cancel the sale order
+                    </div>
+                    <div class="button cancel" t-on-click="cancel">
+                        Back
+                    </div>
+                </footer>
+            </div>
+        </Draggable>
+    </t>
+</templates>

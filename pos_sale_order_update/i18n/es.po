@@ -1,0 +1,1037 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_sale_order_update
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 07:55+0000\n"
+"PO-Revision-Date: 2026-12-11 07:55+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "%(product)s: %(old)s → %(new)s %(uom)s"
+msgstr "%(product)s: %(old)s → %(new)s %(uom)s"
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid ""
+"%(product)s: %(qty)s %(uom)s charged with other price or discount stay as "
+"Point of Sale sales."
+msgstr ""
+"%(product)s: %(qty)s %(uom)s cobrados con otro precio o descuento quedan "
+"como ventas del TPV."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/sale_order.py:0
+#, python-format
+msgid "%(product)s: charged %(charged)s, expected %(expected)s."
+msgstr "%(product)s: cobrado %(charged)s, esperado %(expected)s."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid ""
+"%(product)s: new line of %(qty)s %(uom)s at %(price)s with %(discount)s%% "
+"discount."
+msgstr ""
+"%(product)s: nueva línea de %(qty)s %(uom)s a %(price)s con un "
+"%(discount)s%% de descuento."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "%(product)s: not charged and its cancellation was not confirmed."
+msgstr "%(product)s: no se ha cobrado y no se ha confirmado su cancelación."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid ""
+"%(product)s: price %(old_price)s → %(price)s, discount %(old_discount)s%% → "
+"%(discount)s%%."
+msgstr ""
+"%(product)s: precio %(old_price)s → %(price)s, descuento "
+"%(old_discount)s%% → %(discount)s%%."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid ""
+"%(product)s: product, price, discount or taxes differ from the sale order "
+"line."
+msgstr ""
+"%(product)s: el producto, el precio, el descuento o los impuestos no "
+"coinciden con la línea del pedido de venta."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "%(product)s: the confirmation does not match the current quantities."
+msgstr ""
+"%(product)s: la confirmación no coincide con las cantidades actuales."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid ""
+"%(product)s: the price above the ordered one was not accepted by the "
+"customer."
+msgstr ""
+"%(product)s: el cliente no ha aceptado el precio superior al del pedido."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "%(product)s: the quantity above the ordered one was not confirmed."
+msgstr "%(product)s: no se ha confirmado la cantidad superior a la pedida."
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#, python-format
+msgid "%s %s at %s"
+msgstr "%s %s a %s"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#, python-format
+msgid "%s, %s%% discount"
+msgstr "%s, %s%% de descuento"
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "A confirmation refers to another sale order."
+msgstr "La confirmación se refiere a otro pedido de venta."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "A partial pickup cannot deduct down payments."
+msgstr "Una recogida parcial no puede descontar anticipos."
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#, python-format
+msgid ""
+"A partial pickup cannot deduct down payments. Remove the down payment "
+"deduction or make the settlement definitive."
+msgstr ""
+"Una recogida parcial no puede descontar anticipos. Elimine la deducción "
+"del anticipo o haga la liquidación definitiva."
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/models.esm.js:0
+#, python-format
+msgid ""
+"A price label cannot be linked to the sale order: the line is added without "
+"link and the settlement cannot be definitive."
+msgstr ""
+"Una etiqueta de precio no puede estar vinculada al pedido de venta: la "
+"línea se agrega sin enlace y la liquidación no puede ser definitiva."
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order_sale_settle_confirmation__price_unit
+msgid "Accepted Price"
+msgstr "Precio aceptado"
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "Accepted rounding difference: %s"
+msgstr "Diferencia de redondeo aceptada: %s"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_config__sale_settle_allow_partial
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_res_config_settings__pos_sale_settle_allow_partial
+msgid "Allow Partial Pickup"
+msgstr "Permitir recogida parcial"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,help:pos_sale_order_update.field_pos_config__sale_settle_allow_partial
+#: model:ir.model.fields,help:pos_sale_order_update.field_res_config_settings__pos_sale_settle_allow_partial
+msgid ""
+"Allow the cashier to mark a settlement as a partial pickup, which never "
+"reduces the quantities still pending on the sale order."
+msgstr ""
+"Permitir que el cajero marque una liquidación como una recogida parcial, "
+"que nunca reduce las cantidades aún pendientes en el pedido de venta."
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields.selection,name:pos_sale_order_update.selection__pos_order__sale_settle_state__done
+msgid "Applied"
+msgstr "Aplicada"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_config__sale_settle_ask_differences
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_res_config_settings__pos_sale_settle_ask_differences
+msgid "Ask What To Do With Differences"
+msgstr "Preguntar qué hacer con las diferencias"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#: code:addons/pos_sale_order_update/static/src/xml/SaleSettleDifferencesPopup.xml:0
+#, python-format
+msgid "Back"
+msgstr "Volver"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,help:pos_sale_order_update.field_pos_config__sale_settle_double_charge_warning
+#: model:ir.model.fields,help:pos_sale_order_update.field_res_config_settings__pos_sale_settle_double_charge_warning
+msgid ""
+"Before the payment, warn the cashier when the order keeps the lines loaded "
+"from the sale order together with new lines linked to the same sale order "
+"lines."
+msgstr ""
+"Antes del pago, advierta al cajero cuando el pedido mantenga las líneas "
+"cargadas desde el pedido de venta junto con nuevas líneas vinculadas a "
+"las mismas líneas del pedido de venta."
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,help:pos_sale_order_update.field_pos_config__sale_settle_ask_differences
+#: model:ir.model.fields,help:pos_sale_order_update.field_res_config_settings__pos_sale_settle_ask_differences
+msgid ""
+"Before the payment, when the charged quantities, prices or discounts differ "
+"from the sale order, let the cashier choose between updating the sale order "
+"(prices and discounts included) and selling everything in the Point of Sale "
+"while cancelling the sale order. Otherwise only the quantities are updated "
+"and the lines must keep the price and discount of the sale order."
+msgstr ""
+"Antes del pago, cuando las cantidades, precios o descuentos cobrados "
+"difieran del pedido de venta, permita que el cajero elija entre "
+"actualizar el pedido de venta (precios y descuentos incluidos) y vender "
+"todo en el Punto de venta mientras se cancela el pedido de venta. De lo "
+"contrario, solo se actualizan las cantidades y las líneas deben mantener "
+"el precio y el descuento del pedido de venta."
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/xml/SaleSettleDifferencesPopup.xml:0
+#, python-format
+msgid "Before:"
+msgstr "Antes:"
+
+#. module: pos_sale_order_update
+#: model:res.groups,name:pos_sale_order_update.pos_order_group_sale_settle_cancel
+msgid "Cancel Sale Orders When Settling"
+msgstr "Cancelar pedidos de venta al liquidar"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields.selection,name:pos_sale_order_update.selection__pos_order_sale_settle_confirmation__kind__cancel
+msgid "Cancel remaining quantity"
+msgstr "Cancelar cantidad restante"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#, python-format
+msgid "Cancel the remaining quantities"
+msgstr "Cancelar las cantidades restantes"
+
+#. module: pos_sale_order_update
+#: model:res.groups,comment:pos_sale_order_update.pos_order_group_sale_settle_cancel
+msgid ""
+"Cashiers who can sell everything in the Point of Sale and cancel the sale "
+"order being settled."
+msgstr ""
+"Cajeros que pueden vender todo en el Punto de venta y cancelar el pedido "
+"de venta que se está liquidando."
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/xml/SaleSettleDifferencesPopup.xml:0
+#, python-format
+msgid "Charged"
+msgstr "Cobrado"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order_sale_settle_confirmation__charged_before_qty
+msgid "Charged Before"
+msgstr "Cobrado antes"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order_sale_settle_confirmation__charged_ticket_qty
+msgid "Charged In This Order"
+msgstr "Cobrado en este pedido"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/xml/SaleSettleDifferencesPopup.xml:0
+#, python-format
+msgid "Charged:"
+msgstr "Cobrado:"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields.selection,name:pos_sale_order_update.selection__pos_order__sale_settle_incident_type__commercial
+msgid "Commercial"
+msgstr "Comercial"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order_sale_settle_confirmation__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: pos_sale_order_update
+#: model:ir.model,name:pos_sale_order_update.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#, python-format
+msgid "Confirm"
+msgstr "Confirmar"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#, python-format
+msgid "Continue"
+msgstr "Continuar"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order_sale_settle_confirmation__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order_sale_settle_confirmation__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields.selection,name:pos_sale_order_update.selection__pos_order__sale_settle_mode__definitive
+msgid "Definitive"
+msgstr "Definitiva"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#, python-format
+msgid "Definitive settlement not possible"
+msgstr "No es posible la liquidación definitiva"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/xml/SaleSettleDifferencesPopup.xml:0
+#, python-format
+msgid "Differences with the sale order"
+msgstr "Diferencias con el pedido de venta"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order_sale_settle_confirmation__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "Down payment applied in %(order)s: %(amount)s."
+msgstr "Anticipo aplicado en %(order)s: %(amount)s."
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#, python-format
+msgid "Down payment in a partial pickup"
+msgstr "Anticipo en una recogida parcial"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,help:pos_sale_order_update.field_pos_order_sale_settle_confirmation__price_unit
+msgid ""
+"Highest unit price charged for the line, discount included, in the unit of "
+"measure of the product, accepted by the customer."
+msgstr ""
+"El precio unitario más alto cobrado por la línea, descuento incluido, en "
+"la unidad de medida del producto, aceptado por el cliente."
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order_sale_settle_confirmation__id
+msgid "ID"
+msgstr ""
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields.selection,name:pos_sale_order_update.selection__pos_order__sale_settle_state__incident
+msgid "Incident"
+msgstr "Incidencia"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order__sale_settle_incident_type
+msgid "Incident Type"
+msgstr "Tipo de incidencia"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields.selection,name:pos_sale_order_update.selection__pos_order__sale_settle_incident_type__integrity
+msgid "Integrity"
+msgstr "Integridad"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order_sale_settle_confirmation__kind
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order_sale_settle_confirmation____last_update
+msgid "Last Modified on"
+msgstr "Última modificación el"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order_sale_settle_confirmation__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order_sale_settle_confirmation__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: pos_sale_order_update
+#: model_terms:ir.ui.view,arch_db:pos_sale_order_update.res_config_settings_view_form
+msgid ""
+"Link the products added while settling a sale order and\n"
+"                            update the sale order with the charged quantities"
+msgstr ""
+"Vincular los productos agregados al liquidar un pedido de venta y\n"
+"                            actualizar el pedido de venta con las "
+"cantidades cargadas"
+
+#. module: pos_sale_order_update
+#: model_terms:ir.ui.view,arch_db:pos_sale_order_update.view_pos_pos_form
+msgid "Mark Settlement As Resolved"
+msgstr "Marcar la liquidación como resuelta"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#, python-format
+msgid "More than ordered is being charged for: %s. Do you confirm?"
+msgstr "Se está cobrando más de lo pedido para: %s. ¿Confirma?"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields.selection,name:pos_sale_order_update.selection__pos_order__sale_settle_state__none
+msgid "Not processed"
+msgstr "Sin procesar"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#, python-format
+msgid "Nothing now: it stays pending"
+msgstr "Nada ahora: permanece pendiente"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#, python-format
+msgid "Nothing: the remaining quantity is cancelled"
+msgstr "Nada: se cancela la cantidad restante"
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "Only Point of Sale administrators can resolve settlements."
+msgstr ""
+"Solo los administradores del Punto de venta pueden resolver liquidaciones."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "Only settlement incidents can be resolved."
+msgstr "Solo se pueden resolver las incidencias de liquidación."
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/xml/SaleSettleDifferencesPopup.xml:0
+#, python-format
+msgid "Ordered"
+msgstr "Pedido"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order_sale_settle_confirmation__ordered_qty
+msgid "Ordered Quantity"
+msgstr "Cantidad pedida"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/xml/SaleSettleDifferencesPopup.xml:0
+#, python-format
+msgid "Ordered:"
+msgstr "Pedido:"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/xml/SaleSettlePartialButton.xml:0
+#, python-format
+msgid "Partial Pickup"
+msgstr "Recogida parcial"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/SaleSettlePartialButton.esm.js:0
+#: code:addons/pos_sale_order_update/static/src/xml/SaleSettlePartialButton.xml:0
+#: model:ir.model.fields.selection,name:pos_sale_order_update.selection__pos_order__sale_settle_mode__partial
+#, python-format
+msgid "Partial pickup"
+msgstr "Recogida parcial"
+
+#. module: pos_sale_order_update
+#: model:ir.model,name:pos_sale_order_update.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Configuración del punto de venta"
+
+#. module: pos_sale_order_update
+#: model:ir.model,name:pos_sale_order_update.model_pos_order_line
+msgid "Point of Sale Order Lines"
+msgstr "Líneas de pedido de punto de venta"
+
+#. module: pos_sale_order_update
+#: model:ir.model,name:pos_sale_order_update.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "Pedidos de TPV"
+
+#. module: pos_sale_order_update
+#: model:ir.model,name:pos_sale_order_update.model_pos_order_sale_settle_confirmation
+msgid "Point of Sale Sale Order Settlement Confirmation"
+msgstr "Confirmación de liquidación de pedido de venta del punto de venta"
+
+#. module: pos_sale_order_update
+#: model:ir.model,name:pos_sale_order_update.model_pos_session
+msgid "Point of Sale Session"
+msgstr "Sesión TPV"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_sale_order__pos_settle_count
+msgid "Point of Sale Settlement Counter"
+msgstr "Contador de liquidación del punto de venta"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_sale_order__pos_settle_order_ids
+msgid "Point of Sale Settlements"
+msgstr "Liquidaciones del punto de venta"
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid ""
+"Point of Sale settlement %(order)s (%(mode)s), session %(session)s, point of"
+" sale %(config)s, user %(user)s."
+msgstr ""
+"Liquidación del punto de venta %(order)s (%(mode)s), sesión %(session)s, "
+"punto de venta %(config)s, usuario %(user)s."
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order_sale_settle_confirmation__pos_order_id
+msgid "Pos Order"
+msgstr "Pedido del TPV"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#, python-format
+msgid "Possible double charge"
+msgstr "Posible cobro doble"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/models.esm.js:0
+#, python-format
+msgid "Price %s, discount %s%%, ordered %s"
+msgstr "Precio %s, descuento %s%%, pedido %s"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields.selection,name:pos_sale_order_update.selection__pos_order_sale_settle_confirmation__kind__price
+msgid "Price above the ordered one accepted by the customer"
+msgstr "Precio superior al del pedido aceptado por el cliente"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#, python-format
+msgid "Price or discount changed"
+msgstr "Precio o descuento cambiados"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/xml/SaleSettleDifferencesPopup.xml:0
+#, python-format
+msgid "Product"
+msgstr "Producto"
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "Products of the sale order without link: %s."
+msgstr "Productos del pedido de venta sin enlace: %s."
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order_line__sale_settle_line_id
+msgid "Proposed Sale Order Line"
+msgstr "Línea de pedido de venta propuesta"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#: model:ir.model.fields.selection,name:pos_sale_order_update.selection__pos_order_sale_settle_confirmation__kind__excess
+#, python-format
+msgid "Quantity above the ordered one"
+msgstr "Cantidad superior a la pedida"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields.selection,name:pos_sale_order_update.selection__pos_order__sale_settle_state__resolved
+msgid "Resolved"
+msgstr "Resuelta"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order__sale_settle_resolved_uid
+msgid "Resolved By"
+msgstr "Resuelta por"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order__sale_settle_resolved_date
+msgid "Resolved On"
+msgstr "Resuelta el"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order_sale_settle_confirmation__sale_line_id
+msgid "Sale Order Line"
+msgstr "Línea del pedido de venta"
+
+#. module: pos_sale_order_update
+#: model_terms:ir.ui.view,arch_db:pos_sale_order_update.view_pos_pos_form
+msgid "Sale Settlement"
+msgstr "Liquidación del pedido"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/models.esm.js:0
+#, python-format
+msgid "Sale order line for %s"
+msgstr "Línea de pedido de venta para %s"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,help:pos_sale_order_update.field_pos_order_line__sale_settle_line_id
+msgid ""
+"Sale order line proposed by the Point of Sale for this line while settling "
+"the sale order. It only becomes the actual link (Source Sale Order Line) "
+"once the server has validated the settlement."
+msgstr ""
+"Línea de pedido de venta propuesta por el Punto de venta para esta línea "
+"al liquidar el pedido de venta. Solo se convierte en el enlace real "
+"(Línea de pedido de venta de origen) una vez que el servidor ha validado "
+"la liquidación."
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/models.esm.js:0
+#: code:addons/pos_sale_order_update/static/src/js/models.esm.js:0
+#: code:addons/pos_sale_order_update/static/src/js/models.esm.js:0
+#, python-format
+msgid "Sale order settlement"
+msgstr "Liquidación de pedido de venta"
+
+#. module: pos_sale_order_update
+#: model:ir.model,name:pos_sale_order_update.model_sale_order
+msgid "Sales Order"
+msgstr "Pedido de venta"
+
+#. module: pos_sale_order_update
+#: model:ir.model,name:pos_sale_order_update.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Línea de pedido de venta"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/xml/SaleSettleDifferencesPopup.xml:0
+#: model:ir.model.fields.selection,name:pos_sale_order_update.selection__pos_order__sale_settle_decision__cancel
+#, python-format
+msgid "Sell in the Point of Sale and cancel the sale order"
+msgstr "Vender en el Punto de venta y cancelar el pedido de venta"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/SaleSettlePartialButton.esm.js:0
+#, python-format
+msgid "Settle a sale order first."
+msgstr "Liquide un pedido de venta primero."
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order__sale_settle_sale_order_id
+msgid "Settled Sale Order"
+msgstr "Pedido de venta liquidado"
+
+#. module: pos_sale_order_update
+#: model_terms:ir.ui.view,arch_db:pos_sale_order_update.view_pos_order_filter
+msgid "Settlement Applied"
+msgstr "Liquidación aplicada"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order__sale_settle_confirmation_ids
+msgid "Settlement Confirmations"
+msgstr "Confirmaciones de la liquidación"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order__sale_settle_decision
+msgid "Settlement Decision"
+msgstr "Decisión de la liquidación"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order__sale_settle_message
+msgid "Settlement Details"
+msgstr "Detalle de la liquidación"
+
+#. module: pos_sale_order_update
+#: model_terms:ir.ui.view,arch_db:pos_sale_order_update.view_pos_order_filter
+msgid "Settlement Incident"
+msgstr "Incidencia de liquidación"
+
+#. module: pos_sale_order_update
+#: model:ir.actions.act_window,name:pos_sale_order_update.pos_order_action_sale_settle_incident
+#: model:ir.ui.menu,name:pos_sale_order_update.pos_order_menu_sale_settle_incident
+msgid "Settlement Incidents"
+msgstr "Incidencias de liquidación"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order__sale_settle_mode
+msgid "Settlement Mode"
+msgstr "Modo de liquidación"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_order__sale_settle_state
+msgid "Settlement State"
+msgstr "Estado de la liquidación"
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order_sale_settle_confirmation.py:0
+#, python-format
+msgid ""
+"Settlement confirmations can only be created with a draft settlement order "
+"and for lines of its sale order."
+msgstr ""
+"Las confirmaciones de liquidación solo se pueden crear con un pedido de "
+"liquidación en borrador y para las líneas de su pedido de venta."
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,help:pos_sale_order_update.field_sale_order__pos_settle_count
+msgid ""
+"Technical: written at the start of every settlement to serialise concurrent "
+"settlements of the same sale order."
+msgstr ""
+"Técnico: escrito al inicio de cada liquidación para serializar "
+"liquidaciones concurrentes del mismo pedido de venta."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "The currency of the order is not the one of the sale order."
+msgstr "La moneda del pedido no es la misma que la del pedido de venta."
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/SaleOrderManagementScreen.esm.js:0
+#, python-format
+msgid ""
+"The current order already settles another sale order: a new order has been "
+"created."
+msgstr ""
+"El pedido actual ya liquida otro pedido de venta: se ha creado un nuevo "
+"pedido."
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/xml/SaleSettleDifferencesPopup.xml:0
+#, python-format
+msgid "The customer accepts the prices above the agreed ones"
+msgstr "El cliente acepta los precios por encima de los acordados"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/models.esm.js:0
+#, python-format
+msgid ""
+"The customer of a sale order settlement cannot be changed. Use another order"
+" for another customer."
+msgstr ""
+"El cliente de una liquidación de pedido de venta no se puede cambiar. Use "
+"otro pedido para otro cliente."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "The customer of the order is not the one of the sale order."
+msgstr "El cliente del pedido no es el mismo que el del pedido de venta."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid ""
+"The down payment deduction (%(deducted)s) does not match the available down "
+"payment (%(balance)s)."
+msgstr ""
+"La deducción del anticipo (%(deducted)s) no coincide con el anticipo "
+"disponible (%(balance)s)."
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/models.esm.js:0
+#, python-format
+msgid ""
+"The down payment deduction of a sale order settlement cannot be modified."
+msgstr ""
+"La deducción del anticipo de una liquidación de pedido de venta no se "
+"puede modificar."
+
+#. module: pos_sale_order_update
+#: model_terms:ir.ui.view,arch_db:pos_sale_order_update.view_pos_pos_form
+msgid ""
+"The incident must have been solved with the standard tools. Mark it as "
+"resolved?"
+msgstr ""
+"La incidencia debe haberse resuelto con las herramientas estándar. "
+"¿Marcarla como resuelta?"
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "The order is linked to lines of other sale orders."
+msgstr "El pedido está vinculado a líneas de otros pedidos de venta."
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#, python-format
+msgid ""
+"The order still contains the lines loaded from the sale order and also new "
+"lines for the same products: %s. Do you want to continue?"
+msgstr ""
+"El pedido todavía contiene las líneas cargadas desde el pedido de venta y "
+"también nuevas líneas para los mismos productos: %s. ¿Desea continuar?"
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "The sale order being settled does not exist anymore."
+msgstr "El pedido de venta que se está liquidando ya no existe."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "The sale order belongs to another company."
+msgstr "El pedido de venta pertenece a otra empresa."
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#, python-format
+msgid ""
+"The sale order cannot be cancelled: it was already partially picked up."
+msgstr ""
+"El pedido de venta no se puede cancelar: ya se recogió parcialmente."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "The sale order has already been settled."
+msgstr "El pedido de venta ya ha sido liquidado."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "The sale order has invoices."
+msgstr "El pedido de venta tiene facturas."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "The sale order has validated transfers."
+msgstr "El pedido de venta tiene albaranes validados."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "The sale order is locked or cancelled."
+msgstr "El pedido de venta está bloqueado o cancelado."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "The sale order was already partially picked up."
+msgstr "El pedido de venta ya se ha recogido parcialmente."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "The sale order was cancelled: everything was sold in %s."
+msgstr "Se ha cancelado el pedido de venta: todo se ha vendido en %s."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "The sale order was not updated: %s"
+msgstr "No se ha actualizado el pedido de venta: %s"
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/sale_order.py:0
+#, python-format
+msgid "The settlement counter can only be written by the server."
+msgstr "El contador de liquidación solo puede ser escrito por el servidor."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "The settlement data of a paid order cannot be modified."
+msgstr ""
+"Los datos de liquidación de un pedido pagado no pueden ser modificados."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "The settlement state can only be set by the server."
+msgstr ""
+"El estado de liquidación solo puede ser establecido por el servidor."
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#, python-format
+msgid ""
+"These lines no longer have the price or discount of the sale order: %s. "
+"Restore them or remove the lines, otherwise the sale order would not be "
+"updated."
+msgstr ""
+"Estas líneas ya no tienen el precio o descuento del pedido de venta: %s. "
+"Restaúrelas o elimine las líneas, de lo contrario el pedido de venta no "
+"se actualizaría."
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#, python-format
+msgid ""
+"These lines of the sale order were not charged and their quantity will be "
+"cancelled: %s. Do you confirm?"
+msgstr ""
+"Estas líneas del pedido de venta no fueron cobradas y su cantidad será "
+"cancelada: %s. ¿Confirma?"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/js/ProductScreen.esm.js:0
+#, python-format
+msgid ""
+"These products of the sale order are not linked to it: %s. Remove or correct"
+" those lines, or use a partial pickup if it is allowed."
+msgstr ""
+"Estos productos del pedido de venta no están vinculados a él: %s. Elimine "
+"o corrija esas líneas, o use una recogida parcial si está permitido."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "This settlement mode is not allowed."
+msgstr "Este modo de liquidación no está permitido."
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_config__sale_settle_update_order
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_res_config_settings__pos_sale_settle_update_order
+msgid "Update Sale Order With Charged Quantities"
+msgstr "Actualizar el pedido de venta con las cantidades cobradas"
+
+#. module: pos_sale_order_update
+#. odoo-javascript
+#: code:addons/pos_sale_order_update/static/src/xml/SaleSettleDifferencesPopup.xml:0
+#: model:ir.model.fields.selection,name:pos_sale_order_update.selection__pos_order__sale_settle_decision__update
+#, python-format
+msgid "Update the sale order"
+msgstr "Actualizar el pedido de venta"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_pos_config__sale_settle_double_charge_warning
+#: model:ir.model.fields,field_description:pos_sale_order_update.field_res_config_settings__pos_sale_settle_double_charge_warning
+msgid "Warn About Possible Double Charge"
+msgstr "Avisar de posible cobro doble"
+
+#. module: pos_sale_order_update
+#: model:ir.model.fields,help:pos_sale_order_update.field_pos_config__sale_settle_update_order
+#: model:ir.model.fields,help:pos_sale_order_update.field_res_config_settings__pos_sale_settle_update_order
+msgid ""
+"When settling a sale order, link the products added to the order to the sale"
+" order lines and, once the order is paid, update the sale order with the "
+"quantities charged in the Point of Sale."
+msgstr ""
+"Al liquidar un pedido de venta, vincule los productos agregados al pedido "
+"a las líneas del pedido de venta y, una vez que se pague el pedido, "
+"actualice el pedido de venta con las cantidades cobradas en el Punto de "
+"venta."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "You are not allowed to cancel the sale order."
+msgstr "No tiene permiso para cancelar el pedido de venta."
+
+#. module: pos_sale_order_update
+#. odoo-python
+#: code:addons/pos_sale_order_update/models/pos_order.py:0
+#, python-format
+msgid "You are not allowed to read the sale order being settled."
+msgstr ""
+"No tiene permiso para leer el pedido de venta que se está liquidando."

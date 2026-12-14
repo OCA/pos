@@ -1,0 +1,129 @@
+/*
+    Copyright 2026 BINHEX Systems Solutions S.L. (https://www.binhex.es)
+    License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+*/
+
+.pos .modal-dialog .popup.o_pos_sale_order_update_differences {
+    display: flex;
+    flex-direction: column;
+    width: calc(100vw - 32px);
+    max-width: 760px;
+    max-height: calc(100vh - 32px);
+
+    .title {
+        flex: none;
+        font-size: 20px;
+    }
+
+    .body {
+        flex: 1 1 auto;
+        margin: 0;
+        padding: 12px 16px;
+        overflow-y: auto;
+        font-size: 16px;
+        text-align: start;
+        white-space: normal;
+    }
+
+    .o_pos_sale_order_update_row {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.5fr);
+        gap: 4px 16px;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(60, 60, 60, 0.1);
+    }
+
+    .o_pos_sale_order_update_head {
+        font-weight: bold;
+        border-bottom-width: 2px;
+    }
+
+    .o_pos_sale_order_update_label {
+        display: none;
+    }
+
+    .o_pos_sale_order_update_product {
+        font-weight: bold;
+        overflow-wrap: anywhere;
+    }
+
+    .o_pos_sale_order_update_increase {
+        color: $danger;
+        font-weight: bold;
+    }
+
+    .o_pos_sale_order_update_accept {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 12px;
+        font-weight: bold;
+        cursor: pointer;
+
+        input[type="checkbox"] {
+            flex: none;
+            width: 20px;
+            height: 20px;
+            min-height: 0;
+            margin: 2px 0 0;
+            padding: 0;
+        }
+    }
+
+    .footer {
+        display: flex;
+        flex: none;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+        box-sizing: border-box;
+        width: 100%;
+        height: auto;
+        padding: 10px 16px;
+
+        .button {
+            box-sizing: border-box;
+            max-width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            float: none;
+            width: auto;
+            height: auto;
+            min-height: 40px;
+            margin: 0;
+            padding: 8px 16px;
+            line-height: 1.3;
+            white-space: normal;
+        }
+
+        .button.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    @media screen and (max-width: 576px) {
+        .o_pos_sale_order_update_row {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .o_pos_sale_order_update_head {
+            display: none;
+        }
+
+        .o_pos_sale_order_update_label {
+            display: inline;
+            margin-inline-end: 4px;
+            font-weight: bold;
+        }
+
+        .footer {
+            flex-direction: column;
+
+            .button {
+                width: 100%;
+            }
+        }
+    }
+}

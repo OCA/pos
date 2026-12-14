@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 BINHEX Systems Solutions S.L. (https://www.binhex.es)
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_sale_order_update.SaleSettlePartialButton" owl="1">
+        <div class="control-button" t-att-class="{'highlight': isPartial}">
+            <i class="fa fa-adjust" role="img" aria-label="Partial pickup" />
+            <span> </span>
+            <span>Partial Pickup</span>
+        </div>
+    </t>
+</templates>

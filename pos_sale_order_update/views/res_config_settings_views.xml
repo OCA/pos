@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 BINHEX Systems Solutions S.L. (https://www.binhex.es)
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field
+            name="name"
+        >res.config.settings.form.inherit.pos_sale_order_update</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="pos_sale.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//field[@name='pos_down_payment_product_id']/ancestor::div[hasclass('o_settings_container')]"
+                position="inside"
+            >
+                <div
+                    class="col-12 col-lg-6 o_setting_box"
+                    id="pos_sale_settle_update_order"
+                >
+                    <div class="o_setting_left_pane">
+                        <field name="pos_sale_settle_update_order" />
+                    </div>
+                    <div class="o_setting_right_pane">
+                        <label for="pos_sale_settle_update_order" />
+                        <div class="text-muted">
+                            Link the products added while settling a sale order and
+                            update the sale order with the charged quantities
+                        </div>
+                        <div
+                            class="content-group mt16"
+                            attrs="{'invisible': [('pos_sale_settle_update_order', '=', False)]}"
+                        >
+                            <div>
+                                <field name="pos_sale_settle_allow_partial" />
+                                <label
+                                    for="pos_sale_settle_allow_partial"
+                                    class="o_light_label"
+                                />
+                            </div>
+                            <div>
+                                <field name="pos_sale_settle_ask_differences" />
+                                <label
+                                    for="pos_sale_settle_ask_differences"
+                                    class="o_light_label"
+                                />
+                            </div>
+                            <div>
+                                <field name="pos_sale_settle_double_charge_warning" />
+                                <label
+                                    for="pos_sale_settle_double_charge_warning"
+                                    class="o_light_label"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 BINHEX Systems Solutions S.L. (https://www.binhex.es)
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="pos_order_group_sale_settle_cancel" model="res.groups">
+        <field name="name">Cancel Sale Orders When Settling</field>
+        <!-- Extra right: a checkbox, not a level of the Point of Sale
+             access selection. -->
+        <field name="category_id" ref="base.module_category_usability" />
+        <field
+            name="comment"
+        >Cashiers who can sell everything in the Point of Sale and cancel the sale order being settled.</field>
+    </record>
+</odoo>
