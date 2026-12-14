@@ -6,48 +6,62 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: pos_minimize_menu
 #: model:ir.model,name:pos_minimize_menu.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: pos_minimize_menu
 #: model:ir.model.fields,field_description:pos_minimize_menu.field_pos_config__iface_important_buttons
 #: model:ir.model.fields,field_description:pos_minimize_menu.field_res_config_settings__pos_iface_important_buttons
+#, fuzzy
 msgid "Important Buttons"
-msgstr ""
+msgstr "Botóns importantes"
 
 #. module: pos_minimize_menu
 #: model:ir.model,name:pos_minimize_menu.model_pos_config
+#, fuzzy
 msgid "Point of Sale Configuration"
-msgstr ""
+msgstr "Configuración do TPV"
 
 #. module: pos_minimize_menu
 #: model_terms:ir.ui.view,arch_db:pos_minimize_menu.view_res_config_settings_form
+#, fuzzy
 msgid ""
 "Set technical names of buttons that will be displayed in the main point of "
 "sale screen. Other buttons will be available by clicking on the button "
 "'More...'"
 msgstr ""
+"Estableza os nomes técnicos dos botóns que se amosarán na pantalla principal "
+"do punto de venda. Os demais botóns estarán dispoñibles premendo no botón "
+"'Máis...'"
 
 #. module: pos_minimize_menu
 #: model:ir.model.fields,help:pos_minimize_menu.field_pos_config__iface_important_buttons
 #: model:ir.model.fields,help:pos_minimize_menu.field_res_config_settings__pos_iface_important_buttons
+#, fuzzy
 msgid ""
 "Set technical names of buttons that will be displayed in the main point of "
 "sale screen. Other buttons will be available by clicking on the button "
 "'More...'."
 msgstr ""
+"Estableza os nomes técnicos dos botóns que se amosarán na pantalla principal "
+"do punto de venda. Os demais botóns estarán dispoñibles premendo no botón "
+"'Máis...'."
 
 #. module: pos_minimize_menu
 #: model_terms:ir.ui.view,arch_db:pos_minimize_menu.view_res_config_settings_form
+#, fuzzy
 msgid "e.g. OrderlineCustomerNoteButton"
-msgstr ""
+msgstr "p. ex. OrderlineCustomerNoteButton"
