@@ -6,33 +6,38 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: pos_global_discount_in_line
 #: model:ir.model.fields,field_description:pos_global_discount_in_line.field_pos_config__global_discount_in_line
 #: model:ir.model.fields,field_description:pos_global_discount_in_line.field_res_config_settings__pos_global_discount_in_line
+#, fuzzy
 msgid "Add Discount in Line"
-msgstr ""
+msgstr "Engadir desconto na liña"
 
 #. module: pos_global_discount_in_line
 #: model:ir.model,name:pos_global_discount_in_line.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: pos_global_discount_in_line
 #. odoo-javascript
 #: code:addons/pos_global_discount_in_line/static/src/js/GlobalLineDiscount.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Discount Percentage"
-msgstr ""
+msgstr "Porcentaxe de desconto"
 
 #. module: pos_global_discount_in_line
 #: model:ir.model,name:pos_global_discount_in_line.model_pos_config
+#, fuzzy
 msgid "Point of Sale Configuration"
-msgstr ""
+msgstr "Configuración do TPV"
