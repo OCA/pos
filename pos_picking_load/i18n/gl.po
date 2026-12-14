@@ -11,44 +11,49 @@ msgstr ""
 "Project-Id-Version: Odoo Server 8.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-07-13 03:00+0000\n"
-"PO-Revision-Date: 2017-07-13 03:00+0000\n"
-"Last-Translator: Alejandro Santana <alejandrosantana@anubia.es>, 2017\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/js/LoadPickingButtonWidget.js:0
 #: code:addons/pos_picking_load/static/src/js/widget.js:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "A picking is still loaded. You can not load another picking. Please create a "
 "new order."
 msgstr ""
+"Aínda se está cargando un albará. Non se pode cargar outro albará. Cree un "
+"novo pedido."
 
 #. module: pos_picking_load
 #: model:ir.model.fields,field_description:pos_picking_load.field_stock_picking_type__available_in_pos
+#, fuzzy
 msgid "Available in Point Of Sale"
-msgstr ""
+msgstr "Dispoñible no punto de venda"
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/xml/screen/PickingLoadControlPanel.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Back"
-msgstr ""
+msgstr "Volver"
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/js/Screen/LoadPickingScreenWidget.js:0
 #: code:addons/pos_picking_load/static/src/js/widget.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Can not execute this action because the POS is currently offline"
 msgstr ""
+"Non se pode executar esta acción porque o TPV está actualmente sen conexión"
 
 #. module: pos_picking_load
 #. odoo-javascript
@@ -60,22 +65,24 @@ msgstr "Cancelar"
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/js/LoadPickingButtonWidget.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Cannot access order management screen if offline."
 msgstr ""
+"Non se pode acceder á pantalla de xestión de pedidos se está desconectado."
 
 #. module: pos_picking_load
 #: model:ir.model,name:pos_picking_load.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/js/Screen/LoadPickingScreenWidget.js:0
 #: code:addons/pos_picking_load/static/src/js/widget.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Connection error"
-msgstr ""
+msgstr "Erro de conexión"
 
 #. module: pos_picking_load
 #. odoo-javascript
@@ -87,45 +94,54 @@ msgstr "Cliente"
 
 #. module: pos_picking_load
 #: model_terms:ir.ui.view,arch_db:pos_picking_load.view_res_config_settings_form
+#, fuzzy
 msgid ""
 "Enable the possibility to load pickings in the Point of\n"
 "                            Sale"
 msgstr ""
+"Activar a posibilidade de cargar albarás no punto de\n"
+"                            venda"
 
 #. module: pos_picking_load
 #: model:ir.model.fields,field_description:pos_picking_load.field_sale_order__final_pos_order_id
 #: model:ir.model.fields,field_description:pos_picking_load.field_stock_picking__final_pos_order_id
+#, fuzzy
 msgid "Final PoS Order"
-msgstr ""
+msgstr "Pedido final do punto de venda"
 
 #. module: pos_picking_load
 #: model:ir.model.fields,help:pos_picking_load.field_stock_picking_type__available_in_pos
+#, fuzzy
 msgid ""
 "If checked, associated pickings will be available in the point of sale, to "
 "be changed and paid in it"
 msgstr ""
+"Se está marcado, os albarás asociados estarán dispoñibles no punto de venda "
+"para poder modificalos e pagalos nel."
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/js/LoadPickingButtonWidget.js:0
 #: code:addons/pos_picking_load/static/src/js/widget.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Load Picking"
-msgstr ""
+msgstr "Cargar albará"
 
 #. module: pos_picking_load
 #: model:ir.model.fields,field_description:pos_picking_load.field_pos_config__iface_load_picking
 #: model:ir.model.fields,field_description:pos_picking_load.field_res_config_settings__pos_iface_load_picking
 #: model_terms:ir.ui.view,arch_db:pos_picking_load.view_res_config_settings_form
+#, fuzzy
 msgid "Load Pickings"
-msgstr ""
+msgstr "Cargar albarás"
 
 #. module: pos_picking_load
 #: model:ir.model.fields,field_description:pos_picking_load.field_pos_config__iface_load_picking_max_qty
 #: model:ir.model.fields,field_description:pos_picking_load.field_res_config_settings__pos_iface_load_picking_max_qty
 #: model_terms:ir.ui.view,arch_db:pos_picking_load.view_res_config_settings_form
+#, fuzzy
 msgid "Max Picking Quantity To Load"
-msgstr ""
+msgstr "Cantidade máxima de albarás para cargar"
 
 #. module: pos_picking_load
 #. odoo-javascript
@@ -139,42 +155,44 @@ msgstr "Nome"
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/js/LoadPickingButtonWidget.js:0
 #: code:addons/pos_picking_load/static/src/js/Screen/PickingLoadFetcher.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Network Error"
-msgstr ""
+msgstr "Erro de rede"
 
 #. module: pos_picking_load
 #: model:ir.model.fields,field_description:pos_picking_load.field_pos_order__origin_picking_id
+#, fuzzy
 msgid "Origin Picking"
-msgstr ""
+msgstr "Albará de orixe"
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/xml/pos_picking_load.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Origin Picking:"
-msgstr ""
+msgstr "Albará de orixe:"
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/js/LoadPickingButtonWidget.js:0
 #: code:addons/pos_picking_load/static/src/js/widget.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Pending Picking"
-msgstr ""
+msgstr "Albará pendente"
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/js/Screen/LoadPickingScreenWidget.js:0
 #: code:addons/pos_picking_load/static/src/js/widget.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Picking Still Loaded"
-msgstr ""
+msgstr "Albará aínda cargado"
 
 #. module: pos_picking_load
 #: model:ir.model,name:pos_picking_load.model_stock_picking_type
+#, fuzzy
 msgid "Picking Type"
-msgstr ""
+msgstr "Tipo de albará"
 
 #. module: pos_picking_load
 #: model:ir.model,name:pos_picking_load.model_pos_config
@@ -190,86 +208,90 @@ msgstr "Punto de venda"
 
 #. module: pos_picking_load
 #: model:ir.model,name:pos_picking_load.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/xml/pos_picking_load.xml:0
 #: code:addons/pos_picking_load/static/src/xml/screen/PickingLoadList.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Scheduled Date"
-msgstr ""
+msgstr "Data programada"
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/xml/pos_picking_load.xml:0
 #: code:addons/pos_picking_load/static/src/xml/screen/PickingLoadControlPanel.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Search Picking"
-msgstr ""
+msgstr "Busca de albarás"
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/xml/pos_picking_load.xml:0
 #: code:addons/pos_picking_load/static/src/xml/screen/PickingLoadControlPanel.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Select"
-msgstr ""
+msgstr "Seleccionar"
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/js/Screen/LoadPickingScreenWidget.js:0
 #: code:addons/pos_picking_load/static/src/js/widget.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Server Error"
-msgstr ""
+msgstr "Erro do servidor"
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/xml/pos_picking_load.xml:0
 #: code:addons/pos_picking_load/static/src/xml/screen/PickingLoadList.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Source Document"
-msgstr ""
+msgstr "Documento de orixe"
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/js/Screen/LoadPickingScreenWidget.js:0
 #: code:addons/pos_picking_load/static/src/js/widget.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "The server encountered an error while receiving your order."
-msgstr ""
+msgstr "O servidor atopou un erro ao recibir o seu pedido."
 
 #. module: pos_picking_load
 #: model:ir.model.fields,help:pos_picking_load.field_sale_order__final_pos_order_id
+#, fuzzy
 msgid "This Sale Order has beend replaced by this PoS Order"
-msgstr ""
+msgstr "Este pedido de venda foi substituído por este pedido do punto de venda"
 
 #. module: pos_picking_load
 #: model:ir.model.fields,help:pos_picking_load.field_stock_picking__final_pos_order_id
+#, fuzzy
 msgid ""
 "This picking has been canceled, because it has been replaced by this PoS "
 "Order"
-msgstr ""
+msgstr "Este albará foi cancelado porque foi substituído por este pedido de PoS"
 
 #. module: pos_picking_load
 #: model:ir.model,name:pos_picking_load.model_stock_picking
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/js/Screen/PickingLoadFetcher.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Unable to fetch orders if offline."
-msgstr ""
+msgstr "Non se poden recuperar os pedidos sen conexión."
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/js/Screen/LoadPickingScreenWidget.js:0
 #: code:addons/pos_picking_load/static/src/js/widget.js:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Unable to load some picking lines because the products are not available in "
 "the POS cache.\n"
@@ -278,51 +300,65 @@ msgid ""
 "\n"
 "  * "
 msgstr ""
+"Non se poden cargar algunhas liñas de albará porque os produtos non están "
+"dispoñibles na caché do POS.\n"
+"\n"
+"Revise as liñas:\n"
+"\n"
+"   * "
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/js/Screen/LoadPickingScreenWidget.js:0
 #: code:addons/pos_picking_load/static/src/js/widget.js:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Unable to load this picking because it has been loaded in another confirmed "
 "PoS Order :\n"
 "\n"
 msgstr ""
+"Non se pode cargar este albará porque se cargou noutro pedido de PoS "
+"confirmado:\n"
+"\n"
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/js/Screen/LoadPickingScreenWidget.js:0
 #: code:addons/pos_picking_load/static/src/js/widget.js:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Unable to load this picking because it has been loaded in another draft PoS "
 "Order :\n"
 "\n"
 msgstr ""
+"Non se pode cargar este albará porque se cargou noutro borrador de pedido de "
+"PoS:\n"
+"\n"
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/js/Screen/LoadPickingScreenWidget.js:0
 #: code:addons/pos_picking_load/static/src/js/widget.js:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Unable to load this picking because the partner is not known in the Point Of "
 "Sale as a customer"
 msgstr ""
+"Non se pode cargar este albará porque o socio non é coñecido no punto de "
+"venda como cliente"
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/js/Screen/LoadPickingScreenWidget.js:0
 #: code:addons/pos_picking_load/static/src/js/widget.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Unknown Partner"
-msgstr ""
+msgstr "Socio descoñecido"
 
 #. module: pos_picking_load
 #. odoo-javascript
 #: code:addons/pos_picking_load/static/src/js/Screen/LoadPickingScreenWidget.js:0
 #: code:addons/pos_picking_load/static/src/js/widget.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Unknown Products"
-msgstr ""
+msgstr "Produtos descoñecidos"
