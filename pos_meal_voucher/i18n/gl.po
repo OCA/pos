@@ -6,248 +6,293 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: pos_meal_voucher
 #: model_terms:ir.ui.view,arch_db:pos_meal_voucher.res_config_settings_view_form
+#, fuzzy
 msgid "<span class=\"o_form_label\">Maximum Amount</span>"
-msgstr ""
+msgstr "<span class=\"o_form_label\">Importe máximo</span>"
 
 #. module: pos_meal_voucher
 #: model_terms:ir.ui.view,arch_db:pos_meal_voucher.view_product_category
+#, fuzzy
 msgid "Apply to All Products"
-msgstr ""
+msgstr "Aplicar a todos os produtos"
 
 #. module: pos_meal_voucher
 #: model:ir.model,name:pos_meal_voucher.model_barcode_rule
+#, fuzzy
 msgid "Barcode Rule"
-msgstr ""
+msgstr "Regra de código de barras"
 
 #. module: pos_meal_voucher
 #: model:ir.model.fields,field_description:pos_meal_voucher.field_product_category__meal_voucher_ok
 #: model:ir.model.fields,field_description:pos_meal_voucher.field_product_product__meal_voucher_ok
 #: model:ir.model.fields,field_description:pos_meal_voucher.field_product_template__meal_voucher_ok
+#, fuzzy
 msgid "Can be Paid for by Meal Vouchers"
-msgstr ""
+msgstr "Pódese pagar con vales de comida"
 
 #. module: pos_meal_voucher
 #: model:ir.model.fields,help:pos_meal_voucher.field_product_product__meal_voucher_ok
 #: model:ir.model.fields,help:pos_meal_voucher.field_product_template__meal_voucher_ok
+#, fuzzy
 msgid "Check this box if the product can be paid for by meal vouchers."
-msgstr ""
+msgstr "Marque esta caixa se o produto se pode pagar con vales de comida."
 
 #. module: pos_meal_voucher
 #: model:ir.model,name:pos_meal_voucher.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: pos_meal_voucher
 #: model:ir.model.fields.selection,name:pos_meal_voucher.selection__pos_payment_method__meal_voucher_type__electronic
+#, fuzzy
 msgid "Electronic"
-msgstr ""
+msgstr "Electrónico"
 
 #. module: pos_meal_voucher
 #. odoo-javascript
 #: code:addons/pos_meal_voucher/static/src/xml/Screens/ReceiptScreen/OrderReceipt.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Eligible Total:"
-msgstr ""
+msgstr "Total elixible:"
 
 #. module: pos_meal_voucher
 #: model:ir.model.fields,field_description:pos_meal_voucher.field_pos_config__has_meal_voucher_payment_method
+#, fuzzy
 msgid "Has Meal Voucher Payment Method"
-msgstr ""
+msgstr "Ten método de pagamento con vales de comida"
 
 #. module: pos_meal_voucher
 #: model_terms:ir.ui.view,arch_db:pos_meal_voucher.res_config_settings_view_form
+#, fuzzy
 msgid "Icon on Order Lines"
-msgstr ""
+msgstr "Icona nas liñas do pedido"
 
 #. module: pos_meal_voucher
 #: model_terms:ir.ui.view,arch_db:pos_meal_voucher.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "If checked, an asterisk (*) will be displayed on receipts before each "
 "product that can be paid for by meal vouchers as well as the total eligible "
 "amount."
 msgstr ""
+"Se está marcado, mostrarase un asterisco (*) nos recibos antes de cada "
+"produto que se poida pagar con vales de comida, así como o importe total "
+"elixible."
 
 #. module: pos_meal_voucher
 #: model_terms:ir.ui.view,arch_db:pos_meal_voucher.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "If checked, an icon will be displayed on point of sale order lines (on the "
 "product screen) for products that can be paid for by meal vouchers."
 msgstr ""
+"Se está marcado, mostrarase unha icona nas liñas do pedido do punto de venda "
+"(na pantalla de produtos) para os produtos que se poidan pagar con vales de "
+"comida."
 
 #. module: pos_meal_voucher
 #: model:ir.model.fields,help:pos_meal_voucher.field_product_category__meal_voucher_ok
+#, fuzzy
 msgid ""
 "If checked, the products of this category will be marked as \"Can be Paid "
 "for by Meal Vouchers\" by default."
 msgstr ""
+"Se está marcado, os produtos desta categoría marcaranse de forma "
+"predeterminada como \"Pódese pagar con vales de comida\"."
 
 #. module: pos_meal_voucher
 #: model_terms:ir.ui.view,arch_db:pos_meal_voucher.res_config_settings_view_form
+#, fuzzy
 msgid "Information on Receipt"
-msgstr ""
+msgstr "Información no recibo"
 
 #. module: pos_meal_voucher
 #. odoo-javascript
 #: code:addons/pos_meal_voucher/static/src/js/models.esm.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "Invalid Meal Voucher"
-msgstr ""
+msgstr "Vale de comida non válido"
 
 #. module: pos_meal_voucher
 #. odoo-javascript
 #: code:addons/pos_meal_voucher/static/src/xml/Screens/PaymentScreen/PaymentScreen.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Max Amount"
-msgstr ""
+msgstr "Importe máximo"
 
 #. module: pos_meal_voucher
 #: model:ir.model.fields,field_description:pos_meal_voucher.field_pos_config__enable_meal_voucher_order_lines_icon
 #: model:ir.model.fields,field_description:pos_meal_voucher.field_res_config_settings__pos_enable_meal_voucher_order_lines_icon
+#, fuzzy
 msgid "Meal Voucher Icon on Order Lines"
-msgstr ""
+msgstr "Icona do vale de comida nas liñas do pedido"
 
 #. module: pos_meal_voucher
 #: model:ir.model.fields,field_description:pos_meal_voucher.field_pos_config__enable_meal_voucher_receipt_info
 #: model:ir.model.fields,field_description:pos_meal_voucher.field_res_config_settings__pos_enable_meal_voucher_receipt_info
+#, fuzzy
 msgid "Meal Voucher Information on Receipt"
-msgstr ""
+msgstr "Información do vale de comida no recibo"
 
 #. module: pos_meal_voucher
 #: model:ir.model.fields,field_description:pos_meal_voucher.field_pos_config__max_meal_voucher_amount
 #: model:ir.model.fields,field_description:pos_meal_voucher.field_res_config_settings__pos_max_meal_voucher_amount
+#, fuzzy
 msgid "Meal Voucher Maximum Amount"
-msgstr ""
+msgstr "Importe máximo do vale de comida"
 
 #. module: pos_meal_voucher
 #: model:ir.model.fields.selection,name:pos_meal_voucher.selection__barcode_rule__type__meal_voucher_payment
+#, fuzzy
 msgid "Meal Voucher Payment"
-msgstr ""
+msgstr "Pagamento con vale de comida"
 
 #. module: pos_meal_voucher
 #: model:ir.model.fields,field_description:pos_meal_voucher.field_pos_payment_method__meal_voucher_type
+#, fuzzy
 msgid "Meal Voucher Type"
-msgstr ""
+msgstr "Tipo de vale de comida"
 
 #. module: pos_meal_voucher
 #. odoo-javascript
 #: code:addons/pos_meal_voucher/static/src/xml/Screens/ProductScreen/OrderSummary.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Meal Voucher:"
-msgstr ""
+msgstr "Vale de comida:"
 
 #. module: pos_meal_voucher
 #. odoo-javascript
 #: code:addons/pos_meal_voucher/static/src/xml/Screens/PaymentScreen/PaymentScreen.xml:0
 #: model_terms:ir.ui.view,arch_db:pos_meal_voucher.res_config_settings_view_form
-#, python-format
+#, fuzzy, python-format
 msgid "Meal Vouchers"
-msgstr ""
+msgstr "Vales de comida"
 
 #. module: pos_meal_voucher
 #. odoo-javascript
 #: code:addons/pos_meal_voucher/static/src/xml/Screens/ReceiptScreen/OrderReceipt.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Non-Eligible Total:"
-msgstr ""
+msgstr "Total non elixible:"
 
 #. module: pos_meal_voucher
 #: model_terms:ir.ui.view,arch_db:pos_meal_voucher.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Optional maximum amount per order that can be paid by meal vouchers.\n"
 "                                Set to 0 to disable."
 msgstr ""
+"Importe máximo opcional por pedido que se pode pagar con vales de comida.\n"
+"                                Estableza 0 para desactivalo."
 
 #. module: pos_meal_voucher
 #: model:product.template,name:pos_meal_voucher.bread_product_template
+#, fuzzy
 msgid "Organic Wholemeal Bread"
-msgstr ""
+msgstr "Pan integral ecolóxico"
 
 #. module: pos_meal_voucher
 #: model:ir.model.fields.selection,name:pos_meal_voucher.selection__pos_payment_method__meal_voucher_type__paper
+#, fuzzy
 msgid "Paper"
-msgstr ""
+msgstr "Papel"
 
 #. module: pos_meal_voucher
 #: model:ir.model,name:pos_meal_voucher.model_pos_config
+#, fuzzy
 msgid "Point of Sale Configuration"
-msgstr ""
+msgstr "Configuración do TPV"
 
 #. module: pos_meal_voucher
 #: model:ir.model,name:pos_meal_voucher.model_pos_order
+#, fuzzy
 msgid "Point of Sale Orders"
-msgstr ""
+msgstr "Pedidos do punto de venda"
 
 #. module: pos_meal_voucher
 #: model:ir.model,name:pos_meal_voucher.model_pos_payment_method
+#, fuzzy
 msgid "Point of Sale Payment Methods"
-msgstr ""
+msgstr "Métodos de pagamento no punto de venda"
 
 #. module: pos_meal_voucher
 #: model:ir.model,name:pos_meal_voucher.model_pos_session
+#, fuzzy
 msgid "Point of Sale Session"
-msgstr ""
+msgstr "Sesión do punto de venda"
 
 #. module: pos_meal_voucher
 #: model:ir.model,name:pos_meal_voucher.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: pos_meal_voucher
 #: model:ir.model,name:pos_meal_voucher.model_product_category
+#, fuzzy
 msgid "Product Category"
-msgstr ""
+msgstr "Categoría de produto"
 
 #. module: pos_meal_voucher
 #: model:ir.model,name:pos_meal_voucher.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: pos_meal_voucher
 #. odoo-javascript
 #: code:addons/pos_meal_voucher/static/src/xml/Screens/ReceiptScreen/OrderReceipt.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Products marked with an asterisk (*) can be paid for by meal vouchers."
 msgstr ""
+"Os produtos marcados cun asterisco (*) pódense pagar con vales de comida."
 
 #. module: pos_meal_voucher
 #: model_terms:ir.ui.view,arch_db:pos_meal_voucher.view_product_category
+#, fuzzy
 msgid ""
 "Set the above \"Can be Paid for by Meal Vouchers\" value on all of the "
 "products of this category"
 msgstr ""
+"Estableza o valor anterior \"Pódese pagar con vales de comida\" en todos os "
+"produtos desta categoría"
 
 #. module: pos_meal_voucher
 #. odoo-javascript
 #: code:addons/pos_meal_voucher/static/src/js/models.esm.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "The paper meal voucher with code \"%s\" has already been scanned."
-msgstr ""
+msgstr "O vale de comida en papel co código \"%s\" xa foi escaneado."
 
 #. module: pos_meal_voucher
 #. odoo-javascript
 #: code:addons/pos_meal_voucher/static/src/xml/Screens/PaymentScreen/PaymentScreen.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Total Eligible"
-msgstr ""
+msgstr "Total elixible"
 
 #. module: pos_meal_voucher
 #. odoo-javascript
 #: code:addons/pos_meal_voucher/static/src/xml/Screens/PaymentScreen/PaymentScreen.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Total Received"
-msgstr ""
+msgstr "Total recibido"
 
 #. module: pos_meal_voucher
 #: model:ir.model.fields,field_description:pos_meal_voucher.field_barcode_rule__type
+#, fuzzy
 msgid "Type"
-msgstr ""
+msgstr "Tipo"
