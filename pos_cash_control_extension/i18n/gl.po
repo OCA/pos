@@ -6,57 +6,67 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 20:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: pos_cash_control_extension
 #. odoo-python
 #: code:addons/pos_cash_control_extension/models/pos_session.py:0
+#, fuzzy
 msgid "Closing counted: %s \n"
-msgstr ""
+msgstr "Contado ao peche: %s \n"
 
 #. module: pos_cash_control_extension
 #. odoo-python
 #: code:addons/pos_cash_control_extension/models/pos_session.py:0
+#, fuzzy
 msgid "Closing difference: %s \n"
-msgstr ""
+msgstr "Diferenza de peche: %s \n"
 
 #. module: pos_cash_control_extension
 #. odoo-python
 #: code:addons/pos_cash_control_extension/models/pos_session.py:0
+#, fuzzy
 msgid "Closing expected: %s \n"
-msgstr ""
+msgstr "Peche esperado: %s \n"
 
 #. module: pos_cash_control_extension
 #. odoo-python
 #: code:addons/pos_cash_control_extension/models/pos_session.py:0
+#, fuzzy
 msgid "Opening cash counted: %s \n"
-msgstr ""
+msgstr "Efectivo contado ao abrir: %s \n"
 
 #. module: pos_cash_control_extension
 #. odoo-python
 #: code:addons/pos_cash_control_extension/models/pos_session.py:0
+#, fuzzy
 msgid "Opening cash difference: %s \n"
-msgstr ""
+msgstr "Diferenza de efectivo ao abrir: %s \n"
 
 #. module: pos_cash_control_extension
 #. odoo-python
 #: code:addons/pos_cash_control_extension/models/pos_session.py:0
+#, fuzzy
 msgid "Opening cash expected: %s \n"
-msgstr ""
+msgstr "Efectivo esperado ao abrir: %s \n"
 
 #. module: pos_cash_control_extension
 #. odoo-python
 #: code:addons/pos_cash_control_extension/models/pos_session.py:0
+#, fuzzy
 msgid "Opening control message: "
-msgstr ""
+msgstr "Mensaxe de control de apertura: "
 
 #. module: pos_cash_control_extension
 #: model:ir.model,name:pos_cash_control_extension.model_pos_session
+#, fuzzy
 msgid "Point of Sale Session"
-msgstr ""
+msgstr "Sesión do punto de venda"
