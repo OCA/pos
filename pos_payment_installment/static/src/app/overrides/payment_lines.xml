@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 KMEE -->
+<templates id="template" xml:space="preserve">
+
+    <t
+        t-name="pos_payment_installment.PaymentScreenPaymentLines"
+        t-inherit="point_of_sale.PaymentScreenPaymentLines"
+        t-inherit-mode="extension"
+    >
+        <xpath expr="//span[hasclass('payment-name')]" position="after">
+            <span
+                t-if="line.installmentsToReview"
+                class="o_installment_review badge text-bg-warning ms-2 fs-6"
+            >Installments reset: below the minimum</span>
+        </xpath>
+        <xpath
+            expr="//div[hasclass('payment-infos')]/t[@t-esc='line.payment_method_id.name']"
+            position="after"
+        >
+            <span
+                t-if="line.installmentsToReview"
+                class="o_installment_review badge text-bg-warning ms-2 fs-6"
+            >Installments reset: below the minimum</span>
+        </xpath>
+    </t>
+
+</templates>
