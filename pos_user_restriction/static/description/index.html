@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <meta name="generator" content="Docutils: https://docutils.sourceforge.io/" />
-<title>README.rst</title>
+<title>Point of Sale - Restrict users</title>
 <style type="text/css">
 
 /*
@@ -375,7 +375,9 @@ ul.auto-toc {
 !! source digest: sha256:d594e1701e364e6cabc145527fd1e4f6c50d061a23ed8ed37f39d30d59e60459
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
 <p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/lgpl-3.0-standalone.html"><img alt="License: LGPL-3" src="https://img.shields.io/badge/license-LGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/pos/tree/18.0/pos_user_restriction"><img alt="OCA/pos" src="https://img.shields.io/badge/github-OCA%2Fpos-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/pos-18-0/pos-18-0-pos_user_restriction"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/pos&amp;target_branch=18.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
-<p>Restrict some users to only access their assigned points of sale.</p>
+<p>Restrict some users (and optionally POS managers) to only access their
+assigned points of sale, including their sessions, orders, order lines,
+payments, and sales reports.</p>
 <p><strong>Table of contents</strong></p>
 <div class="contents local topic" id="contents">
 <ul class="simple">
@@ -392,13 +394,20 @@ ul.auto-toc {
 </div>
 <div class="section" id="configuration">
 <h2><a class="toc-backref" href="#toc-entry-1">Configuration</a></h2>
-<p>With a POS Manager, open a point of sale configration (pos.config) and
-set “Assigned users” field.</p>
-<p>Then, assign “User: Assigned POS Only” group to users who should be able
-to access to their assigned points of sale only.</p>
-<p>Allowed Employees Then assign “Authorized Employees” employee the same
-user “Assigned POS Only” Use employee credentials to log in to the PoS
-session and switch cashier.</p>
+<p>With a POS Manager, open a point of sale configuration (<tt class="docutils literal">pos.config</tt>)
+and set the “Assigned users” field.</p>
+<p>Then assign one of the restriction groups to users who should only
+access their assigned points of sale:</p>
+<ul class="simple">
+<li><strong>“User: Assigned POS Only”</strong> (under Point of Sale) for restricted POS
+users.</li>
+<li><strong>“POS Manager: Assigned POS Only”</strong> (under Extra Rights) for branch
+managers who need POS Administrator permissions while remaining
+restricted to their assigned points of sale.</li>
+</ul>
+<p>Allowed Employees: assign the same restricted user to “Authorized
+Employees” to use employee credentials to log in to the PoS session and
+switch cashier.</p>
 </div>
 <div class="section" id="known-issues-roadmap">
 <h2><a class="toc-backref" href="#toc-entry-2">Known issues / Roadmap</a></h2>
@@ -432,6 +441,7 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 <li>Antoni Marroig &lt;<a class="reference external" href="mailto:amarroig&#64;apsl.net">amarroig&#64;apsl.net</a>&gt;</li>
 </ul>
 </li>
+<li>Saad Elbahi &lt;<a class="reference external" href="mailto:saadhp&#64;users.noreply.github.com">saadhp&#64;users.noreply.github.com</a>&gt;</li>
 </ul>
 </div>
 <div class="section" id="maintainers">
