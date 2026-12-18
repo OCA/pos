@@ -21,4 +21,14 @@ patch(PosStore.prototype, {
         }
         return super.onDeleteOrder(order);
     },
+    async setDiscountFromUI(line, val) {
+        if (!this.config.module_pos_hr) {
+            return super.setDiscountFromUI(line, val);
+        }
+        const cashier = this.get_cashier()?.raw;
+        if (cashier && !cashier.hasGroupDiscount) {
+            return;
+        }
+        return super.setDiscountFromUI(line, val);
+    },
 });

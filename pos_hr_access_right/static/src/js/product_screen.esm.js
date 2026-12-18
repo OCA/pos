@@ -43,4 +43,15 @@ patch(ProductScreen.prototype, {
             return button;
         });
     },
+    async _barcodeProductAction(code) {
+        if (!this.pos.config.module_pos_hr) {
+            return super._barcodeProductAction(code);
+        }
+        const cashier = this.pos.get_cashier()?.raw;
+        if (cashier && code.type === "price" && !cashier.hasGroupPriceControl) {
+            // Add the product without applying the price embedded in the barcode.
+            code = {...code, type: "product"};
+        }
+        return super._barcodeProductAction(code);
+    },
 });
