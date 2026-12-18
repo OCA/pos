@@ -67,3 +67,12 @@ class TestLotScanning(TestPointOfSaleHttpCommon):
             login="pos_user",
             timeout=60,
         )
+
+    def test_scan_lot_barcode_before_popup_opens(self):
+        self.main_pos_config.with_user(self.pos_user).open_ui()
+        self.start_tour(
+            "/pos/ui?config_id=%d" % self.main_pos_config.id,
+            "LotScanningBeforePopupTour",
+            login="pos_user",
+            timeout=60,
+        )

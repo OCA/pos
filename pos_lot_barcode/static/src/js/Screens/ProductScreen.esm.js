@@ -4,9 +4,9 @@
 */
 
 import {ProductScreen} from "@point_of_sale/app/screens/product_screen/product_screen";
+import {_t} from "@web/core/l10n/translation";
 import {patch} from "@web/core/utils/patch";
 import {useBarcodeReader} from "@point_of_sale/app/barcode/barcode_reader_hook";
-import {_t} from "@web/core/l10n/translation";
 
 patch(ProductScreen.prototype, {
     setup() {
@@ -43,6 +43,9 @@ patch(ProductScreen.prototype, {
                     ),
                 }
             );
+            return;
+        }
+        if (this.pos.deferLotScan(product.id, code)) {
             return;
         }
         await this.pos.addLineToCurrentOrder(
