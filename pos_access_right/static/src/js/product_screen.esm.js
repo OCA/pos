@@ -34,4 +34,11 @@ patch(ProductScreen.prototype, {
             return button;
         });
     },
+    async _barcodeProductAction(code) {
+        if (code.type === "price" && !this.pos.user.raw.hasGroupPriceControl) {
+            // Add the product without applying the price embedded in the barcode.
+            code = {...code, type: "product"};
+        }
+        return super._barcodeProductAction(code);
+    },
 });

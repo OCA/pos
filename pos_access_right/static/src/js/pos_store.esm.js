@@ -19,4 +19,10 @@ patch(PosStore.prototype, {
         }
         return super.onDeleteOrder(order);
     },
+    async setDiscountFromUI(line, val) {
+        if (!this.user.raw.hasGroupDiscount) {
+            return;
+        }
+        return super.setDiscountFromUI(line, val);
+    },
 });
