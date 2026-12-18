@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Copyright (C) 2016-Today: La Louve (<http://www.lalouve.net/>)
+    @author: Sylvain LE GAL (https://twitter.com/legalsylvain)
+    License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
+-->
+<odoo>
+    <record id="point_of_sale.group_pos_user" model="res.groups">
+        <field
+            name="implied_ids"
+            eval="[(4, ref('pos_access_right.group_negative_qty')), (4, ref('pos_access_right.group_discount')), (4, ref('pos_access_right.group_change_unit_price')), (4, ref('pos_access_right.group_multi_order')), (4, ref('pos_access_right.group_delete_order')), (4, ref('pos_access_right.group_delete_order_line')), (4, ref('pos_access_right.group_payment'))]"
+        />
+    </record>
+
+    <record id="group_negative_qty" model="res.groups">
+        <field
+            name="users"
+            eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"
+        />
+    </record>
+
+    <record id="group_discount" model="res.groups">
+        <field
+            name="users"
+            eval="[(4, ref('base.user_root')), (4, ref('base.user_admin')), (4, ref('base.user_demo'))]"
+        />
+    </record>
+
+    <record id="group_change_unit_price" model="res.groups">
+        <field
+            name="users"
+            eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"
+        />
+    </record>
+
+    <record id="group_multi_order" model="res.groups">
+        <field
+            name="users"
+            eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"
+        />
+    </record>
+
+    <record id="group_delete_order" model="res.groups">
+        <field
+            name="users"
+            eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"
+        />
+    </record>
+
+    <record id="group_delete_order_line" model="res.groups">
+        <field
+            name="users"
+            eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"
+        />
+    </record>
+
+    <record id="group_payment" model="res.groups">
+        <field
+            name="users"
+            eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"
+        />
+    </record>
+</odoo>
