@@ -14,21 +14,34 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
             <attribute name="t-if">this.canSeeClosingAmounts</attribute>
         </xpath>
 
+        <!-- pos_hr replaces the overview with its own per-employee block when
+             module_pos_hr is enabled. Keep both hidden for users without
+             closing visibility rights. -->
+        <xpath expr="//div[hasclass('payment-methods-overview')]" position="attributes">
+            <attribute
+                name="t-if"
+            >this.canSeeClosingAmounts and !pos.config.module_pos_hr</attribute>
+        </xpath>
         <xpath
-            expr="//button[contains(@class, 'icon fa fa-clone btn btn-secondary')]"
+            expr="//div[hasclass('payment-methods-overview')]/following-sibling::t[@t-if='pos.config.module_pos_hr']"
+            position="attributes"
+        >
+            <attribute
+                name="t-if"
+            >this.canSeeClosingAmounts and pos.config.module_pos_hr</attribute>
+        </xpath>
+        <xpath
+            expr="//div[hasclass('payment-methods-overview')]/following-sibling::hr"
             position="attributes"
         >
             <attribute name="t-if">this.canSeeClosingAmounts</attribute>
         </xpath>
 
-        <xpath expr="//div[@class='payment-methods-overview']" position="attributes">
+        <xpath expr="//button[@t-on-click='autoFillCashCount']" position="attributes">
             <attribute name="t-if">this.canSeeClosingAmounts</attribute>
         </xpath>
 
-        <xpath
-            expr="//button[contains(@class, 'button icon btn btn-secondary')]"
-            position="attributes"
-        >
+        <xpath expr="//button[contains(@title, 'Download')]" position="attributes">
             <attribute name="t-if">this.canSeeClosingAmounts</attribute>
         </xpath>
     </t>
