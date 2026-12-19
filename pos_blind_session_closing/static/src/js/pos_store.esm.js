@@ -7,10 +7,19 @@ import {patch} from "@web/core/utils/patch";
 import {user} from "@web/core/user";
 
 patch(PosStore.prototype, {
-    async setup() {
-        await super.setup(...arguments);
-        this.user.canSeeClosingAmounts = await user.hasGroup(
+    async processServerData() {
+        await super.processServerData(...arguments);
+        this._sessionUserCanSeeClosingAmounts = await user.hasGroup(
             "pos_blind_session_closing.group_pos_close_session_amounts"
         );
+    },
+    get canSeeClosingAmounts() {
+        if (this.config?.module_pos_hr) {
+            const cashier = this.accessRight?.loggedCashier;
+            if (cashier?.model?.name === "hr.employee") {
+                return Boolean(cashier._can_see_closing_amounts);
+            }
+        }
+        return Boolean(this._sessionUserCanSeeClosingAmounts);
     },
 });

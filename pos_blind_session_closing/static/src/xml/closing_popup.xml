@@ -6,11 +6,34 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 -->
 
     <t
-        t-name="pos_hide_cash_control.ClosePosPopup"
+        t-name="pos_blind_session_closing.ClosePosPopup"
         t-inherit="point_of_sale.ClosePosPopup"
         t-inherit-mode="extension"
     >
-        <xpath expr="//div[contains(@class, 'total-orders')]" position="attributes">
+        <xpath expr="//div[hasclass('total-orders')]" position="attributes">
+            <attribute name="t-if">this.canSeeClosingAmounts</attribute>
+        </xpath>
+
+        <!-- pos_hr replaces the overview with its own per-employee block when
+             module_pos_hr is enabled. Keep both hidden for users without
+             closing visibility rights. -->
+        <xpath expr="//div[hasclass('payment-methods-overview')]" position="attributes">
+            <attribute
+                name="t-if"
+            >this.canSeeClosingAmounts and !this.pos.config.module_pos_hr</attribute>
+        </xpath>
+        <xpath
+            expr="//div[hasclass('payment-methods-overview')]/following-sibling::t[@t-if='this.pos.config.module_pos_hr']"
+            position="attributes"
+        >
+            <attribute
+                name="t-if"
+            >this.canSeeClosingAmounts and this.pos.config.module_pos_hr</attribute>
+        </xpath>
+        <xpath
+            expr="//div[hasclass('payment-methods-overview')]/following-sibling::hr"
+            position="attributes"
+        >
             <attribute name="t-if">this.canSeeClosingAmounts</attribute>
         </xpath>
 
@@ -18,17 +41,7 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
             <attribute name="t-if">this.canSeeClosingAmounts</attribute>
         </xpath>
 
-        <xpath
-            expr="//div[contains(@class, 'payment-methods-overview')]"
-            position="attributes"
-        >
-            <attribute name="t-if">this.canSeeClosingAmounts</attribute>
-        </xpath>
-
-        <xpath
-            expr="//button[contains(@class, 'button icon btn btn-secondary')]"
-            position="attributes"
-        >
+        <xpath expr="//button[contains(@title, 'Download')]" position="attributes">
             <attribute name="t-if">this.canSeeClosingAmounts</attribute>
         </xpath>
     </t>
