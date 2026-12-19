@@ -5,18 +5,27 @@
 
 import {EditListPopup} from "@point_of_sale/app/store/select_lot_popup/select_lot_popup";
 import {_t} from "@web/core/l10n/translation";
+import {onMounted} from "@odoo/owl";
 import {patch} from "@web/core/utils/patch";
 import {useBarcodeReader} from "@point_of_sale/app/barcode/barcode_reader_hook";
+import {usePos} from "@point_of_sale/app/store/pos_hook";
 
 patch(EditListPopup.prototype, {
     setup() {
         super.setup(...arguments);
+        this.pos = usePos();
         useBarcodeReader(
             {
                 lot: this._lotScanned,
             },
             true
         );
+        onMounted(() => {
+            const code = this.pos.bindLotPopup(this.props.array, this);
+            if (code) {
+                this._lotScanned(code);
+            }
+        });
     },
 
     _lotScanned(code) {
