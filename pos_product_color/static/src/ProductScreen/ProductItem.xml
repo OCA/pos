@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+
+    <t
+        t-name="ProductItem"
+        t-inherit="point_of_sale.ProductItem"
+        t-inherit-mode="extension"
+        owl="1"
+    >
+        <xpath expr="//article" position="attributes">
+            <attribute
+                name="t-attf-style"
+            >background-color:{{props.product.pos_background_color}}</attribute>
+        </xpath>
+    </t>
+
+</templates>
