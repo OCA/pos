@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Copyright 2026 Domatix <gerard@domatix.cloud>
+  License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+-->
+<odoo>
+    <record id="view_partner_form_pos_ui_birthdate" model="ir.ui.view">
+        <field name="name">res.partner.pos.form.birthdate</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="point_of_sale.view_partner_form_pos_ui" />
+        <field name="arch" type="xml">
+            <field name="barcode" position="after">
+                <field name="birthdate_date" />
+            </field>
+        </field>
+    </record>
+</odoo>

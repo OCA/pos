@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+    <t t-inherit="point_of_sale.PartnerLine" t-inherit-mode="extension">
+        <xpath expr="//tr/td[hasclass('partner-line-email')]" position="before">
+            <td class="partner-line-birthdate" t-if="!this.ui.isSmall">
+                <span
+                    t-if="this.props.partner.birthdate_date"
+                    t-out="this.formatedBirthdate"
+                />
+            </td>
+        </xpath>
+        <xpath expr="//div[hasclass('partner-line-email')][1]" position="inside">
+            <div
+                t-if="this.ui.isSmall and this.props.partner.birthdate_date"
+                class="mb-1"
+            >
+                <i class="oi oi-fw me-2" data-icon="cake" />
+                <t t-out="this.formatedBirthdate" />
+            </div>
+        </xpath>
+    </t>
+</templates>
