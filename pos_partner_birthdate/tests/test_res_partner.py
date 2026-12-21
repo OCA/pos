@@ -17,3 +17,10 @@ class TestResPartnerPOSBirthdate(TransactionCase):
         fields = self.partner._load_pos_data_fields(self.config.id)
         self.assertIn("birthdate_date", fields)
         self.assertEqual(fields.count("birthdate_date"), 1)
+
+    def test_pos_partner_form_includes_birthdate(self):
+        view = self.env["res.partner"].get_view(
+            view_id=self.env.ref("point_of_sale.view_partner_form_pos_ui").id,
+            view_type="form",
+        )
+        self.assertIn('name="birthdate_date"', view["arch"])
