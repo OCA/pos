@@ -62,11 +62,11 @@ class PosOrder(models.Model):
                 coupon.program_id not in report_per_program
                 or not report_per_program[coupon.program_id]
             ):
-                report_per_program[
-                    coupon.program_id
-                ] = coupon.program_id.communication_plan_ids.filtered(
-                    lambda c, trig=trigger: c.trigger == trig
-                ).pos_report_print_id
+                report_per_program[coupon.program_id] = (
+                    coupon.program_id.communication_plan_ids.filtered(
+                        lambda c, trig=trigger: c.trigger == trig
+                    ).pos_report_print_id
+                )
             for report in report_per_program[coupon.program_id]:
                 coupon_per_report[report.id].append(coupon.id)
         return {"coupon_report": coupon_per_report}

@@ -38,7 +38,7 @@ class TestUi(TestPointOfSaleHttpCommon):
     def create_programs(self, details):
         LoyaltyProgram = self.env["loyalty.program"]
         programs = {}  # map: name -> program
-        for (name, program_type) in details:
+        for name, program_type in details:
             program_id = LoyaltyProgram.create_from_template(program_type)["res_id"]
             program = LoyaltyProgram.browse(program_id)
             program.write({"name": name})
