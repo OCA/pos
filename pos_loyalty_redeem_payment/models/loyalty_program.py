@@ -9,8 +9,8 @@ class LoyaltyProgram(models.Model):
         "Redemption Method",
         required=True,
         default="discount",
-        help=""
-        "Payment Method: The Voucher/Gift Card is used as a payment method in PoS orders.\n"
+        help="Payment Method: The Voucher/Gift Card is used as a payment method "
+        "in PoS orders.\n"
         "Discount: The Voucher/Gift Card is used as a discount.",
     )
     pos_payment_method_ids = fields.One2many(

@@ -6,10 +6,7 @@
         <field name="inherit_id" ref="loyalty.loyalty_program_view_form" />
         <field name="arch" type="xml">
             <xpath expr="//field[@name='mail_template_id']" position="after">
-                <field
-                    name="redeem_method"
-                    attrs="{'invisible': [('program_type', '!=', 'gift_card')]}"
-                />
+                <field name="redeem_method" invisible="program_type != 'gift_card'" />
             </xpath>
             <xpath
                 expr="//form/sheet/group/group[last()]/field[@name='portal_point_name']"
@@ -18,7 +15,8 @@
                 <field
                     name="pos_payment_method_ids"
                     widget="many2many_tags"
-                    attrs="{'invisible': ['|', ('program_type', '!=', 'gift_card'), ('redeem_method', '=', 'discount')], 'required': [('redeem_method', '=', 'payment_method')]}"
+                    invisible="program_type != 'gift_card' or redeem_method == 'discount'"
+                    required="redeem_method == 'payment_method'"
                 />
             </xpath>
         </field>

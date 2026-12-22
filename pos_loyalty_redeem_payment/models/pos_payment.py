@@ -10,8 +10,3 @@ class PosPayment(models.Model):
         ondelete="restrict",
         help="The coupon used as payment method.",
     )
-
-    def _export_for_ui(self, payment):
-        result = super()._export_for_ui(payment)
-        result["code"] = payment.coupon_id.code
-        return result

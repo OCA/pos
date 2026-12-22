@@ -6,57 +6,66 @@ from odoo import api, models
 class PosOrder(models.Model):
     _inherit = "pos.order"
 
-    @api.model
-    def _payment_fields(self, order, ui_paymentline):
-        fields = super()._payment_fields(order, ui_paymentline)
-        if not ui_paymentline.get("coupon_data"):
-            return fields
-        coupon_id = ui_paymentline.get("coupon_data").get("coupon", {}).get("coupon_id")
-        fields.update({"coupon_id": coupon_id})
-        return fields
-
-    def apply_redeem_amount(self, coupons_data):
-        for coupon_id, amount in coupons_data.items():
-            card = self.env["loyalty.card"].browse(coupon_id)
-            if card:
-                card.points -= amount
-
-    def retrieve_coupon_data(self, order):
-        payments = [
-            payment[2] for payment in order.get("data", {}).get("statement_ids", {})
-        ]
-        coupons_data = {
-            e.get("coupon").get("coupon_id"): e.get("amount")
-            for e in list(map(lambda x: x.get("coupon_data"), payments))
-            if e
-        }
-        return coupons_data
-
-    @api.model
-    def _process_order(self, order, draft, existing_order):
-        order_id = super()._process_order(order, draft, existing_order)
-        order_db = self.browse(order_id)
-
-        is_loyalty = order_db.payment_ids.filtered(
-            lambda x: x.payment_method_id.used_for_loyalty_program
-        )
-        if order and order_db.amount_total > 0 and is_loyalty:
-            data = self.retrieve_coupon_data(order)
-            self.apply_redeem_amount(data)
+    def _process_saved_order(self, draft):
+        order_id = super()._process_saved_order(draft)
+        # Draft orders can be synced several times from the PoS: only redeem
+        # the gift cards once the order is paid.
+        if not draft and self.state in ("paid", "done", "invoiced"):
+            self._apply_redeem_amount()
         return order_id
+
+    def _apply_redeem_amount(self):
+        """Subtract the amounts paid with gift cards from their points.
+
+        A loyalty history line is created for each payment. It is linked to
+        the pos.payment and not to the pos.order: pos_loyalty skips the coupon
+        data of a program that already has a history line on the order (see
+        ``_remove_duplicate_coupon_data``), which would prevent a gift card of
+        the same program sold in this order from being created. The history
+        line also ensures that a payment is never redeemed twice.
+        """
+        self.ensure_one()
+        payments = self.payment_ids.filtered(
+            lambda p: p.coupon_id and p.currency_id.compare_amounts(p.amount, 0) > 0
+        )
+        if not payments:
+            return
+        History = self.env["loyalty.history"]
+        redeemed_payment_ids = set(
+            History.search(
+                [
+                    ("order_model", "=", payments._name),
+                    ("order_id", "in", payments.ids),
+                ]
+            ).mapped("order_id")
+        )
+        history_vals_list = []
+        for payment in payments:
+            if payment.id in redeemed_payment_ids:
+                continue
+            payment.coupon_id.points -= payment.amount
+            history_vals_list.append(
+                {
+                    "card_id": payment.coupon_id.id,
+                    "order_model": payment._name,
+                    "order_id": payment.id,
+                    "description": self.env._("Onsite %s", self.display_name),
+                    "used": payment.amount,
+                    "issued": 0.0,
+                }
+            )
+        History.create(history_vals_list)
 
     @api.model
     def get_loy_card_reports_from_order(self, order_ids):
-        coupons = (
-            self.env["pos.order"].browse(order_ids).mapped("payment_ids.coupon_id")
-        )
+        coupons = self.browse(order_ids).payment_ids.coupon_id
         if not coupons:
             return False
         report_per_program = {}
         coupon_per_report = defaultdict(list)
         for coupon in coupons:
             trigger = "create"
-            if coupon.points == 0:
+            if coupon.currency_id.is_zero(coupon.points):
                 trigger = "points_reach"
             if (
                 coupon.program_id not in report_per_program

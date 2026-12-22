@@ -414,19 +414,21 @@ checked:</p>
 payment method a popup requests loyalty card code:</p>
 <img alt="config" src="https://raw.githubusercontent.com/OCA/pos/18.0/pos_loyalty_redeem_payment/static/img/usage_1_code_popup.png" />
 <p>After entering card code, a new popup asks user to introduce amount to
-redeem:</p>
+redeem, up to the card balance and the order due amount:</p>
 <img alt="config" src="https://raw.githubusercontent.com/OCA/pos/18.0/pos_loyalty_redeem_payment/static/img/usage_2_amount_popup.png" />
-<p>A new payment line is added with selected amount:</p>
+<p>A new payment line is added with selected amount. Its amount cannot be
+edited: remove the line to change it.</p>
 <img alt="config" src="https://raw.githubusercontent.com/OCA/pos/18.0/pos_loyalty_redeem_payment/static/img/usage_3_payment_line.png" />
-<p>After order is completed, loyalty card report is downloaded with updated
-points.</p>
+<p>After order is completed, the card points are decreased, a line is added
+to the card history and the loyalty card report is downloaded with
+updated points.</p>
 </div>
 <div class="section" id="known-issues-roadmap">
 <h2><a class="toc-backref" href="#toc-entry-3">Known issues / Roadmap</a></h2>
 <ul class="simple">
-<li>Make popup used for redeeming compatible with Mozilla Firefox.
-Currently CSS rules are not applied correctly to it with this
-navigator</li>
+<li>Refunding an order paid with a gift card does not credit the card
+back: the refund is registered as a standard payment line.</li>
+<li>A payment method can only be linked to one gift card program.</li>
 </ul>
 </div>
 <div class="section" id="bug-tracker">
@@ -448,9 +450,10 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 <div class="section" id="contributors">
 <h3><a class="toc-backref" href="#toc-entry-7">Contributors</a></h3>
 <ul class="simple">
-<li>Juan Carlos Bonilla &lt;<a class="reference external" href="mailto:juancarlos.bonilla&#64;factorlibre.com">juancarlos.bonilla&#64;factorlibre.com</a>&gt;</li>
-<li>Pablo De Andrés &lt;<a class="reference external" href="mailto:pablo.deandres&#64;factorlibre.com">pablo.deandres&#64;factorlibre.com</a>&gt;</li>
-<li>Daniel Duque &lt;<a class="reference external" href="mailto:daniel.duque&#64;factorlibre.com">daniel.duque&#64;factorlibre.com</a>&gt;</li>
+<li>Juan Carlos Bonilla <a class="reference external" href="mailto:juancarlos.bonilla&#64;factorlibre.com">juancarlos.bonilla&#64;factorlibre.com</a></li>
+<li>Pablo De Andrés <a class="reference external" href="mailto:pablo.deandres&#64;factorlibre.com">pablo.deandres&#64;factorlibre.com</a></li>
+<li>Daniel Duque <a class="reference external" href="mailto:daniel.duque&#64;factorlibre.com">daniel.duque&#64;factorlibre.com</a></li>
+<li>Houssine Bakkali <a class="reference external" href="mailto:houssine.bakkali&#64;inoia.be">houssine.bakkali&#64;inoia.be</a></li>
 </ul>
 </div>
 <div class="section" id="maintainers">

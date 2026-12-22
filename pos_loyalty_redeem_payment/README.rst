@@ -75,25 +75,27 @@ payment method a popup requests loyalty card code:
    :alt: config
 
 After entering card code, a new popup asks user to introduce amount to
-redeem:
+redeem, up to the card balance and the order due amount:
 
 .. image:: https://raw.githubusercontent.com/OCA/pos/18.0/pos_loyalty_redeem_payment/static/img/usage_2_amount_popup.png
    :alt: config
 
-A new payment line is added with selected amount:
+A new payment line is added with selected amount. Its amount cannot be
+edited: remove the line to change it.
 
 .. image:: https://raw.githubusercontent.com/OCA/pos/18.0/pos_loyalty_redeem_payment/static/img/usage_3_payment_line.png
    :alt: config
 
-After order is completed, loyalty card report is downloaded with updated
-points.
+After order is completed, the card points are decreased, a line is added
+to the card history and the loyalty card report is downloaded with
+updated points.
 
 Known issues / Roadmap
 ======================
 
--  Make popup used for redeeming compatible with Mozilla Firefox.
-   Currently CSS rules are not applied correctly to it with this
-   navigator
+-  Refunding an order paid with a gift card does not credit the card
+   back: the refund is registered as a standard payment line.
+-  A payment method can only be linked to one gift card program.
 
 Bug Tracker
 ===========
@@ -116,9 +118,10 @@ Authors
 Contributors
 ------------
 
--  Juan Carlos Bonilla <juancarlos.bonilla@factorlibre.com>
--  Pablo De Andrés <pablo.deandres@factorlibre.com>
--  Daniel Duque <daniel.duque@factorlibre.com>
+-  Juan Carlos Bonilla juancarlos.bonilla@factorlibre.com
+-  Pablo De Andrés pablo.deandres@factorlibre.com
+-  Daniel Duque daniel.duque@factorlibre.com
+-  Houssine Bakkali houssine.bakkali@inoia.be
 
 Maintainers
 -----------

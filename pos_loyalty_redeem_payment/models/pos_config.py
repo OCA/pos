@@ -1,4 +1,4 @@
-from odoo import _, models
+from odoo import models
 
 
 class PosConfig(models.Model):
@@ -21,8 +21,8 @@ class PosConfig(models.Model):
             )
         return ret
 
-    def use_coupon_code(self, code, *args):
-        ret = super().use_coupon_code(code, *args)
+    def use_coupon_code(self, code, creation_date, partner_id, pricelist_id):
+        ret = super().use_coupon_code(code, creation_date, partner_id, pricelist_id)
         if self.env.context.get("payment_method_id"):
             return ret
         program_id = ret.get("payload", {}).get("program_id")
@@ -36,7 +36,7 @@ class PosConfig(models.Model):
             return {
                 "successful": False,
                 "payload": {
-                    "error_message": _(
+                    "error_message": self.env._(
                         "This coupon has to be redeemed from payment mode (%s).", code
                     ),
                 },
