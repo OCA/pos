@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_partner_form_pos_ui" model="ir.ui.view">
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="point_of_sale.view_partner_form_pos_ui" />
+        <field name="arch" type="xml">
+            <xpath expr="//label[@for='name']" position="attributes">
+                <attribute name="invisible">not is_company</attribute>
+            </xpath>
+            <xpath expr="//h1/field[@name='name']" position="attributes">
+                <attribute name="invisible">not is_company</attribute>
+                <attribute name="readonly">not is_company</attribute>
+                <attribute name="required">type == 'contact' and is_company</attribute>
+            </xpath>
+            <xpath expr="//h1" position="after">
+                <group invisible="is_company">
+                    <field
+                        name="lastname"
+                        invisible="not form_has_lastname_first"
+                        required="form_has_lastname_first and lastname_required"
+                    />
+                    <field name="firstname" required="firstname_required" />
+                    <field
+                        name="lastname"
+                        invisible="form_has_lastname_first"
+                        required="not form_has_lastname_first and lastname_required"
+                    />
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

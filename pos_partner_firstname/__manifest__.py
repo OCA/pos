@@ -5,7 +5,7 @@
 {
     "name": "POS Partner Firstname",
     "summary": "POS Support of partner firstname",
-    "version": "17.0.1.0.1",
+    "version": "20.0.1.0.0",
     "development_status": "Beta",
     "category": "Point Of Sale",
     "website": "https://github.com/OCA/pos",
@@ -19,11 +19,7 @@
         "point_of_sale",
         "partner_firstname",
     ],
-    "assets": {
-        "point_of_sale._assets_pos": [
-            "pos_partner_firstname/static/src/app/PartnerDetailsEdit.esm.js",
-            "pos_partner_firstname/static/src/app/PartnerDetailsEdit.xml",
-            "pos_partner_firstname/static/src/app/PartnerDetailsEdit.scss",
-        ],
-    },
+    "data": [
+        "views/res_partner_view.xml",
+    ],
 }

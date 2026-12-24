@@ -1,3 +1,7 @@
+.. image:: https://odoo-community.org/readme-banner-image
+   :target: https://odoo-community.org/get-involved?utm_source=readme
+   :alt: Odoo Community Association
+
 =====================
 POS Partner Firstname
 =====================
@@ -13,52 +17,33 @@ POS Partner Firstname
 .. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
-.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fpos-lightgray.png?logo=github
-    :target: https://github.com/OCA/pos/tree/17.0/pos_partner_firstname
+    :target: https://github.com/OCA/pos/tree/20.0/pos_partner_firstname
     :alt: OCA/pos
 .. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png
-    :target: https://translation.odoo-community.org/projects/pos-17-0/pos-17-0-pos_partner_firstname
+    :target: https://translation.odoo-community.org/projects/pos-20-0/pos-20-0-pos_partner_firstname
     :alt: Translate me on Weblate
 .. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png
-    :target: https://runboat.odoo-community.org/builds?repo=OCA/pos&target_branch=17.0
+    :target: https://runboat.odoo-community.org/builds?repo=OCA/pos&target_branch=20.0
     :alt: Try me on Runboat
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
-The module adds the support of the fields of the partner_firstname
-module within the point of sale interface, allowing to view and edit
-them in the given customer view.
+This module adds the first name and last name fields of the
+``partner_firstname`` module to the customer form of the point of sale,
+so that they can be viewed and edited from there.
+
+Odoo computes whether a customer is a company, by default from its Tax
+ID. A company without a Tax ID is therefore handled as an individual,
+and its name has to be entered in the last name field.
 
 **Table of contents**
 
 .. contents::
    :local:
-
-Known issues / Roadmap
-======================
-
-Some features we would need to cover in the future:
-
--  When the field ``name`` is set to be readonly the module must prevent
-   the field to have red border and the possibility to have the cursor,
-   and change the background color of the name field could be user
-   friendly.
--  In back office, the name *OR* the surname is mandatory. In front
-   office, the name *AND* the surname is mandatory. Should be great to
-   have a similar behaviour.
--  In back office, default is "company". In front office, default is
-   "individual". The behaviour should however depend by *B2B* or *B2C*
-   setting in order to set the right default.
--  In individual mode, in back office, it is possible to select the
-   parent company. In individual mode, in front office, it is not
-   possible. However we would also have to say that odoo doesn't permit
-   the parent company selection.
-
-The ticket referencing the above information can be read at
-https://github.com/OCA/pos/pull/775
 
 Bug Tracker
 ===========
@@ -66,7 +51,7 @@ Bug Tracker
 Bugs are tracked on `GitHub Issues <https://github.com/OCA/pos/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/OCA/pos/issues/new?body=module:%20pos_partner_firstname%0Aversion:%2017.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/OCA/pos/issues/new?body=module:%20pos_partner_firstname%0Aversion:%2020.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -81,10 +66,11 @@ Authors
 Contributors
 ------------
 
--  Roberto Fichera <roberto.fichera@levelprime.com>
--  Lorenzo Battistini (https://takobi.online)
--  Dhara Solanki <dhara.solanki@initos.com>
--  Enric Tobella (https://www.dixmit.com)
+- Roberto Fichera <roberto.fichera@levelprime.com>
+- Lorenzo Battistini (https://takobi.online)
+- Dhara Solanki <dhara.solanki@initos.com>
+- Enric Tobella (https://www.dixmit.com)
+- Frederic Grall <grall.f@hotmail.fr>
 
 Maintainers
 -----------
@@ -107,6 +93,6 @@ Current `maintainer <https://odoo-community.org/page/maintainer-role>`__:
 
 |maintainer-robyf70| 
 
-This module is part of the `OCA/pos <https://github.com/OCA/pos/tree/17.0/pos_partner_firstname>`_ project on GitHub.
+This module is part of the `OCA/pos <https://github.com/OCA/pos/tree/20.0/pos_partner_firstname>`_ project on GitHub.
 
 You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.
