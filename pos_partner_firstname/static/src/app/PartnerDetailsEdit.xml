@@ -27,7 +27,7 @@
                     />
                 </div>
             -->
-            <div class="partner-detail col" t-if="!changes.is_company">
+            <div t-if="!changes.is_company" class="partner-detail col">
                 <label class="form-label label" for="is_company">Lastname</label>
                 <input
                     class="detail form-control"
@@ -37,9 +37,9 @@
                     placeholder="Lastname"
                 />
             </div>
-            <div class="partner-detail col" t-if="!changes.is_company">
+            <div t-if="!changes.is_company" class="partner-detail col">
                 <label class="form-label label" for="is_company">Firstname</label>
-                    <input
+                <input
                     class="detail form-control"
                     name="firstname"
                     t-model="changes.firstname"
