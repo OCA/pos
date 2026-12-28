@@ -1,4 +1,6 @@
-from odoo.tests import TransactionCase
+from odoo.tests import TransactionCase, new_test_user, tagged
+
+from odoo.addons.point_of_sale.tests.test_frontend import TestPointOfSaleHttpCommon
 
 
 class TestUserRestriction(TransactionCase):
@@ -114,3 +116,29 @@ class TestUserRestriction(TransactionCase):
         )
         result = users_model._load_pos_data(data)
         self.assertTrue(result["data"][0]["hasGroupPayment"])
+
+
+@tagged("post_install", "-at_install")
+class TestDeleteOrderButton(TestPointOfSaleHttpCommon):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        pos_user_group = cls.env.ref("point_of_sale.group_pos_user")
+        delete_order_group = cls.env.ref("pos_access_right.group_delete_order")
+        # Remove the demo implication so the new user lacks Delete Order.
+        if delete_order_group in pos_user_group.implied_ids:
+            pos_user_group.write({"implied_ids": [(3, delete_order_group.id)]})
+        cls.pos_no_delete = new_test_user(
+            cls.env,
+            login="pos_no_delete",
+            name="POS No Delete",
+            groups="base.group_user,point_of_sale.group_pos_user",
+        )
+
+    def test_delete_order_bin_hidden_without_right(self):
+        self.main_pos_config.with_user(self.pos_no_delete).open_ui()
+        self.start_tour(
+            "/pos/ui?config_id=%d" % self.main_pos_config.id,
+            "PosAccessRightDeleteOrderHidden",
+            login="pos_no_delete",
+        )

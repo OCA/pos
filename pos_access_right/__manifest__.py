@@ -20,7 +20,10 @@
             "pos_access_right/static/src/css/*.css",
             "pos_access_right/static/src/js/*.esm.js",
             "pos_access_right/static/src/xml/*.xml",
-        ]
+        ],
+        "web.assets_tests": [
+            "pos_access_right/static/tests/tours/**/*",
+        ],
     },
     "installable": True,
 }
