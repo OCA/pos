@@ -13,7 +13,10 @@
     "assets": {
         "point_of_sale._assets_pos": [
             "pos_hr_access_right/static/src/js/*.esm.js",
-        ]
+        ],
+        "web.assets_tests": [
+            "pos_hr_access_right/static/tests/tours/**/*",
+        ],
     },
     "maintainers": ["adasatorres"],
     "installable": True,

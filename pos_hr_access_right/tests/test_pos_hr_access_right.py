@@ -5,6 +5,8 @@ from odoo import Command
 from odoo.tests import new_test_user, tagged
 from odoo.tests.common import HttpCase
 
+from odoo.addons.point_of_sale.tests.test_frontend import TestPointOfSaleHttpCommon
+
 
 @tagged("post_install", "-at_install")
 class TestPosHRAccessRight(HttpCase):
@@ -136,4 +138,41 @@ class TestPosHRAccessRight(HttpCase):
         )
         self.assertEqual(
             emp4["hasGroupDeleteOrder"], config.group_delete_order_id in groups
+        )
+
+
+@tagged("post_install", "-at_install")
+class TestDeleteOrderButton(TestPointOfSaleHttpCommon):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        delete_order_group = cls.env.ref("pos_access_right.group_delete_order")
+        cls.pos_user.write({"groups_id": [Command.link(delete_order_group.id)]})
+        cashier_user = new_test_user(
+            cls.env,
+            login="cashier_no_delete",
+            name="Cashier No Delete",
+            groups="base.group_user",
+        )
+        cls.emp_no_delete = cls.env["hr.employee"].create(
+            {
+                "name": "Cashier No Delete",
+                "company_id": cls.env.company.id,
+                "user_id": cashier_user.id,
+            }
+        )
+        cls.main_pos_config.write(
+            {
+                "module_pos_hr": True,
+                "basic_employee_ids": [Command.set([cls.emp_no_delete.id])],
+                "advanced_employee_ids": [Command.set([])],
+            }
+        )
+
+    def test_bin_hidden_for_cashier_without_right(self):
+        self.main_pos_config.with_user(self.pos_user).open_ui()
+        self.start_tour(
+            "/pos/ui?config_id=%d" % self.main_pos_config.id,
+            "PosHRAccessRightCashierHidden",
+            login="pos_user",
         )
