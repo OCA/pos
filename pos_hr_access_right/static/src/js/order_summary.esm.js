@@ -10,8 +10,7 @@ patch(OrderSummary.prototype, {
     /*
      * Mirror the keyboard-input restrictions of pos_access_right, but read the
      * rights from the cashier (employee) when module_pos_hr is enabled, as the
-     * other patches of this module do. Delete-order-line stays user based, as
-     * in 16.0, so it is left to the base module.
+     * other patches of this module do, delete-order-line included.
      */
     _setValue(val) {
         if (!this.pos.config.module_pos_hr) {
@@ -20,6 +19,14 @@ patch(OrderSummary.prototype, {
         const cashier = this.pos.get_cashier()?.raw;
         if (cashier) {
             const {numpadMode} = this.pos;
+            if (
+                numpadMode === "quantity" &&
+                val === "remove" &&
+                !cashier.hasGroupDeleteOrderLine
+            ) {
+                this.numberBuffer.reset();
+                return;
+            }
             if (parseFloat(val) < 0 && !cashier.hasGroupNegativeQty) {
                 this.numberBuffer.reset();
                 return;

@@ -1,7 +1,9 @@
 import * as Chrome from "@point_of_sale/../tests/tours/utils/chrome_util";
 import * as Dialog from "@point_of_sale/../tests/tours/utils/dialog_util";
+import * as Order from "@point_of_sale/../tests/tours/utils/generic_components/order_widget_util";
 import * as PosHr from "@pos_hr/../tests/tours/utils/pos_hr_helpers";
 import * as ProductScreen from "@point_of_sale/../tests/tours/utils/product_screen_util";
+import * as SelectionPopup from "@point_of_sale/../tests/tours/utils/selection_popup_util";
 import {negate} from "@point_of_sale/../tests/tours/utils/common";
 import {registry} from "@web/core/registry";
 
@@ -21,6 +23,41 @@ registry.category("web_tour.tours").add("PosHRAccessRightCashierHidden", {
                 content: "delete-order bin is hidden without the Delete Order right",
                 trigger: negate(".ticket-screen .delete-button"),
             },
+            Chrome.endTour(),
+        ].flat(),
+});
+
+registry.category("web_tour.tours").add("PosHRAccessRightDeleteLineCashier", {
+    steps: () =>
+        [
+            Chrome.startPoS(),
+            PosHr.clickLoginButton(),
+            SelectionPopup.has("Cashier No Delete", {run: "click"}),
+            Dialog.confirm("Open Register"),
+            ProductScreen.clickDisplayedProduct("Desk Organizer"),
+            {
+                content: "backspace is disabled without the Delete Order Line right",
+                trigger: 'div.numpad button[value="⌫"]:disabled',
+            },
+            {
+                content: "the backspace key does not delete the line either",
+                trigger: "body",
+                run: () => {
+                    window.dispatchEvent(
+                        new KeyboardEvent("keyup", {key: "Backspace"})
+                    );
+                    window.dispatchEvent(
+                        new KeyboardEvent("keyup", {key: "Backspace"})
+                    );
+                },
+            },
+            ...Order.hasLine({productName: "Desk Organizer"}),
+            PosHr.clickCashierName(),
+            SelectionPopup.has("Cashier With Delete Line", {run: "click"}),
+            PosHr.cashierNameIs("Cashier With Delete Line"),
+            ProductScreen.clickNumpad("⌫"),
+            ProductScreen.clickNumpad("⌫"),
+            ...Order.doesNotHaveLine(),
             Chrome.endTour(),
         ].flat(),
 });

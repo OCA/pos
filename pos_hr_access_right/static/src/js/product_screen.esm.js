@@ -13,7 +13,7 @@ patch(ProductScreen.prototype, {
      * module_pos_hr is enabled, the rights are read from the cashier (employee)
      * instead of the logged-in user. The numpad is now driven by a list of
      * buttons, so we disable the relevant ones here. Backspace (delete order
-     * line) is intentionally left to the base module (user based), as in 16.0.
+     * line) is checked against the active cashier as well.
      */
     getNumpadButtons() {
         const buttons = super.getNumpadButtons();
@@ -38,6 +38,12 @@ patch(ProductScreen.prototype, {
                 return {
                     ...button,
                     disabled: button.disabled || !cashier?.hasGroupNegativeQty,
+                };
+            }
+            if (button.value === "Backspace") {
+                return {
+                    ...button,
+                    disabled: button.disabled || !cashier?.hasGroupDeleteOrderLine,
                 };
             }
             return button;

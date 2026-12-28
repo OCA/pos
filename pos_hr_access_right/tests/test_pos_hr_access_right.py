@@ -176,3 +176,29 @@ class TestDeleteOrderButton(TestPointOfSaleHttpCommon):
             "PosHRAccessRightCashierHidden",
             login="pos_user",
         )
+
+    def test_delete_line_follows_active_cashier(self):
+        delete_line_group = self.env.ref("pos_access_right.group_delete_order_line")
+        self.pos_user.write({"groups_id": [Command.link(delete_line_group.id)]})
+        cashier_with_line = new_test_user(
+            self.env,
+            login="cashier_delete_line",
+            name="Cashier With Delete Line",
+            groups="base.group_user,pos_access_right.group_delete_order_line",
+        )
+        emp_with_line = self.env["hr.employee"].create(
+            {
+                "name": "Cashier With Delete Line",
+                "company_id": self.env.company.id,
+                "user_id": cashier_with_line.id,
+            }
+        )
+        self.main_pos_config.write(
+            {"basic_employee_ids": [Command.link(emp_with_line.id)]}
+        )
+        self.main_pos_config.with_user(self.pos_user).open_ui()
+        self.start_tour(
+            "/pos/ui?config_id=%d" % self.main_pos_config.id,
+            "PosHRAccessRightDeleteLineCashier",
+            login="pos_user",
+        )
