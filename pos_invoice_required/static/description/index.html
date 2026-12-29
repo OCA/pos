@@ -375,28 +375,33 @@ ul.auto-toc {
 !! source digest: sha256:205270778816de298ba36160209891ad56fa650f79d428975e10a243f7453ac3
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
 <p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/license-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/pos/tree/19.0/pos_invoice_required"><img alt="OCA/pos" src="https://img.shields.io/badge/github-OCA%2Fpos-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/pos-19-0/pos-19-0-pos_invoice_required"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/pos&amp;target_branch=19.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
-<p>This module was written to extend the functionality of odoo pos and
-allows you to require a invoice for each pos order. In the pos session
-configuration, you can choose to require the invoice for pos orders.</p>
-<p>If the invoice is not selected, the pos ui will display an error
-message. In the backend the invoice is required when needed.</p>
-<p>Two new options are available:</p>
+<p>This module extends the Point of Sale and lets you choose, for each
+point of sale, if its orders are invoiced:</p>
 <ul class="simple">
-<li>No Invoice ‘No Invoice is admitted for the pos order’;</li>
-<li>Optional ‘Optional Invoice when closing the pos order’;</li>
-<li>Required ‘Invoice is required when closing the pos order’;</li>
+<li>‘No Invoice’: orders cannot be invoiced from the payment screen;</li>
+<li>‘Optional’: the cashier chooses, as in standard Odoo;</li>
+<li>‘Required’: all orders are invoiced;</li>
 </ul>
-<div class="section" id="no-invoice-is-admitted-for-the-pos-order">
-<h2>‘No Invoice is admitted for the pos order’</h2>
-<p>In the frontend PoS, The invoice is not permitted for the current PoS.</p>
+<p>If the invoice option of an order does not match the setting, the pos ui
+displays an error message and the order is not validated.</p>
+<div class="section" id="no-invoice-option">
+<h2>‘No Invoice’ Option</h2>
+<ul class="simple">
+<li>The invoice option stays off when a company is selected as customer;</li>
+<li>An order with the invoice option on cannot be validated;</li>
+<li>The refund of an invoiced order is still invoiced, because the invoice
+needs its credit note;</li>
+</ul>
 </div>
-<div class="section" id="optional-invoice-when-closing-the-pos-order">
-<h2>‘Optional Invoice when closing the pos order’</h2>
-<p>In the frontend PoS, The invoice is optional for the current PoS.</p>
-</div>
-<div class="section" id="invoice-is-required-when-closing-the-pos-order">
-<h2>‘Invoice is required when closing the pos order’</h2>
-<p>In the frontend PoS, The invoice is mandatory for the current PoS.</p>
+<div class="section" id="required-option">
+<h2>‘Required’ Option</h2>
+<ul class="simple">
+<li>New orders have the invoice option on and it cannot be switched off;</li>
+<li>As for any invoiced order, a customer is needed to validate the order;</li>
+<li>Refunds are always invoiced, including those of orders that were not;</li>
+<li>An order opened before the setting was changed asks to switch the
+invoice option on before it is validated;</li>
+</ul>
 <p><strong>Table of contents</strong></p>
 <div class="contents local topic" id="contents">
 <ul class="simple">
@@ -409,16 +414,18 @@ message. In the backend the invoice is required when needed.</p>
 <h3><a class="toc-backref" href="#toc-entry-1">Configuration</a></h3>
 <p>To configure this module, you need to:</p>
 <ul class="simple">
-<li>go to point of sale -&gt; configuration -&gt; point of sales</li>
-<li>select the point of sales you want configure</li>
-<li>search for the “Require Invoice” and choose between the following
-values:<ul>
-<li>‘No Invoice’; (this option has no effect on this PoS config)</li>
-<li>‘Optional’;</li>
-<li>‘Required’;</li>
+<li>go to Point of Sale -&gt; Configuration -&gt; Settings</li>
+<li>select the point of sale you want to configure</li>
+<li>search for “Require Invoice” in the “Accounting” section and choose
+between the following values:<ul>
+<li>‘No Invoice’;</li>
+<li>‘Optional’; (this module has no effect on this PoS config)</li>
+<li>‘Required’; (the invoice journal must be set)</li>
 </ul>
 </li>
 </ul>
+<p>A point of sale that is already open applies the new value after its
+page is reloaded.</p>
 </div>
 <div class="section" id="bug-tracker">
 <h3><a class="toc-backref" href="#toc-entry-2">Bug Tracker</a></h3>
@@ -441,7 +448,7 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 <div class="section" id="contributors">
 <h2>Contributors</h2>
 <ul class="simple">
-<li>Roberto Fichera &lt;<a class="reference external" href="mailto:roberto.fichera&#64;levelprime.com">roberto.fichera&#64;levelprime.com</a>&gt;</li>
+<li>Roberto Fichera</li>
 </ul>
 </div>
 <div class="section" id="maintainers">

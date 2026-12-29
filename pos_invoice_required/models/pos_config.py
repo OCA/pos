@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
 from odoo import api, fields, models
+from odoo.exceptions import ValidationError
 
 
 class PosConfig(models.Model):
@@ -9,12 +10,17 @@ class PosConfig(models.Model):
 
     require_invoice = fields.Selection(
         [("no", "No Invoice"), ("optional", "Optional"), ("required", "Required")],
-        string="Require Invoice",
         default="optional",
     )
 
-    @api.onchange("module_account")
-    def _onchange_module_account(self):
-        super()._onchange_module_account()
-        if not self.module_account:
-            self.require_invoice = "no"
+    @api.constrains("require_invoice", "invoice_journal_id")
+    def _check_require_invoice(self):
+        for config in self:
+            if config.require_invoice == "required" and not config.invoice_journal_id:
+                raise ValidationError(
+                    self.env._(
+                        "Set an invoice journal on the point of sale %s "
+                        "to require the invoice.",
+                        config.name,
+                    )
+                )

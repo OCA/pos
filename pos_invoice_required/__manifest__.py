@@ -3,7 +3,7 @@
 
 {
     "name": "Point of Sale Require Invoice",
-    "version": "13.0.1.0.1",
+    "version": "19.0.1.0.0",
     "category": "Point Of Sale",
     "summary": "Point of Sale Require Invoice",
     "author": "Roberto Fichera, Odoo Community Association (OCA)",
@@ -11,6 +11,17 @@
     "website": "https://github.com/OCA/pos",
     "license": "AGPL-3",
     "depends": ["point_of_sale"],
-    "data": ["static/src/xml/templates.xml", "views/pos_config_view.xml"],
+    "data": ["views/res_config_settings_view.xml"],
+    "assets": {
+        "point_of_sale._assets_pos": [
+            "pos_invoice_required/static/src/js/order_payment_validation.esm.js",
+            "pos_invoice_required/static/src/js/payment_screen.esm.js",
+            "pos_invoice_required/static/src/js/pos_order.esm.js",
+            "pos_invoice_required/static/src/js/pos_store.esm.js",
+        ],
+        "web.assets_tests": [
+            "pos_invoice_required/static/tests/tours/**/*",
+        ],
+    },
     "installable": True,
 }

@@ -1,1 +1,1 @@
-- Roberto Fichera \<roberto.fichera@levelprime.com\>
+- Roberto Fichera

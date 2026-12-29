@@ -1,24 +1,24 @@
-This module was written to extend the functionality of odoo pos and
-allows you to require a invoice for each pos order. In the pos session
-configuration, you can choose to require the invoice for pos orders.
+This module extends the Point of Sale and lets you choose, for each point
+of sale, if its orders are invoiced:
 
-If the invoice is not selected, the pos ui will display an error
-message. In the backend the invoice is required when needed.
+- 'No Invoice': orders cannot be invoiced from the payment screen;
+- 'Optional': the cashier chooses, as in standard Odoo;
+- 'Required': all orders are invoiced;
 
-Two new options are available:
+If the invoice option of an order does not match the setting, the pos ui
+displays an error message and the order is not validated.
 
-- No Invoice 'No Invoice is admitted for the pos order';
-- Optional 'Optional Invoice when closing the pos order';
-- Required 'Invoice is required when closing the pos order';
+## 'No Invoice' Option
 
-## 'No Invoice is admitted for the pos order'
+- The invoice option stays off when a company is selected as customer;
+- An order with the invoice option on cannot be validated;
+- The refund of an invoiced order is still invoiced, because the invoice
+  needs its credit note;
 
-In the frontend PoS, The invoice is not permitted for the current PoS.
+## 'Required' Option
 
-## 'Optional Invoice when closing the pos order'
-
-In the frontend PoS, The invoice is optional for the current PoS.
-
-## 'Invoice is required when closing the pos order'
-
-In the frontend PoS, The invoice is mandatory for the current PoS.
+- New orders have the invoice option on and it cannot be switched off;
+- As for any invoiced order, a customer is needed to validate the order;
+- Refunds are always invoiced, including those of orders that were not;
+- An order opened before the setting was changed asks to switch the
+  invoice option on before it is validated;
