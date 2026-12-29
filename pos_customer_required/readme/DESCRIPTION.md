@@ -3,7 +3,8 @@ allows you to require a customer for each pos order. In the pos session
 configuration, you can choose to require the customer for pos orders.
 
 If a customer is not selected, the pos ui will display an error message.
-In the backend the customer field is required when needed.
+In the backend the customer field is required when needed: draft and
+cancelled orders are accepted without customer, paid orders are not.
 
 Two new options are available:
 
@@ -12,11 +13,11 @@ Two new options are available:
 
 ## 'Required before starting the order' Option
 
-In the frontend PoS, the default screen is the screen to select
-customers.
+In the frontend PoS, adding a product to an order without customer opens
+the customer list first.
 
-- Users are not allowed to start selling before having selected a
-  customer;
+- Once a customer is selected, the product is added to the order;
+- If the list is closed without selecting a customer, nothing is added;
 - Users can not 'deselect a customer', only select an other one;
 
 ## 'Required before paying' Option
@@ -25,4 +26,4 @@ In the frontend PoS, the user can start selling, but if the user tries
 to make payment and if a customer is not selected, the pos ui will
 display an error message.
 
-![image](/pos_customer_required/static/description/frontend_pos_error_message.png)
+![image](../static/description/frontend_pos_error_message.png)

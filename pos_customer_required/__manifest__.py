@@ -7,7 +7,7 @@
 
 {
     "name": "Point of Sale Require Customer",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "category": "Point Of Sale",
     "summary": "Point of Sale Require Customer",
     "author": "Apertoso NV, La Louve, NuoBiT, Odoo Community Association (OCA)",
@@ -19,12 +19,16 @@
     "data": [
         "views/pos_config_view.xml",
         "views/pos_order_view.xml",
+        "views/res_config_settings_view.xml",
     ],
     "assets": {
         "point_of_sale._assets_pos": [
-            "pos_customer_required/static/src/js/payment_screen.esm.js",
-            "pos_customer_required/static/src/js/product_screen.esm.js",
-        ]
+            "pos_customer_required/static/src/js/order_payment_validation.esm.js",
+            "pos_customer_required/static/src/js/pos_store.esm.js",
+        ],
+        "web.assets_tests": [
+            "pos_customer_required/static/tests/tours/**/*",
+        ],
     },
     "installable": True,
 }

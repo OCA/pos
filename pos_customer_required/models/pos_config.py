@@ -23,3 +23,7 @@ class PosConfig(models.Model):
         "Customer is mandatory in all cases when the 'Identifier Customer' "
         "option is enabled in the payment method.",
     )
+
+    def _get_forbidden_change_fields(self):
+        # The orders of the open session have been accepted under the current value
+        return super()._get_forbidden_change_fields() + ["require_customer"]

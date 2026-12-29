@@ -9,7 +9,11 @@
         <field name="arch" type="xml">
             <xpath expr="//setting[@id='other_devices']" position="after">
                 <setting id="require_customer" string="Require Customer">
-                    <field name="require_customer" widget="radio" />
+                    <field
+                        name="require_customer"
+                        widget="radio"
+                        readonly="has_active_session"
+                    />
                 </setting>
             </xpath>
         </field>

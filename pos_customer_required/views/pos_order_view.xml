@@ -12,7 +12,9 @@
                 <field name="require_customer" invisible="1" />
             </xpath>
             <xpath expr="//field[@name='partner_id']" position="attributes">
-                <attribute name="required">require_customer != 'no'</attribute>
+                <attribute
+                    name="required"
+                >require_customer != 'no' and state not in ('draft', 'cancel')</attribute>
             </xpath>
         </field>
     </record>

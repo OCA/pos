@@ -37,7 +37,8 @@ allows you to require a customer for each pos order. In the pos session
 configuration, you can choose to require the customer for pos orders.
 
 If a customer is not selected, the pos ui will display an error message.
-In the backend the customer field is required when needed.
+In the backend the customer field is required when needed: draft and
+cancelled orders are accepted without customer, paid orders are not.
 
 Two new options are available:
 
@@ -47,11 +48,11 @@ Two new options are available:
 'Required before starting the order' Option
 -------------------------------------------
 
-In the frontend PoS, the default screen is the screen to select
-customers.
+In the frontend PoS, adding a product to an order without customer opens
+the customer list first.
 
-- Users are not allowed to start selling before having selected a
-  customer;
+- Once a customer is selected, the product is added to the order;
+- If the list is closed without selecting a customer, nothing is added;
 - Users can not 'deselect a customer', only select an other one;
 
 'Required before paying' Option
@@ -63,7 +64,7 @@ display an error message.
 
 |image|
 
-.. |image| image:: https://raw.githubusercontent.com/pos_customer_required/static/description/frontend_pos_error_message.png
+.. |image| image:: https://raw.githubusercontent.com/OCA/pos/19.0/pos_customer_required/static/description/frontend_pos_error_message.png
 
 **Table of contents**
 
@@ -75,24 +76,18 @@ Configuration
 
 To configure this module, you need to:
 
-- go to point of sale -> configuration -> point of sales
+- close the session of the point of sale, if there is one open
 
-- select the point of sales you want configure
+- go to Point of Sale -> Configuration -> Settings
 
-- search for the "Require Customer" and choose between the following
-  values:
+- select the point of sale you want to configure
+
+- search for "Require Customer" in the "PoS Interface" section and
+  choose between the following values:
 
   - 'Optional'; (this module has no effect on this PoS config)
   - 'Required before paying';
   - 'Required before starting the order';
-
-Usage
-=====
-
-|Try me on Runbot|
-
-.. |Try me on Runbot| image:: https://odoo-community.org/website/image/ir.attachment/5784_f2813bd/datas
-   :target: https://runbot.odoo-community.org/runbot/184/9.0
 
 Bug Tracker
 ===========
@@ -127,6 +122,8 @@ Contributors
 - `Trobz <https://www.trobz.com>`__
 
   - Phan Hong Phuc <phucph@trobz.com>
+
+- Roberto Fichera
 
 Maintainers
 -----------

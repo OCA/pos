@@ -6,3 +6,4 @@
 - Kilian Niubo \<kniubo@nuobit.com\>
 - [Trobz](https://www.trobz.com)
   - Phan Hong Phuc \<phucph@trobz.com\>
+- Roberto Fichera

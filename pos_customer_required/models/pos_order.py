@@ -14,10 +14,14 @@ class PosOrder(models.Model):
         related="session_id.require_customer",
     )
 
-    @api.constrains("partner_id", "config_id")
+    @api.constrains("partner_id", "config_id", "state")
     def _check_partner(self):
         for rec in self:
-            if rec.require_customer != "no" and not rec.partner_id:
+            if (
+                rec.require_customer != "no"
+                and not rec.partner_id
+                and rec.state not in ("draft", "cancel")
+            ):
                 raise ValidationError(
                     self.env._("Customer is required for this order and is missing.")
                 )
