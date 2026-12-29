@@ -7,4 +7,6 @@ from odoo import fields, models
 class PosOrder(models.Model):
     _inherit = "pos.order"
 
-    require_invoice = fields.Selection(related="session_id.config_id.require_invoice",)
+    require_invoice = fields.Selection(
+        related="session_id.config_id.require_invoice",
+    )

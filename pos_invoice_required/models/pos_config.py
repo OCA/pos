@@ -15,6 +15,6 @@ class PosConfig(models.Model):
 
     @api.onchange("module_account")
     def _onchange_module_account(self):
-        super(PosConfig, self)._onchange_module_account()
+        super()._onchange_module_account()
         if not self.module_account:
             self.require_invoice = "no"

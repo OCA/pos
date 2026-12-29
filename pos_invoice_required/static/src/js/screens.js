@@ -1,4 +1,4 @@
-odoo.define("pos_invoice_required.screens", function(require) {
+odoo.define("pos_invoice_required.screens", function (require) {
     "use strict";
 
     var screens = require("point_of_sale.screens");
@@ -6,7 +6,7 @@ odoo.define("pos_invoice_required.screens", function(require) {
     var _t = core._t;
 
     screens.PaymentScreenWidget.include({
-        validate_order: function(options) {
+        validate_order: function (options) {
             var order = this.pos.get_order();
             if (
                 this.pos.config.require_invoice === "required" &&
