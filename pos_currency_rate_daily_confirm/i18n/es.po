@@ -1,0 +1,124 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_currency_rate_daily_confirm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 19:57+0000\n"
+"PO-Revision-Date: 2026-12-26 19:57+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: pos_currency_rate_daily_confirm
+#. odoo-python
+#: code:addons/pos_currency_rate_daily_confirm/models/res_currency_rate_confirmation.py:0
+msgid "%(rate)s is too far from the suggested rate, %(suggested)s. Check it."
+msgstr "%(rate)s está muy lejos del tipo de cambio sugerido, %(suggested)s. Revísalo."
+
+#. module: pos_currency_rate_daily_confirm
+#. odoo-javascript
+#: code:addons/pos_currency_rate_daily_confirm/static/src/app/rate_of_the_day_popup.xml:0
+msgid "Accept the suggested rate"
+msgstr "Aceptar el sugerido"
+
+#. module: pos_currency_rate_daily_confirm
+#. odoo-javascript
+#: code:addons/pos_currency_rate_daily_confirm/static/src/app/rate_of_the_day_popup.xml:0
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: pos_currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:pos_currency_rate_daily_confirm.field_res_currency_rate_confirmation__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: pos_currency_rate_daily_confirm
+#: model:ir.model,name:pos_currency_rate_daily_confirm.model_res_currency_rate_confirmation
+msgid "Exchange Rate of the Day"
+msgstr "Tipo de cambio del día"
+
+#. module: pos_currency_rate_daily_confirm
+#. odoo-javascript
+#: code:addons/pos_currency_rate_daily_confirm/static/src/app/rate_of_the_day_popup.js:0
+msgid "Exchange rate of %(currency)s today"
+msgstr "Tipo de cambio de %(currency)s hoy"
+
+#. module: pos_currency_rate_daily_confirm
+#: model:ir.model.fields,field_description:pos_currency_rate_daily_confirm.field_res_currency_rate_confirmation__id
+msgid "ID"
+msgstr "ID"
+
+#. module: pos_currency_rate_daily_confirm
+#. odoo-javascript
+#: code:addons/pos_currency_rate_daily_confirm/static/src/app/rate_of_the_day_popup.xml:0
+msgid "My rate"
+msgstr "Mi tipo de cambio"
+
+#. module: pos_currency_rate_daily_confirm
+#. odoo-javascript
+#: code:addons/pos_currency_rate_daily_confirm/static/src/app/rate_of_the_day_popup.xml:0
+msgid "No rate was published today. The suggested rate is the one Odoo has:"
+msgstr "Hoy no se publicó tipo de cambio. El sugerido es el que tiene Odoo:"
+
+#. module: pos_currency_rate_daily_confirm
+#: model:ir.module.module,shortdesc:base.module_pos_currency_rate_daily_confirm
+msgid "Point of Sale: Currency Rate Daily Confirmation"
+msgstr "Punto de venta: tipo de cambio del día"
+
+#. module: pos_currency_rate_daily_confirm
+#. odoo-javascript
+#: code:addons/pos_currency_rate_daily_confirm/static/src/app/rate_of_the_day_popup.xml:0
+msgid "Published by"
+msgstr "Publicado por"
+
+#. module: pos_currency_rate_daily_confirm
+#: model:ir.module.module,summary:base.module_pos_currency_rate_daily_confirm
+msgid ""
+"The cashier decides the exchange rate of the day when the point of sale "
+"opens: the published one or their own"
+msgstr "Al abrir la caja, la cajera decide el tipo de cambio del día: el publicado o el propio"
+
+#. module: pos_currency_rate_daily_confirm
+#. odoo-python
+#: code:addons/pos_currency_rate_daily_confirm/models/res_currency_rate_confirmation.py:0
+msgid ""
+"The exchange rate of today is already decided: %s. It can only be changed in"
+" the backend."
+msgstr "El tipo de cambio de hoy ya se decidió: %s. Solo se puede cambiar en Odoo, fuera de la caja."
+
+#. module: pos_currency_rate_daily_confirm
+#. odoo-javascript
+#: code:addons/pos_currency_rate_daily_confirm/static/src/app/pos_store.js:0
+msgid "The exchange rate was not saved"
+msgstr "No se guardó el tipo de cambio"
+
+#. module: pos_currency_rate_daily_confirm
+#. odoo-python
+#: code:addons/pos_currency_rate_daily_confirm/models/res_currency_rate_confirmation.py:0
+msgid "The point of sale does not exist."
+msgstr "La caja no existe."
+
+#. module: pos_currency_rate_daily_confirm
+#. odoo-python
+#: code:addons/pos_currency_rate_daily_confirm/models/res_currency_rate_confirmation.py:0
+msgid "The point of sale takes no payments in %s."
+msgstr "La caja no recibe pagos en %s."
+
+#. module: pos_currency_rate_daily_confirm
+#. odoo-javascript
+#: code:addons/pos_currency_rate_daily_confirm/static/src/app/rate_of_the_day_popup.js:0
+msgid "Type an exchange rate greater than zero."
+msgstr "Escribe un tipo de cambio mayor que cero."
+
+#. module: pos_currency_rate_daily_confirm
+#. odoo-javascript
+#: code:addons/pos_currency_rate_daily_confirm/static/src/app/rate_of_the_day_popup.xml:0
+msgid "Use my rate"
+msgstr "Usar el mío"
