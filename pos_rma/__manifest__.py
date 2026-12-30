@@ -3,7 +3,7 @@
 {
     "name": "POS RMA",
     "summary": "Point of Sale RMA Management",
-    "version": "17.0.1.0.0",
+    "version": "17.0.1.0.1",
     "category": "Point of Sale",
     "website": "https://github.com/OCA/pos",
     "author": "APSL-Nagarro, Odoo Community Association (OCA)",
