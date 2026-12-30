@@ -36,6 +36,22 @@ registry.category("web_tour.tours").add("PosHRAccessRightDeleteLineCashier", {
             Dialog.confirm("Open Register"),
             ProductScreen.clickDisplayedProduct("Desk Organizer"),
             {
+                content: "backspace key with the line selected",
+                trigger: "body",
+                run: () => {
+                    // The tour pointer overlay swallows window key events, so feed the buffer like the numpad does
+                    window.posmodel.numberBuffer.sendKey("1");
+                    window.posmodel.numberBuffer.capture();
+                    window.posmodel.numberBuffer.sendKey("Backspace");
+                    window.posmodel.numberBuffer.capture();
+                },
+            },
+            ...Order.hasLine({
+                withClass: ".selected",
+                productName: "Desk Organizer",
+                quantity: "1",
+            }),
+            {
                 content: "backspace is disabled without the Delete Order Line right",
                 trigger: 'div.numpad button[value="⌫"]:disabled',
             },

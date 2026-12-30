@@ -19,9 +19,10 @@ patch(OrderSummary.prototype, {
         const cashier = this.pos.get_cashier()?.raw;
         if (cashier) {
             const {numpadMode} = this.pos;
+            // Emptying or zeroing the line deletes it, so it needs the right too.
             if (
                 numpadMode === "quantity" &&
-                val === "remove" &&
+                (val === "remove" || val === "" || parseFloat(val) === 0) &&
                 !cashier.hasGroupDeleteOrderLine
             ) {
                 this.numberBuffer.reset();
