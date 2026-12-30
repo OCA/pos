@@ -1,0 +1,22 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pos_partner_search_phone
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-10 15:58+0000\n"
+"PO-Revision-Date: 2026-11-10 15:58+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pos_partner_search_phone
+#. odoo-javascript
+#: code:addons/pos_partner_search_phone/static/src/app/screens/ticket_screen/pos_partner_search_phone.esm.js:0
+msgid "Phone"
+msgstr ""
