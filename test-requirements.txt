@@ -1,0 +1,2 @@
+odoo-addon-pos_access_right @ git+https://github.com/OCA/pos.git@refs/pull/1661/head#subdirectory=pos_access_right
+odoo-addon-pos_blind_session_closing_hr @ git+https://github.com/OCA/pos.git@refs/pull/1672/head#subdirectory=pos_blind_session_closing_hr
