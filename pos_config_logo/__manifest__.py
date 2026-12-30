@@ -3,7 +3,7 @@
 {
     "name": "Point of sale logo",
     "summary": "Set logotypes different from the company's one",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "category": "Point of Sale",
     "author": "Tecnativa, Miguel Machado, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/pos",
