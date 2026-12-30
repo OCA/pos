@@ -34,9 +34,14 @@ msgstr "Ha logo configurazione POS"
 #. module: pos_config_logo
 #: model_terms:ir.ui.view,arch_db:pos_config_logo.res_config_settings_view_form
 msgid "If set, this logo will be used instead of the company's one"
-msgstr "Se impostato, questo logo verrà utilizzato al posto di quello aziendale"
+msgstr ""
+"Se impostato, questo logo verrà utilizzato al posto di quello aziendale"
 
 #. module: pos_config_logo
+#. odoo-javascript
+#: code:addons/pos_config_logo/static/src/xml/navbar_logo.xml:0
+#: code:addons/pos_config_logo/static/src/xml/receipt_header.xml:0
+#: code:addons/pos_config_logo/static/src/xml/saver_screen_logo.xml:0
 #: model:ir.model.fields,field_description:pos_config_logo.field_pos_config__logo
 #: model:ir.model.fields,field_description:pos_config_logo.field_res_config_settings__pos_config_logo
 msgid "Logo"
