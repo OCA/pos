@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html) -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='pos_invoice_journal_id']" position="attributes">
+                <attribute name="required">pos_require_invoice == 'required'</attribute>
+            </xpath>
+            <xpath expr="//setting[@id='pos_default_journals']" position="after">
+                <setting
+                    id="require_invoice"
+                    string="Require Invoice"
+                    invisible="is_kiosk_mode"
+                >
+                    <field name="pos_require_invoice" widget="radio" />
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
