@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+<!--
+Copyright 2026 Binhex
+License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl-3.0).
+-->
+
+    <t
+        t-name="pos_blind_session_closing_hr.ClosePosPopup"
+        t-inherit="point_of_sale.ClosePosPopup"
+        t-inherit-mode="extension"
+    >
+        <!-- pos_hr replaces the overview with its own per-employee block when
+             module_pos_hr is enabled. Keep both hidden for users without
+             closing visibility rights. -->
+        <xpath expr="//div[hasclass('payment-methods-overview')]" position="attributes">
+            <attribute
+                name="t-if"
+            >this.canSeeClosingAmounts and !pos.config.module_pos_hr</attribute>
+        </xpath>
+        <xpath
+            expr="//div[hasclass('payment-methods-overview')]/following-sibling::t[@t-if='pos.config.module_pos_hr']"
+            position="attributes"
+        >
+            <attribute
+                name="t-if"
+            >this.canSeeClosingAmounts and pos.config.module_pos_hr</attribute>
+        </xpath>
+        <xpath
+            expr="//div[hasclass('payment-methods-overview')]/following-sibling::hr"
+            position="attributes"
+        >
+            <attribute name="t-if">this.canSeeClosingAmounts</attribute>
+        </xpath>
+    </t>
+</templates>
