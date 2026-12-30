@@ -1,0 +1,1 @@
+from . import test_pos_currency_rate_daily_confirm

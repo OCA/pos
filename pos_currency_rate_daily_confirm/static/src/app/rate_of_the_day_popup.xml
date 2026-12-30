@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 La Casa del Carpintero
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html). -->
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_currency_rate_daily_confirm.RateOfTheDayPopup">
+        <Dialog title="this.title" size="'md'">
+            <div class="mb-3" t-if="this.props.rate.provider_rate">
+                <span>Published by</span>
+                <t t-out="' '" />
+                <strong t-out="this.props.rate.provider_name" />:
+                <t t-out="' '" />
+                <strong t-out="this.formatRate(this.props.rate.provider_rate)" /> <t
+                t-out="this.props.rate.company_currency_name"
+            />
+            </div>
+            <div class="mb-3" t-else="">
+                <span
+                >No rate was published today. The suggested rate is the one Odoo has:</span>
+                <t t-out="' '" />
+                <strong t-out="this.formatRate(this.props.rate.suggested_rate)" />
+                <t t-out="this.props.rate.company_currency_name" />
+            </div>
+            <label class="form-label" for="pos_rate_of_the_day_own">My rate</label>
+            <input
+                id="pos_rate_of_the_day_own"
+                class="form-control form-control-lg"
+                type="text"
+                inputmode="decimal"
+                t-model.proxy="this.state.own"
+            />
+            <div
+                class="text-danger mt-2"
+                t-if="this.state.error"
+                t-out="this.state.error"
+            />
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-on-click="this.acceptSuggested">
+                    Accept the suggested rate
+                </button>
+                <button
+                    class="btn btn-secondary"
+                    t-on-click="this.useOwn"
+                >Use my rate</button>
+                <button
+                    class="btn btn-secondary"
+                    t-on-click="this.cancel"
+                >Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>
