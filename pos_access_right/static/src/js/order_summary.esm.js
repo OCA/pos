@@ -15,7 +15,11 @@ patch(OrderSummary.prototype, {
             return;
         }
         if (numpadMode === "quantity") {
-            if (val === "remove" && !user.hasGroupDeleteOrderLine) {
+            // Emptying or zeroing the line deletes it, so it needs the right too.
+            if (
+                (val === "remove" || val === "" || parseFloat(val) === 0) &&
+                !user.hasGroupDeleteOrderLine
+            ) {
                 this.numberBuffer.reset();
                 return;
             }

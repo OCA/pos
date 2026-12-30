@@ -125,9 +125,12 @@ class TestDeleteOrderButton(TestPointOfSaleHttpCommon):
         super().setUpClass()
         pos_user_group = cls.env.ref("point_of_sale.group_pos_user")
         delete_order_group = cls.env.ref("pos_access_right.group_delete_order")
-        # Remove the demo implication so the new user lacks Delete Order.
-        if delete_order_group in pos_user_group.implied_ids:
-            pos_user_group.write({"implied_ids": [(3, delete_order_group.id)]})
+        # Remove the demo implications so the new user lacks Delete Order
+        # and Delete Order Line.
+        delete_line_group = cls.env.ref("pos_access_right.group_delete_order_line")
+        for group in (delete_order_group, delete_line_group):
+            if group in pos_user_group.implied_ids:
+                pos_user_group.write({"implied_ids": [(3, group.id)]})
         cls.pos_no_delete = new_test_user(
             cls.env,
             login="pos_no_delete",
