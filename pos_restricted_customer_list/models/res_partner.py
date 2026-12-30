@@ -33,5 +33,7 @@ class ResPartner(models.Model):
         Customer search box restriction.
         """
         config = self.env["pos.config"].sudo().browse(config_id)
-        domain = Domain.AND([self._pos_restricted_partner_domain(config), list(domain)])
+        domain = list(
+            Domain.AND([self._pos_restricted_partner_domain(config), list(domain)])
+        )
         return super().get_new_partner(config_id, domain, offset)
