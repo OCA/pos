@@ -25,4 +25,16 @@ patch(PosStore.prototype, {
         }
         return super.setDiscountFromUI(line, val);
     },
+    async deleteOrders(orders, serverIds = []) {
+        if (!this.user.raw.hasGroupDeleteOrder) {
+            return false;
+        }
+        return super.deleteOrders(orders, serverIds);
+    },
+    async pay() {
+        if (!this.user.raw.hasGroupPayment) {
+            return;
+        }
+        return super.pay();
+    },
 });

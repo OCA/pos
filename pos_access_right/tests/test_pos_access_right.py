@@ -124,11 +124,12 @@ class TestDeleteOrderButton(TestPointOfSaleHttpCommon):
     def setUpClass(cls):
         super().setUpClass()
         pos_user_group = cls.env.ref("point_of_sale.group_pos_user")
-        delete_order_group = cls.env.ref("pos_access_right.group_delete_order")
-        # Remove the demo implications so the new user lacks Delete Order
-        # and Delete Order Line.
-        delete_line_group = cls.env.ref("pos_access_right.group_delete_order_line")
-        for group in (delete_order_group, delete_line_group):
+        # Remove the demo implications so the user lacks every extra right.
+        for name in (
+            "payment discount change_unit_price negative_qty "
+            "multi_order delete_order delete_order_line"
+        ).split():
+            group = cls.env.ref(f"pos_access_right.group_{name}")
             if group in pos_user_group.implied_ids:
                 pos_user_group.write({"implied_ids": [(3, group.id)]})
         cls.pos_no_delete = new_test_user(
@@ -138,10 +139,27 @@ class TestDeleteOrderButton(TestPointOfSaleHttpCommon):
             groups="base.group_user,point_of_sale.group_pos_user",
         )
 
-    def test_delete_order_bin_hidden_without_right(self):
+    def _start_tour(self, tour_name):
         self.main_pos_config.with_user(self.pos_no_delete).open_ui()
         self.start_tour(
             "/pos/ui?config_id=%d" % self.main_pos_config.id,
-            "PosAccessRightDeleteOrderHidden",
+            tour_name,
             login="pos_no_delete",
         )
+
+    def test_delete_order_bin_hidden_without_right(self):
+        self._start_tour("PosAccessRightDeleteOrderHidden")
+
+    def test_decimal_quantity_without_delete_order_line(self):
+        self._start_tour("PosAccessRightDecimalQuantity")
+
+    def test_price_barcode_without_price_control(self):
+        self._start_tour("PosAccessRightPriceBarcode")
+
+    def test_cancel_orders_without_delete_order(self):
+        self._start_tour("PosAccessRightCancelOrders")
+
+    def test_mobile_pay_without_payment_right(self):
+        self.browser_size = "375x667"
+        self.touch_enabled = True
+        self._start_tour("PosAccessRightMobilePayment")

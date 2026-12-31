@@ -4,23 +4,31 @@
  */
 
 import {OrderSummary} from "@point_of_sale/app/screens/product_screen/order_summary/order_summary";
+import {parseFloat} from "@web/views/fields/parsers";
 import {patch} from "@web/core/utils/patch";
+
+// Core passes a number instead of a string when "-" is the first key
+function toNumber(val) {
+    return typeof val === "number" ? val : parseFloat(val);
+}
 
 patch(OrderSummary.prototype, {
     _setValue(val) {
         const {numpadMode} = this.pos;
         const user = this.pos.user.raw;
-        if (parseFloat(val) < 0 && !user.hasGroupNegativeQty) {
+        const isRemoval = val === "remove" || val === "";
+        const number = isRemoval ? NaN : toNumber(val);
+        if (number < 0 && !user.hasGroupNegativeQty) {
             this.numberBuffer.reset();
             return;
         }
         if (numpadMode === "quantity") {
             // Emptying or zeroing the line deletes it, so it needs the right too.
-            if (
-                (val === "remove" || val === "" || parseFloat(val) === 0) &&
-                !user.hasGroupDeleteOrderLine
-            ) {
-                this.numberBuffer.reset();
+            if ((isRemoval || number === 0) && !user.hasGroupDeleteOrderLine) {
+                // A leading zero may start a decimal quantity: keep it in the buffer
+                if (isRemoval) {
+                    this.numberBuffer.reset();
+                }
                 return;
             }
         } else if (numpadMode === "discount" && !user.hasGroupDiscount) {
