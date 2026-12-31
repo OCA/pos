@@ -1,9 +1,13 @@
-With a POS Manager, open a point of sale configration (pos.config) and
-set "Assigned users" field.
+With a POS Manager, open a point of sale configuration (`pos.config`) and
+set the "Assigned users" field.
 
-Then, assign "User: Assigned POS Only" group to users who should be able
-to access to their assigned points of sale only.
+Then assign one of the restriction groups to users who should only access their
+assigned points of sale:
 
-Allowed Employees Then assign "Authorized Employees" employee the same
-user "Assigned POS Only" Use employee credentials to log in to the PoS
-session and switch cashier.
+- **"User: Assigned POS Only"** (under Point of Sale) for restricted POS users.
+- **"POS Manager: Assigned POS Only"** (under Extra Rights) for branch managers
+  who need POS Administrator permissions while remaining restricted to their
+  assigned points of sale.
+
+Allowed Employees: assign the same restricted user to "Authorized Employees"
+to use employee credentials to log in to the PoS session and switch cashier.

@@ -7,9 +7,9 @@ class PosConfig(models.Model):
     assigned_user_ids = fields.Many2many(
         "res.users",
         string="Assigned users",
-        help="Restrict some users to only access their assigned points of sale."
+        help="Restrict some users to only access their assigned points of sale. "
         "In order to apply the restriction, the user needs the "
-        "'User: Assigned POS Only' group",
+        "'User: Assigned POS Only' or 'POS Manager: Assigned POS Only' group.",
     )
     group_pos_user_id = fields.Many2one(
         "res.groups",
