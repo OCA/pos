@@ -169,13 +169,30 @@ class TestDeleteOrderButton(TestPointOfSaleHttpCommon):
             }
         )
 
-    def test_bin_hidden_for_cashier_without_right(self):
+    def _start_tour(self, tour_name):
         self.main_pos_config.with_user(self.pos_user).open_ui()
         self.start_tour(
             "/pos/ui?config_id=%d" % self.main_pos_config.id,
-            "PosHRAccessRightCashierHidden",
+            tour_name,
             login="pos_user",
         )
+
+    def test_bin_hidden_for_cashier_without_right(self):
+        self._start_tour("PosHRAccessRightCashierHidden")
+
+    def test_decimal_quantity_without_delete_order_line(self):
+        self._start_tour("PosHRAccessRightDecimalQuantity")
+
+    def test_price_barcode_without_price_control(self):
+        self._start_tour("PosHRAccessRightPriceBarcode")
+
+    def test_cancel_orders_without_delete_order(self):
+        self._start_tour("PosHRAccessRightCancelOrders")
+
+    def test_mobile_pay_without_payment_right(self):
+        self.browser_size = "375x667"
+        self.touch_enabled = True
+        self._start_tour("PosHRAccessRightMobilePayment")
 
     def test_delete_line_follows_active_cashier(self):
         delete_line_group = self.env.ref("pos_access_right.group_delete_order_line")
@@ -196,9 +213,4 @@ class TestDeleteOrderButton(TestPointOfSaleHttpCommon):
         self.main_pos_config.write(
             {"basic_employee_ids": [Command.link(emp_with_line.id)]}
         )
-        self.main_pos_config.with_user(self.pos_user).open_ui()
-        self.start_tour(
-            "/pos/ui?config_id=%d" % self.main_pos_config.id,
-            "PosHRAccessRightDeleteLineCashier",
-            login="pos_user",
-        )
+        self._start_tour("PosHRAccessRightDeleteLineCashier")

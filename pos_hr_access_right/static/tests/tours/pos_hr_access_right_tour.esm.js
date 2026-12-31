@@ -4,7 +4,7 @@ import * as Order from "@point_of_sale/../tests/tours/utils/generic_components/o
 import * as PosHr from "@pos_hr/../tests/tours/utils/pos_hr_helpers";
 import * as ProductScreen from "@point_of_sale/../tests/tours/utils/product_screen_util";
 import * as SelectionPopup from "@point_of_sale/../tests/tours/utils/selection_popup_util";
-import {negate} from "@point_of_sale/../tests/tours/utils/common";
+import {negate, scan_barcode} from "@point_of_sale/../tests/tours/utils/common";
 import {registry} from "@web/core/registry";
 
 registry.category("web_tour.tours").add("PosHRAccessRightCashierHidden", {
@@ -77,3 +77,70 @@ registry.category("web_tour.tours").add("PosHRAccessRightDeleteLineCashier", {
             Chrome.endTour(),
         ].flat(),
 });
+
+const openPos = () => [
+    Chrome.startPoS(),
+    PosHr.clickLoginButton(),
+    Dialog.confirm("Open Register"),
+];
+const typeKeys = (keys) => ({
+    trigger: "body",
+    run: () => {
+        window.posmodel.numberBuffer.reset();
+        for (const key of keys) {
+            window.posmodel.numberBuffer.sendKey(key);
+            window.posmodel.numberBuffer.capture();
+        }
+    },
+});
+const decimalQuantity = (keys) => [
+    typeKeys(keys),
+    ...Order.hasLine({
+        withClass: ".selected",
+        productName: "Desk Organizer",
+        quantity: "0.5",
+    }),
+];
+const addTour = (name, steps) =>
+    registry.category("web_tour.tours").add(name, {steps: () => steps.flat(Infinity)});
+
+addTour("PosHRAccessRightDecimalQuantity", [
+    openPos(),
+    ProductScreen.clickDisplayedProduct("Desk Organizer"),
+    decimalQuantity(["0", ".", "5"]),
+    decimalQuantity(["0", ",", "5"]),
+    Chrome.endTour(),
+]);
+
+addTour("PosHRAccessRightPriceBarcode", [
+    openPos(),
+    scan_barcode("2305000000004"),
+    ProductScreen.selectedOrderlineHas("Magnetic Board", 1, "0.00"),
+    Chrome.endTour(),
+]);
+
+addTour("PosHRAccessRightCancelOrders", [
+    openPos(),
+    ProductScreen.clickDisplayedProduct("Desk Organizer"),
+    {
+        trigger: "body",
+        run: async () => {
+            const pos = window.posmodel;
+            const order = pos.get_order();
+            const lineCount = order.lines.length;
+            await pos.deleteOrders([order]);
+            if (!lineCount || pos.get_order()?.lines.length !== lineCount) {
+                throw new Error("The draft order was deleted");
+            }
+        },
+    },
+    Chrome.endTour(),
+]);
+
+addTour("PosHRAccessRightMobilePayment", [
+    openPos(),
+    ProductScreen.clickDisplayedProduct("Desk Organizer"),
+    {trigger: ".btn-switchpane.pay-button", run: "click"},
+    {trigger: ".product-screen .btn-switchpane.pay-button"},
+    Chrome.endTour(),
+]);

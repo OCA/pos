@@ -31,4 +31,19 @@ patch(PosStore.prototype, {
         }
         return super.setDiscountFromUI(line, val);
     },
+    async deleteOrders(orders, serverIds = []) {
+        if (
+            this.config.module_pos_hr &&
+            !this.get_cashier()?.raw?.hasGroupDeleteOrder
+        ) {
+            return false;
+        }
+        return super.deleteOrders(orders, serverIds);
+    },
+    async pay() {
+        if (this.config.module_pos_hr && !this.get_cashier()?.raw?.hasGroupPayment) {
+            return;
+        }
+        return super.pay();
+    },
 });

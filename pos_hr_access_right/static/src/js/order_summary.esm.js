@@ -4,7 +4,13 @@
  */
 
 import {OrderSummary} from "@point_of_sale/app/screens/product_screen/order_summary/order_summary";
+import {parseFloat} from "@web/views/fields/parsers";
 import {patch} from "@web/core/utils/patch";
+
+// Core passes a number instead of a string when "-" is the first key
+function toNumber(val) {
+    return typeof val === "number" ? val : parseFloat(val);
+}
 
 patch(OrderSummary.prototype, {
     /*
@@ -19,16 +25,21 @@ patch(OrderSummary.prototype, {
         const cashier = this.pos.get_cashier()?.raw;
         if (cashier) {
             const {numpadMode} = this.pos;
+            const isRemoval = val === "remove" || val === "";
+            const number = isRemoval ? NaN : toNumber(val);
             // Emptying or zeroing the line deletes it, so it needs the right too.
             if (
                 numpadMode === "quantity" &&
-                (val === "remove" || val === "" || parseFloat(val) === 0) &&
+                (isRemoval || number === 0) &&
                 !cashier.hasGroupDeleteOrderLine
             ) {
-                this.numberBuffer.reset();
+                // A leading zero may start a decimal quantity: keep it in the buffer
+                if (isRemoval) {
+                    this.numberBuffer.reset();
+                }
                 return;
             }
-            if (parseFloat(val) < 0 && !cashier.hasGroupNegativeQty) {
+            if (number < 0 && !cashier.hasGroupNegativeQty) {
                 this.numberBuffer.reset();
                 return;
             }
