@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Copyright (C) 2016-Today: La Louve (<http://www.lalouve.net/>)
+    @author: Sylvain LE GAL (https://twitter.com/legalsylvain)
+    License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
+-->
+<templates id="template" xml:space="preserve">
+
+    <t t-inherit="point_of_sale.ActionpadWidget" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('pay')]" position="attributes">
+            <attribute
+                name="t-att-class"
+            >{'disabled-mode': !hasPaymentControlRights}</attribute>
+            <attribute name="t-att-disabled">!hasPaymentControlRights</attribute>
+        </xpath>
+    </t>
+
+</templates>
